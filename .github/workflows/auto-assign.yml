@@ -1,0 +1,36 @@
+# Issue gövdesindeki "**Sorumlu:** @kullanici" satırına göre görevleri atar.
+# GitHub, repo davetini kabul etmemiş birine atama yapılmasına izin vermez;
+# bu iş akışı davet kabul edildikten sonra atamayı otomatik tamamlar.
+name: Görevleri sorumlularına ata
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # 2 saatte bir
+  workflow_dispatch:         # Actions sekmesinden elle de çalıştırılabilir
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Eksik atamaları tamamla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue list -R "$REPO" --state open --limit 300 --json number,body,assignees \
+            --jq '.[] | select(.body | test("\\*\\*Sorumlu:\\*\\* @"))
+                  | (.body | capture("\\*\\*Sorumlu:\\*\\* @(?<u>[A-Za-z0-9-]+)").u) as $u
+                  | select([.assignees[].login] | index($u) | not)
+                  | "\(.number) \($u)"' |
+          while read -r n u; do
+            if gh issue edit "$n" -R "$REPO" --add-assignee "$u" >/dev/null 2>&1; then
+              echo "#$n -> $u atandı"
+            else
+              echo "#$n -> $u henüz atanamadı (davet kabul edilmemiş olabilir)"
+            fi
+          done
