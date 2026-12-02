@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Uygulama verisi
+data/
+chroma_db/
+*.sqlite
+*.db
+
+# Editör / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Claude Code yerel ayarları
+.claude/
