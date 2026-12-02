@@ -2,7 +2,7 @@
 
 **Ders:** SENG 481 – Introduction to Generative AI
 **Konu:** P02 | Create Simple Chatbot with Open Source LLMs (LLM bilgisayarda çalışacak)
-**Ekip (6 kişi):** @efekanegeli2 · @cakarburkayy · @eymenaslan-gh · @nisattm · @cerenyuksels · @EfekanCoskun
+**Ekip (6 kişi):** @efekanegeli2 · @cakarburkayy · @eymenaslan-gh · @nisattm · @cerenyuksels · @VarnaToent0
 
 ---
 
@@ -102,7 +102,7 @@ Pano görünümleri: **Pano (kişiye göre)** · **Benim işlerim** · **Bu haft
 | @nisattm | Prompt & UX, sunum akışı | Persona/promptlar, kenar çubuğu ayarları, hata durumları, soru seti, sunum şablonu, genel prova |
 | @eymenaslan-gh | Konfigürasyon & kalıcılık, rapor editörü | Config, SQLite geçmiş, dışa aktarma, rapor şablonu, README, rapor birleştirme |
 | @cerenyuksels | RAG & literatür | Model araştırması, doküman yükleme/parçalama, RAG sorgu akışı, RAG değerlendirmesi, rapor-giriş, slayt içerikleri |
-| @EfekanCoskun | Kurulum, vektör DB & deneyler | Ollama kurulum script'i, embedding+ChromaDB, performans metrikleri, model karşılaştırma deneyi, rapor-sonuçlar, demo makinesi |
+| @VarnaToent0 | Kurulum, vektör DB & deneyler | Ollama kurulum script'i, embedding+ChromaDB, performans metrikleri, model karşılaştırma deneyi, rapor-sonuçlar, demo makinesi |
 
 ## 7. Çalışma Kuralları
 
