@@ -28,7 +28,9 @@ jobs:
                   | select([.assignees[].login] | index($u) | not)
                   | "\(.number) \($u)"' |
           while read -r n u; do
-            if gh issue edit "$n" -R "$REPO" --add-assignee "$u" >/dev/null 2>&1; then
+            # GitHub, davetini kabul etmemiş kişiyi hata vermeden yok sayar; sonucu doğrula
+            gh issue edit "$n" -R "$REPO" --add-assignee "$u" >/dev/null 2>&1 || true
+            if gh issue view "$n" -R "$REPO" --json assignees --jq '.assignees[].login' | grep -qx "$u"; then
               echo "#$n -> $u atandı"
             else
               echo "#$n -> $u henüz atanamadı (davet kabul edilmemiş olabilir)"
