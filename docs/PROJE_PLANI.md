@@ -89,7 +89,9 @@ docs/              # plan, model seçimi, rapor taslakları
 | **Hafta 3 – Değerlendirme, Rapor & Sunum** | 11–18 Ara | Model karşılaştırma deneyi, rapor, slaytlar | **18 Ara Teams teslimi** |
 | **Hafta 4 – Demo & Prova** | 19–21 Ara | Demo senaryosu, demo makinesi, zamanlı prova | Sunuma hazır |
 
-Ayrıntılı görev listesi ve sorumlular: GitHub Issues + Proje panosu.
+Ayrıntılı görev listesi ve sorumlular: [Proje panosu](https://github.com/users/efekanegeli2/projects/1) · [Issues](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues)
+
+Pano görünümleri: **Pano (kişiye göre)** · **Benim işlerim** · **Bu hafta** · **Gelecek hafta** · **Tüm plan** · **Zaman çizelgesi**
 
 ## 6. Görev Dağılımı (her kişiye 6 görev)
 
