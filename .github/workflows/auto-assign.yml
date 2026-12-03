@@ -1,11 +1,9 @@
 # Issue gövdesindeki "**Sorumlu:** @kullanici" satırına göre görevleri atar.
 # GitHub, repo davetini kabul etmemiş birine atama yapılmasına izin vermez;
-# bu iş akışı davet kabul edildikten sonra atamayı otomatik tamamlar.
+# issue açılınca/düzenlenince çalışır; gerekirse Actions sekmesinden elle de çalıştırılabilir.
 name: Görevleri sorumlularına ata
 
 on:
-  schedule:
-    - cron: "0 */2 * * *"   # 2 saatte bir
   workflow_dispatch:         # Actions sekmesinden elle de çalıştırılabilir
   issues:
     types: [opened, edited]
