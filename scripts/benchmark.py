@@ -1,8 +1,12 @@
 """Yüklü modellerin hızını ölçer: ilk token süresi, toplam süre, token/s (#14).
 
-Her model önce ısıtılır (belleğe yüklenir), sonra her prompt --repeat kez sorulur.
+Her model önce belleğe yüklenir. Sonra her prompt bir kez ısıtma için (aynı mesaj ve
+ayarlarla) sorulur ve bu tur ölçüme katılmaz; ardından --repeat kez ölçülür. Isıtma
+gerekli: ilk gerçek istekte ilk token süresi, Ollama yükleme süresini ~0 bildirse bile
+saniyelerce uzayabiliyor (Windows denemesi: gemma2:2b'de 13 sn).
 Ölçüm app.metrics.measure ile yapılır; arayüzdeki sayılarla aynı tanımları kullanır.
-Bu script hız içindir; kalite karşılaştırması #22'nin işidir.
+Bu script hız içindir; kalite karşılaştırması #22'nin işidir. Modelleri hızla
+karşılaştırırken tok/s ve ilk token süresine bakın; toplam süre cevap uzunluğuna bağlıdır.
 
 Kullanım:
     python scripts/benchmark.py                                   # 3 sohbet modeli
@@ -48,11 +52,14 @@ def main() -> int:
                 print(f"! {model} yüklü değil, atlanıyor (ollama pull {model})\n")
                 continue
             w = warmup(client, model)
-            print(f"== {model}  (ısıtma: {w.total_s:.1f} sn)")
+            print(f"== {model}  (model yükleme: {w.total_s:.1f} sn)")
             runs = []
             for p_idx, prompt in enumerate(PROMPTS):
+                messages = [SYSTEM, {"role": "user", "content": prompt}]
+                w = warmup(client, model, messages, options)
+                print(f"   p{p_idx} ısıtma (sayılmaz): {format_metrics(w, detailed=True)}")
                 for r in range(args.repeat):
-                    run = measure(client, [SYSTEM, {"role": "user", "content": prompt}], model, options)
+                    run = measure(client, messages, model, options)
                     runs.append(run.metrics)
                     rows.append({"prompt": p_idx, "repeat": r, **run.metrics.as_row()})
                     print(f"   p{p_idx} #{r + 1}: {format_metrics(run.metrics, detailed=True)}")
@@ -80,13 +87,16 @@ def print_table(summaries: list[dict]) -> None:
     def f(v, d=2):
         return "-" if v is None else f"{v:.{d}f}"
 
-    header = f"{'model':<16}{'n':>4}{'ilk token (sn)':>16}{'toplam (sn)':>13}{'tok/s':>8}{'kesilen':>9}"
+    header = (f"{'model':<16}{'n':>4}{'ilk token med':>15}{'ilk token ort':>15}{'ilk token maks':>16}"
+              f"{'toplam med':>12}{'tok/s med':>11}{'kesilen':>9}")
     print(header)
     print("-" * len(header))
     for s in summaries:
-        print(f"{s['model']:<16}{s['n']:>4}{f(s['ttft_s_median']):>16}{f(s['total_s_median']):>13}"
-              f"{f(s['tokens_per_s_median'], 1):>8}{s['truncated']:>9}")
-    print("(medyan değerler; soğuk başlangıçlar hariç)")
+        print(f"{s['model']:<16}{s['n']:>4}{f(s['ttft_s_median']):>15}{f(s['ttft_s_mean']):>15}"
+              f"{f(s['ttft_s_max']):>16}{f(s['total_s_median']):>12}{f(s['tokens_per_s_median'], 1):>11}"
+              f"{s['truncated']:>9}")
+    print("(süreler saniye; ısıtma turları ve soğuk başlangıçlar hariç. Ortalama medyandan çok")
+    print(" büyükse ölçümlerde sıçrama var: ham değerlere bakın.)")
 
 
 if __name__ == "__main__":
