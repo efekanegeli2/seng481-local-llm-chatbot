@@ -124,12 +124,22 @@ def test_measure_propagates_llm_errors():
         measure(client, [{"role": "user", "content": "x"}], model="yok:1b")
 
 
-def test_warmup_sends_single_token_request():
+def test_warmup_without_messages_sends_single_token_request():
     client, fake = client_with(load=2.0)
     m = warmup(client, "gemma2:2b")
     assert fake.calls[0]["model"] == "gemma2:2b"
     assert fake.calls[0]["options"] == {"num_predict": 1}
     assert m.cold_start
+
+
+def test_warmup_with_messages_sends_the_same_request():
+    client, fake = client_with()
+    messages = [{"role": "system", "content": "Türkçe cevap ver."}, {"role": "user", "content": "Soru"}]
+    options = {"temperature": 0, "max_tokens": 256, "seed": 42}
+    warmup(client, "qwen2.5:3b", messages, options)
+    call = fake.calls[0]
+    assert call["messages"] == messages
+    assert call["options"] == {"temperature": 0, "num_predict": 256, "seed": 42}  # kısaltılmaz
 
 
 # ---- özet
