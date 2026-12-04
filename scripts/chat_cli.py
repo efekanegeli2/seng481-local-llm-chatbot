@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.llm_client import DEFAULT_MODEL, LLMClient, LLMError  # noqa: E402
+from app.metrics import Metrics, format_metrics  # noqa: E402
 
 
 def main() -> int:
@@ -40,9 +41,7 @@ def main() -> int:
             stream = client.stream_chat(messages, model=args.model, options={"temperature": args.temperature})
             for piece in stream:
                 print(piece, end="", flush=True)
-            s = stream.result.stats
-            print(f"\n     [{s.completion_tokens} token · {s.tokens_per_second:.1f} tok/s · "
-                  f"ilk token {s.time_to_first_token_s or 0:.2f} sn · toplam {s.wall_time_s:.2f} sn]\n")
+            print(f"\n     [{format_metrics(Metrics.from_stats(stream.result.stats), detailed=True)}]\n")
             messages.append({"role": "assistant", "content": stream.result.content})
     except LLMError as e:
         print(f"\nHata: {e}", file=sys.stderr)
