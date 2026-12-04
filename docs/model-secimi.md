@@ -8,7 +8,7 @@ Görev: #3 · Bu belge raporun "Model seçimi" bölümüne (#27) ve slayt 3'e (#
 - **Arayüzde seçilebilir diğer modeller:** `gemma2:2b` (en hızlı ve en hafif, ~47 token/s; Türkçesi bu 3 soruda qwen2.5:3b'den geri değildi) ve `llama3.2:3b` (karşılaştırma için).
 - **Elenen:** `phi3:3.8b` Türkçede kullanılamaz: üç soruda da anlamsız tekrar döngüsüne girdi.
 - **7B modeller (`qwen2.5:7b`, `mistral:7b`) varsayılan olamaz:** 8 GB'de belleğe sığmıyor (%10–12'si CPU'da), ~8 token/s, ilk yükleme 16–40 sn. qwen2.5:7b'nin Türkçesi en iyisiydi; 16 GB+ RAM'li bir demo makinesinde "kalite modu" olarak düşünülebilir.
-- **Önemli bulgu:** Altı modelin **hiçbiri** "Türkiye'nin en uzun nehri" sorusunu doğru cevaplamadı (uydurma nehir adları, yanlış kaynak/döküldüğü yer). Küçük modellerin bilgi sorularında halüsinasyon yaptığını gösteriyor; RAG'ın (#12–#16) ve "bilmiyorsan söyle" sistem promptunun (#7) gerekçesi.
+- **Önemli bulgu:** Altı modelin **hiçbiri** "Türkiye'nin en uzun nehri" sorusunu doğru cevaplamadı (uydurma nehir adları, yanlış kaynak/döküldüğü yer). Küçük modellerin bilgi sorularında halüsinasyon yaptığını gösteriyor; RAG'ın (#12–#16) ve #7'deki "bilmediğin şeyi uydurma" kuralının gerekçesi.
 
 > Bu bir **ilk izlenim** denemesidir: model başına 3 soru, tek çalıştırma. Kapsamlı hız ve kalite karşılaştırması #22'de (soru seti #20) yapılacak; o sonuçlar bu öneriyi değiştirebilir.
 
@@ -53,6 +53,7 @@ Ollama'daki hazır (quantize) sürümler. Kaynaklar: Ollama kütüphane sayfalar
 - **7B modeller** 8 GB'de belleğe tam sığmıyor; katmanların %10–12'si CPU'ya kayıyor ve hız **~5 kat düşüyor** (~8 token/s). İlk yükleme 16–40 sn sürüyor. Demo ve günlük kullanım için yavaş.
 - `phi3:3.8b` parametre sayısına göre çok bellek kullanıyor (3,9 GB). Modelin dikkat yapısı (GQA kullanmaması) yüzünden 4096 bağlamda KV önbelleği büyük; bu bir tahmin, doğrulanmadı.
 - İlk yükleme süresi diskten okumayı içeriyor; model bir kez yüklendikten sonra aynı oturumda tekrar yüklenmiyor.
+- **Hız makineye bağlı:** #7'nin denemelerinde (`docs/prompt-denemeleri.md`) başka bir makinede `qwen2.5:3b` 80–125 token/s verdi; buradaki ~41 token/s 8 GB'lık M3'e ait. Modeller arasındaki **oranlar** daha anlamlı.
 - Sayılar tek çalıştırma ve 3 sorudan. Isınma turlu, tekrarlı ölçüm #14/#22'de (`scripts/benchmark.py`, `eval/run_eval.py`) yapılıyor.
 
 ## 3. Türkçe deneme: aynı 3 soru
@@ -79,7 +80,8 @@ Her modele aynı üç soru, sistem promptu olmadan soruldu:
 - **Bilgi sorusu herkesi eledi.** 2–7B modeller ezber bilgide güvenilmez; Türkiye'ye özgü bilgilerde uydurmaya eğilimliler. Kullanıcıya doğru bilgi vermenin yolu RAG ile dokümana dayandırmak; raporda motivasyon olarak kullanılabilir (#27).
 - **Basit hesapta** Phi-3 dışında hepsi başarılı.
 - **Türkçe akıcılık:** qwen2.5:7b > qwen2.5:3b ≈ gemma2:2b > mistral:7b > llama3.2:3b ≫ phi3. Bu sıralama, model kartlarındaki dil desteğiyle uyumlu: resmi dil listesinde Türkçe olan model yok; Qwen 2.5 en geniş çok dilli eğitime sahip [2], Phi-3 "ağırlıklı İngilizce" [5].
-- Sistem promptu kullanılmadı. "Türkçe ve kısa cevap ver; bilmiyorsan bilmediğini söyle" gibi bir sistem promptu (#7) özellikle uzunluk ve uydurma sorunlarını azaltabilir.
+- Sistem promptu kullanılmadı: modellerin ham davranışı ölçüldü. #7'de eklenen ortak kurallar (`app/prompts.py` → `COMMON_RULES`: her zaman Türkçe, kısa ve öz, bilmediğini uydurma) tam olarak burada görülen uzunluk ve uydurma sorunlarını hedefliyor. #22'de personalarla tekrar ölçülmesi faydalı olur.
+- #7'nin bulgusuyla uyumlu: `docs/prompt-denemeleri.md` bazı Türkçe hataların prompttan çok model sınırı olduğunu ve daha büyük modelle denenmesi gerektiğini not ediyor; bu denemede de Türkçesi en iyi model `qwen2.5:7b` oldu.
 
 <details>
 <summary>Ham cevaplar (kısaltılmış)</summary>
@@ -131,7 +133,7 @@ Uzun cevaplar ve tekrar döngüleri "…" ile kısaltıldı.
 **Ekipten beklenen:** Bu öneriye itiraz yoksa varsayılan model `qwen2.5:3b` olarak kalır (kabul kriteri: "Ekip varsayılan modelde anlaşmış"). PR'a onay ya da yorum yeterli. #22'nin geniş soru setindeki sonuçlar farklı çıkarsa bu belge güncellenir.
 
 **Diğer görevler için notlar:**
-- **#7 (sistem promptu):** Modeller "kısa yaz" talimatını sık dinlemiyor ve bilmediği soruda uyduruyor. Sistem promptunda Türkçe, uzunluk ve "emin değilsen söyle" talimatı önerilir.
+- **#7 (sistem promptu, merge edildi):** Ham modeller "kısa yaz" talimatını sık dinlemiyor ve bilmediği soruda uyduruyor; `COMMON_RULES` bunu zaten hedefliyor. Bilgi sorusunda uydurmanın prompta rağmen sürüp sürmediği #22'de ölçülebilir.
 - **#9 (kenar çubuğu, model seçimi):** Liste `ollama list`'ten geliyor; `nomic-embed-text` sohbet modeli değil, listeden çıkarılmalı. 7B seçilirse "yavaş olabilir" uyarısı faydalı olur.
 - **#22 / #35 (demo makinesi):** 7B modeller ancak 16 GB+ makinede anlamlı. Demo makinesi 8 GB ise demo 3B'lerle yapılmalı.
 - **Lisans (#27, sınırlılıklar):** Varsayılan modelin (qwen2.5:3b) lisansı ticari kullanımı kısıtlıyor; ders projesi için sorun değil.
