@@ -175,6 +175,9 @@ class DocumentIndex:
             return IndexResult(source, digest, existing.chunks, "unchanged")
         twin = self._source_with_hash(digest)
         if twin and twin != source:
+            # Aynı addaki eski sürüm kalırsa aramada güncel olmayan bilgi çıkar (#43 inceleme).
+            if existing:
+                self.delete_document(source)
             return IndexResult(source, digest, self._count(twin), "duplicate", duplicate_of=twin)
 
         chunks = load_document(
@@ -235,7 +238,7 @@ class DocumentIndex:
     # ---- arama
     def search(self, query: str, k: int = 4, source: str | None = None) -> list[SearchHit]:
         """Sorguya en benzer k parça, benzerliğe göre azalan. source verilirse sadece o doküman."""
-        if not query.strip() or self.count() == 0:
+        if k <= 0 or not query.strip() or self.count() == 0:
             return []
         vector = self._embed([QUERY_PREFIX + query])[0]
         result = self._col.query(

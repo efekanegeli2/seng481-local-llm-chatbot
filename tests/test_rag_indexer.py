@@ -285,3 +285,20 @@ def test_ollama_embedder_batches_requests():
     assert len(vectors) == len(texts)
     assert [len(batch) for _, batch in fake.calls] == [EMBED_BATCH_SIZE, EMBED_BATCH_SIZE, 6]
     assert {model for model, _ in fake.calls} == {"m"}
+
+
+# ---- inceleme düzeltmeleri (#43, @nisattm)
+def test_renamed_content_duplicate_removes_stale_old_version(index):
+    """a.txt, b.txt ile aynı içerikle yeniden yüklenirse a.txt'nin ESKİ parçaları kalmamalı."""
+    index.add_document(txt("a.txt", "Eski bilgi: kütüphane saat dokuzda kapanır."))
+    index.add_document(txt("b.txt", "Yeni bilgi: kütüphane gece yarısı kapanır."))
+    result = index.add_document(txt("a.txt", "Yeni bilgi: kütüphane gece yarısı kapanır."))
+    assert result.status == "duplicate" and result.duplicate_of == "b.txt"
+    assert not index.has_document("a.txt")
+    assert [d.source for d in index.list_documents()] == ["b.txt"]
+    assert all("Eski bilgi" not in h.text for h in index.search("kütüphane kapanır", k=10))
+
+
+@pytest.mark.parametrize("k", [0, -1])
+def test_search_with_non_positive_k_returns_empty(indexed, k):
+    assert indexed.search("gecikme ücreti", k=k) == []
