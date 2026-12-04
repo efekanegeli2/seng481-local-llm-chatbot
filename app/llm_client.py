@@ -25,6 +25,7 @@ import ollama
 
 DEFAULT_HOST = "http://localhost:11434"
 DEFAULT_MODEL = "qwen2.5:3b"
+DEFAULT_EMBED_MODEL = "nomic-embed-text"
 DEFAULT_TIMEOUT = 120.0
 
 Message = Mapping[str, str]  # {"role": "system" | "user" | "assistant", "content": "..."}
@@ -165,6 +166,15 @@ class LLMClient:
 
         stream._chunks = generate()
         return stream
+
+    # ---- embedding (RAG, #13)
+    def embed(self, texts: Sequence[str], model: str = DEFAULT_EMBED_MODEL) -> list[list[float]]:
+        """Metinleri vektörlere çevirir; sıra korunur. Boş liste için Ollama'ya gidilmez."""
+        if not texts:
+            return []
+        with self._errors(model):
+            response = self._client.embed(model=model, input=list(texts))
+        return [list(vector) for vector in response.embeddings]
 
     # ---- hata çevirimi
     def _errors(self, model: str | None = None):
