@@ -10,8 +10,8 @@ Arayüz (#8), her cevabın altında:
     # -> "qwen2.5:3b · 1.2 sn · 24 tok/s"
 
 Deney (#22):
-    warmup(client, "qwen2.5:3b")                  # ilk ölçüm soğuk başlamasın
-    run = measure(client, messages, model="qwen2.5:3b")
+    warmup(client, "qwen2.5:3b", messages, options)  # aynı istekle ısıt; sonucu atılır
+    run = measure(client, messages, model="qwen2.5:3b", options=options)
     run.metrics.as_row()                          # CSV satırı (dict)
     summarize([r.metrics for r in runs])          # ortalama / medyan / min / maks
 
@@ -24,6 +24,9 @@ Tanımlar (hepsi saniye):
                   prompt işleme hariçtir, yani modelin saf üretim hızıdır.
     load          Modelin belleğe yüklenme süresi. COLD_START_THRESHOLD_S'den büyükse cevap
                   "soğuk başlangıç"tır; deneylerde ayrı tutulmalı, yoksa ortalamayı şişirir.
+
+Modelleri karşılaştırırken hız için tokens_per_s ve ttft kullanın. total, cevabın
+uzunluğuna bağlıdır: daha uzun cevap veren model hızlı olsa da "yavaş" görünür.
 """
 
 from __future__ import annotations
@@ -134,9 +137,23 @@ def measure(
     return Measurement(stream.result.content, Metrics.from_stats(stream.result.stats))
 
 
-def warmup(client: "LLMClient", model: str) -> Metrics:
-    """Modeli belleğe yükler (tek token'lık istek). Deneyde ilk ölçüm soğuk başlamasın diye."""
-    return measure(client, [{"role": "user", "content": "Merhaba"}], model, options={"max_tokens": 1}).metrics
+def warmup(
+    client: "LLMClient",
+    model: str,
+    messages: Sequence["Message"] | None = None,
+    options: Mapping[str, Any] | None = None,
+) -> Metrics:
+    """Modeli ölçümden önce hazırlar; sonucu ölçüme katılmaz.
+
+    messages/options verilirse isteğin aynısı gönderilir. Deneyde ölçülecek isteklerle
+    aynı sistem promptu ve ayarları vermek gerekir: denemelerde (#14, Windows) Ollama
+    "yükleme süresi"ni ~0 bildirdiği hâlde, ısıtmadan sonraki ilk gerçek istekte ilk
+    token 13 sn'ye kadar gecikebildi. Verilmezse tek token'lık kısa bir istek gönderilir.
+    """
+    if messages is None:
+        messages = [{"role": "user", "content": "Merhaba"}]
+        options = {**(options or {}), "max_tokens": 1}
+    return measure(client, messages, model, options).metrics
 
 
 # --------------------------------------------------------------------------- özet
