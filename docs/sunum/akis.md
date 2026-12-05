@@ -60,3 +60,5 @@
 - Her slaytın konuşmacısı, süresi ve söylenecekler konuşmacı notlarındadır.
 - Tema: başlıklar Cambria, metin Calibri; renkler PowerPoint temasından gelir (Tasarım → Varyantlar).
 - Slaytlardaki özellikler ve mimari proje planına dayanır; teslimden önce kodun son haliyle karşılaştırın.
+
+[Canlı demo konuşma metni ve prova adımları](demo-senaryosu.md)
