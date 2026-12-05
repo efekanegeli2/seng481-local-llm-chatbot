@@ -22,7 +22,7 @@ def render_answer_details(message):
         with st.expander("Kaynaklar"):
             for label, preview in sources:
                 st.text(label)
-                st.caption(preview)
+                st.text(preview)
 
 
 def render_message(message):

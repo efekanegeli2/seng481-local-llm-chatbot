@@ -1,13 +1,16 @@
 """Belge yükleme ve kaynakların Streamlit arayüzünde gösterilmesi."""
 
+import math
+
 import streamlit as st
 from chromadb.errors import ChromaError
 
-from app.history import DEFAULT_REPLY_RESERVE
+from app.history import CHARS_PER_TOKEN, DEFAULT_CONTEXT_LENGTH, DEFAULT_REPLY_RESERVE, count_tokens
 from app.llm_client import LLMClient, LLMError
 from app.metrics import Metrics, format_metrics
+from app.prompts import build_rag_messages
 from app.rag.indexer import DocumentIndex, IndexerError
-from app.rag.loader import DocumentError
+from app.rag.loader import CHUNK_SIZE, DocumentError
 from app.rag.retriever import Retriever, source_label
 
 
@@ -63,6 +66,12 @@ def document_sidebar(client):
 
 
 def stream_document_answer(index, client, question, model):
+    # Bir belge parçası ve kaynak başlığı için yer ayır.
+    document_tokens = math.ceil(2 * CHUNK_SIZE / CHARS_PER_TOKEN)
+    prompt_tokens = count_tokens(build_rag_messages(question, ""))
+    if prompt_tokens + document_tokens > DEFAULT_CONTEXT_LENGTH - DEFAULT_REPLY_RESERVE:
+        st.error("Soru belge bağlam penceresine sığmıyor. Daha kısa bir soru yazın.")
+        return None
     with st.spinner("Belgeler aranıyor ve yanıt hazırlanıyor…"):
         stream = Retriever(index, client).stream_answer(
             question,
