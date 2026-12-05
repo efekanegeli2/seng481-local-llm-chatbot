@@ -8,6 +8,14 @@ from streamlit.testing.v1 import AppTest
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app" / "main.py"
 
+# AppTest her .run() için varsayılan 3 sn bekler. İlk çalıştırmada streamlit/chromadb
+# importları soğuk diskte bunu aşabildiği için test ara sıra zaman aşımından kalıyordu.
+APP_TIMEOUT_S = 30
+
+
+def open_app() -> AppTest:
+    return AppTest.from_file(str(APP_PATH), default_timeout=APP_TIMEOUT_S).run()
+
 
 def test_streaming_keeps_context_and_clears_it(monkeypatch):
     requests = []
@@ -23,7 +31,7 @@ def test_streaming_keeps_context_and_clears_it(monkeypatch):
             )
 
     monkeypatch.setattr("app.llm_client.ollama.Client", lambda **_: SimpleNamespace(chat=chat))
-    app = AppTest.from_file(str(APP_PATH)).run()
+    app = open_app()
     app.chat_input[0].set_value("İlk soru").run()
     app.chat_input[0].set_value("Takip sorusu").run()
 
@@ -41,7 +49,7 @@ def test_connection_error_does_not_store_a_failed_turn(monkeypatch):
         raise ConnectionError("Sunucu kapalı")
 
     monkeypatch.setattr("app.llm_client.ollama.Client", lambda **_: SimpleNamespace(chat=chat))
-    app = AppTest.from_file(str(APP_PATH)).run()
+    app = open_app()
     app.chat_input[0].set_value("Bir soru").run()
 
     assert not app.exception
@@ -56,7 +64,7 @@ def test_document_mode_rejects_an_overlong_question_before_retrieval(monkeypatch
         raise AssertionError("Bağlama sığmayan soru için arama yapılmamalı")
 
     monkeypatch.setattr("app.rag.ui.Retriever", unexpected_retrieval)
-    app = AppTest.from_file(str(APP_PATH)).run()
+    app = open_app()
     app.radio[0].set_value("Dokümanla sohbet").run()
     app.chat_input[0].set_value("Yönergeyi açıklar mısınız? " * 350).run()
 

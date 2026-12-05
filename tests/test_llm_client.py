@@ -45,6 +45,13 @@ class FakeOllama:
             return part(self.reply, done=True, **FINAL_STATS)
         return iter([part(c) for c in self.chunks] + [part("", done=True, **FINAL_STATS)])
 
+    def embed(self, model, input):
+        self.calls.append(dict(model=model, input=input))
+        if self.error:
+            raise self.error
+        # Ollama tuple ya da numpy benzeri dizi döndürebilir; istemci düz listeye çevirmeli.
+        return SimpleNamespace(embeddings=[(float(len(text)), 1.0) for text in input])
+
 
 def make(**kw):
     fake = FakeOllama(**kw)
@@ -126,6 +133,35 @@ def test_model_not_found_message_suggests_pull():
     client, _ = make(error=ollama.ResponseError("not found", 404))
     with pytest.raises(ModelNotFoundError, match="ollama pull yok:1b"):
         client.chat(MESSAGES, model="yok:1b")
+
+
+# ---- embed (RAG indeksleme bunu kullanır)
+def test_embed_keeps_order_and_returns_plain_lists():
+    client, fake = make()
+    vectors = client.embed(("bir", "üç harf"))
+    assert vectors == [[3.0, 1.0], [7.0, 1.0]]
+    assert all(type(v) is list for v in vectors)
+    assert fake.calls == [dict(model="nomic-embed-text", input=["bir", "üç harf"])]
+
+
+def test_embed_empty_input_does_not_call_ollama():
+    client, fake = make()
+    assert client.embed([]) == []
+    assert fake.calls == []
+
+
+@pytest.mark.parametrize(
+    "error, expected",
+    [
+        (ConnectionError("down"), OllamaConnectionError),
+        (httpx.ReadTimeout("slow"), LLMTimeoutError),
+        (ollama.ResponseError("model not found", 404), ModelNotFoundError),
+    ],
+)
+def test_embed_errors_are_translated(error, expected):
+    client, _ = make(error=error)
+    with pytest.raises(expected):
+        client.embed(["metin"], model="nomic-embed-text")
 
 
 def test_all_errors_share_base_class():
