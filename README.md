@@ -40,6 +40,19 @@ scripts/           Kurulum script'leri
 docs/              Plan, rapor taslakları, şekiller
 ```
 
+## Testler
+
+Testler Ollama sunucusu ya da indirilmiş model gerektirmez: Ollama, embedding ve ChromaDB sahte (fake) nesnelerle taklit edilir. Tüm set birkaç saniyede biter.
+
+```bash
+pytest                                  # tüm testler
+pytest tests/test_llm_client.py         # tek dosya
+pytest -k embed                         # adında "embed" geçen testler
+pytest -x -q                            # ilk hatada dur, kısa çıktı
+```
+
+PR açmadan önce `pytest`'in yeşil olduğundan emin olun.
+
 ## Çalışma kuralları
 
 1. Görevini panoda **In Progress**'e çek.

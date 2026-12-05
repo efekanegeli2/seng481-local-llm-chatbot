@@ -220,6 +220,14 @@ def test_txt_utf8_bom(tmp_path):
     assert load_document(f)[0].text == "Özet"
 
 
+def test_txt_undecodable_bytes_give_a_clear_error(tmp_path):
+    # 0x81 ve 0x8D ne geçerli UTF-8 ne de cp1254'te tanımlı bir karakter.
+    f = tmp_path / "bozuk_kodlama.txt"
+    f.write_bytes(b"Metin \x81\x8d metin")
+    with pytest.raises(DocumentLoadError, match="kodlaması çözülemedi"):
+        load_document(f)
+
+
 def test_markdown_and_uppercase_extension(tmp_path):
     f = tmp_path / "BENIOKU.MD"
     f.write_text("# Başlık\n\nİçerik", encoding="utf-8")
