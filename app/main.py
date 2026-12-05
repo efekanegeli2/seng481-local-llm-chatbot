@@ -18,6 +18,11 @@ from app.prompts import build_messages  # noqa: E402
 def render_answer_details(message):
     if metrics := message.get("metrics"):
         st.caption(metrics)
+    if sources := message.get("sources"):
+        with st.expander("Kaynaklar"):
+            for label, preview in sources:
+                st.text(label)
+                st.caption(preview)
 
 
 def render_message(message):
@@ -51,24 +56,44 @@ def answer_chat(client, messages, model):
     }
 
 
-def clear_chat():
-    st.session_state.messages = []
+def clear_chat(history_key):
+    st.session_state[history_key] = []
 
 
 def main():
     st.set_page_config(page_title="Yerel LLM Chatbot", page_icon="💬")
     st.title("Yerel LLM Chatbot")
     st.sidebar.header("Sohbet")
-    st.sidebar.button("Yeni sohbet", on_click=clear_chat)
+    mode = st.sidebar.radio("Sohbet modu", ("Serbest sohbet", "Dokümanla sohbet"))
+    document_mode = mode == "Dokümanla sohbet"
+    history_key = "document_messages" if document_mode else "messages"
+    st.sidebar.button("Yeni sohbet", on_click=clear_chat, args=(history_key,))
 
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-    messages = st.session_state.messages
+    if history_key not in st.session_state:
+        st.session_state[history_key] = []
+    messages = st.session_state[history_key]
+    client = LLMClient()
+
+    index = None
+    if document_mode:
+        from chromadb.errors import ChromaError
+
+        from app.rag.indexer import IndexerError
+        from app.rag.retriever import RetrieverError
+        from app.rag.ui import document_sidebar, stream_document_answer
+
+        index = document_sidebar(client)
+        generation_errors = (LLMError, IndexerError, RetrieverError, ChromaError, OSError)
+    else:
+        generation_errors = (LLMError,)
 
     for message in messages:
         render_message(message)
 
-    prompt = (st.chat_input("Mesajınızı yazın") or "").strip()
+    placeholder = "Belgeye bir soru sorun" if document_mode else "Mesajınızı yazın"
+    prompt = (
+        st.chat_input(placeholder, disabled=document_mode and index is None) or ""
+    ).strip()
     if not prompt:
         return
 
@@ -76,8 +101,11 @@ def main():
     render_message(user_message)
     with st.chat_message("assistant"):
         try:
-            answer = answer_chat(LLMClient(), [*messages, user_message], DEFAULT_MODEL)
-        except LLMError as exc:
+            if document_mode:
+                answer = stream_document_answer(index, client, prompt, DEFAULT_MODEL)
+            else:
+                answer = answer_chat(client, [*messages, user_message], DEFAULT_MODEL)
+        except generation_errors as exc:
             st.error(str(exc))
             return
         if answer is not None:
