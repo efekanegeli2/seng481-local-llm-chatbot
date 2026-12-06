@@ -5,7 +5,7 @@ Sorumlu: @cerenyuksels · Issue #27
 > Bu dosya ortak rapor dokümanına (`SENG481_P02_Rapor_Sablonu.docx` → Google Docs) yapıştırılacak metnin kaynağıdır.
 > Başlıklar şablondakiyle birebir aynıdır. Kaynak numaraları ([1], [2] …) bu iki bölümdeki ilk geçiş sırasına göredir.
 > Rapor sırasında ilk bölümler bunlar olduğu için numaralar birleştirmede (#32) büyük olasılıkla aynı kalır.
-> Tablo 1 de raporun ilk tablosudur; şablondaki hız tablosu (4.2) birleştirmede Tablo 2 olur.
+> Tablo 1 de raporun ilk tablosudur; Bölüm 3'teki iki tablo (PR #62) Tablo 2 ve 3, şablondaki hız tablosu (4.2) ise birleştirmede Tablo 4 olur.
 > Word / Google Docs'ta tablo yazısı Resim Yazısı Ekle ile eklenmelidir.
 
 ---
@@ -22,7 +22,7 @@ Büyük dil modelleri (Large Language Model, LLM), soru cevaplama, metin özetle
 
 Son yıllarda ağırlıkları açık olarak paylaşılan modellerin [4]–[7] ve bu modelleri sıkıştıran kuantizasyon yöntemlerinin [8] gelişmesi, birkaç milyar parametrelik modellerin sıradan bir dizüstü bilgisayarda çalıştırılmasını mümkün kılmıştır. Ollama [9] gibi araçlar ise bu modellerin indirilip yerel olarak çalıştırılmasını tek bir komuta indirmektedir. Yerel çalışan bir modelde veriler bilgisayardan dışarı çıkmaz, kullanım başına ücret yoktur ve uygulama internet olmadan da çalışır.
 
-Yerel modellerin de sınırlılıkları vardır. Küçük modeller, bulut modellerine göre daha az bilgi içerir ve özellikle Türkçe gibi eğitim verisinde az temsil edilen dillerde daha zayıf kalabilir. Ayrıca bilmedikleri sorulara akıcı ama yanlış cevaplar üretebilirler; bu duruma halüsinasyon denir [10]. Model seçimi için yaptığımız ön denemede altı açık modelin hiçbiri "Türkiye'nin en uzun nehri hangisidir?" sorusunu doğru cevaplayamamış, modellerin çoğu var olmayan nehir adları uydurmuştur (Bölüm 2.4). Bu bulgu, modelin cevabını kullanıcının kendi belgelerine dayandıran **erişimle zenginleştirilmiş üretim** (Retrieval-Augmented Generation, RAG) [11] yaklaşımını projeye eklememizin temel gerekçesidir.
+Yerel modellerin de sınırlılıkları vardır. Küçük modeller, bulut modellerine göre daha az bilgi içerir ve özellikle Türkçe gibi eğitim verisinde az temsil edilen dillerde daha zayıf kalabilir. Ayrıca bilmedikleri sorulara akıcı ama yanlış cevaplar üretebilirler; bu duruma halüsinasyon denir [10]. Model seçimi için yaptığımız ön denemede altı açık modelin hiçbiri "Türkiye'nin en uzun nehri hangisidir?" sorusunu doğru cevaplayamamış, bazı modeller var olmayan nehir adları uydurmuştur (Bölüm 2.4). Bu bulgu, modelin cevabını kullanıcının kendi belgelerine dayandıran **erişimle zenginleştirilmiş üretim** (Retrieval-Augmented Generation, RAG) [11] yaklaşımını projeye eklememizin temel gerekçesidir.
 
 ### 1.2 Amaç ve kapsam
 
@@ -32,7 +32,7 @@ Bu projenin amacı, açık kaynaklı bir LLM ile tamamen kullanıcının bilgisa
 - Ollama'da yüklü modeller arasında arayüzden geçiş ve temperature, en fazla token sayısı gibi üretim ayarları,
 - Hazır sistem promptları (personalar) ve Türkçe cevap kuralları,
 - Sohbet geçmişinin SQLite veritabanında kalıcı olarak saklanması ve dışa aktarılması,
-- PDF, TXT ve Markdown belgeleri yükleyip bu belgeler hakkında soru sorma (RAG) ve cevabın dayandığı kaynak sayfanın gösterilmesi,
+- PDF ve TXT belgeleri yükleyip bu belgeler hakkında soru sorma (RAG) ve cevabın dayandığı kaynak sayfanın gösterilmesi,
 - İlk token süresi, saniye başına token ve toplam süre gibi performans göstergeleri.
 
 Proje, ders kapsamında ve kısıtlı bir sürede yapıldığı için şu konular bilinçli olarak **kapsam dışı** bırakılmıştır: bulut API'leri (OpenAI vb.), modellerin yeniden eğitilmesi veya ince ayarı (fine-tuning) ve çok kullanıcılı giriş sistemi. Hedef donanım, ayrı bir ekran kartı olmayan, 8–16 GB belleğe sahip dizüstü bilgisayarlardır.
@@ -99,12 +99,12 @@ Varsayılan modeli seçmek için ekipteki 8 GB'lık bir dizüstü bilgisayarda (
 
 Ön denemeden dört bulgu çıkmıştır:
 
-- **Boyut ve hız:** 3B ve daha küçük modeller belleğe tamamen sığmış ve saniyede 33–47 token üretmiştir. Bu hız, insanların okuma hızının çok üzerindedir. 7B modellerde ise katmanların %10–12'si işlemciye kaymış ve hız yaklaşık beş kat düşerek saniyede 8 token civarına inmiştir. 7B modellerin ilk yüklenmesi de 16–40 saniye sürmüştür.
+- **Boyut ve hız:** 3B ve daha küçük modeller belleğe tamamen sığmış ve saniyede yaklaşık 36–47 token üretmiştir. Bu hız, insanların okuma hızının çok üzerindedir. 7B modellerde ise katmanların %10–12'si işlemciye kaymış ve hız yaklaşık beş kat düşerek saniyede 8 token civarına inmiştir. 7B modellerin ilk yüklenmesi de 16–40 saniye sürmüştür.
 - **Türkçe:** Türkçesi en akıcı model qwen2.5:7b olmuştur. 3B ve daha küçük modeller arasında qwen2.5:3b ve gemma2:2b öne çıkmıştır. llama3.2:3b'nin cevaplarında anlamsız ifadeler ve İngilizce kelimeler görülmüştür. Phi-3-mini ise üç soruda da aynı ifadeyi tekrarlayan anlamsız bir döngüye girmiştir. Bu sıralama, model kartlarında belirtilen dil desteğiyle uyumludur [6], [12], [14].
 - **Akıl yürütme:** Basit yüzde hesabını Phi-3-mini dışındaki bütün modeller doğru yapmıştır.
-- **Bilgi:** "Türkiye'nin en uzun nehri" sorusunu hiçbir model doğru cevaplayamamıştır. Yalnızca gemma2:2b nehrin adını (Kızılırmak) doğru vermiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış söylemiştir. Diğer modeller var olmayan nehir adları uydurmuş ya da nehrin doğduğu ve döküldüğü yerleri yanlış vermiştir. Bu sonuç, küçük modellerde bilgi sorularına güvenilemeyeceğini göstermektedir. Belgeye dayalı cevap verilmesi gereken durumlar için RAG kullanılmasının gerekçesi de budur (Bölüm 2.3).
+- **Bilgi:** "Türkiye'nin en uzun nehri" sorusunu hiçbir model doğru cevaplayamamıştır. Yalnızca gemma2:2b nehrin adını (Kızılırmak) doğru vermiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış söylemiştir. qwen2.5:3b ve llama3.2:3b var olmayan nehir adları uydurmuş; qwen2.5:7b ve mistral:7b ise "Fırat" demiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış vermiştir. Phi-3-mini ise anlamlı bir cevap üretememiş, aynı ifadeyi tekrarlayan bir döngüye girmiştir. Bu sonuç, küçük modellerde bilgi sorularına güvenilemeyeceğini göstermektedir. Belgeye dayalı cevap verilmesi gereken durumlar için RAG kullanılmasının gerekçesi de budur (Bölüm 2.3).
 
-Bu sonuçlara göre **qwen2.5:3b varsayılan model** olarak seçilmiştir. Bu model 8 GB bellekte tamamen ekran kartında çalışmakta, 3B ve daha küçük modeller arasında en düzgün Türkçeyi üretmekte ve 32K'lık bağlam penceresi sayesinde RAG için yeterli alan sağlamaktadır. Daha hafif ve daha hızlı bir seçenek olarak gemma2:2b, karşılaştırma modeli olarak da llama3.2:3b arayüzde seçilebilir. Phi-3-mini Türkçede kullanılamadığı için, Mistral 7B ise qwen2.5:7b ile aynı hızda çalışmasına rağmen Türkçesi daha zayıf olduğu için elenmiştir. qwen2.5:7b, 16 GB veya daha fazla belleğe sahip makinelerde "kalite modu" olarak kullanılabilir.
+Bu sonuçlara göre **qwen2.5:3b varsayılan model** olarak seçilmiştir. Ön denemede bu modelin Türkçesi gemma2:2b ile benzer düzeydedir. Seçimde belirleyici olan üç özelliği vardır: 8 GB bellekte tamamen ekran kartında çalışması, 32K'lık bağlam penceresiyle (gemma2:2b'de 8K) RAG için yeterli alan sağlaması ve değerlendirilen aileler arasında en geniş çok dilli eğitime sahip olması [6]. Daha hafif ve daha hızlı bir seçenek olarak gemma2:2b, karşılaştırma modeli olarak da llama3.2:3b arayüzde seçilebilir. Phi-3-mini Türkçede kullanılamadığı için, Mistral 7B ise qwen2.5:7b ile aynı hızda çalışmasına rağmen Türkçesi daha zayıf olduğu için elenmiştir. qwen2.5:7b, 16 GB veya daha fazla belleğe sahip makinelerde "kalite modu" olarak kullanılabilir.
 
 ## Kaynakça (Bölüm 1–2)
 
