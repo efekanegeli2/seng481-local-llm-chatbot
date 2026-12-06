@@ -1,0 +1,163 @@
+# 3. Sistem Mimarisi ve Uygulama
+
+Bu bölümde geliştirilen uygulamanın bileşenleri, bileşenler arasındaki veri akışı ve tasarım kararlarının gerekçeleri açıklanmaktadır.
+
+## 3.1 Genel mimari
+
+Uygulama, tek bir bilgisayarda çalışan üç katmandan oluşur: kullanıcı arayüzü, uygulama mantığını içeren Python modülleri ve bu modüllerin kullandığı yerel servisler ile veri depoları. Bileşenler ve aralarındaki veri akışı Şekil 1'de gösterilmiştir. Büyük dil modeli (LLM) Ollama üzerinde yerel olarak çalıştığından, varsayılan kurulumda kullanıcının mesajları ve yüklediği belgeler cevap üretmek için dış bir servise gönderilmez. Modeller bir kez indirildikten sonra cevap üretimi internet bağlantısı gerektirmez.
+
+![Sistem mimarisi](../figures/mimari.png)
+
+**Şekil 1:** Sistem mimarisi ve bileşenler arası veri akışı
+
+Uygulamanın iki çalışma modu vardır:
+
+- **Serbest sohbet:** Kullanıcının mesajı, sistem promptu ve önceki mesajlarla birleştirilir. Oluşan mesaj listesi bağlam penceresine sığacak biçimde kırpılır ve modele gönderilir. Cevap, üretildikçe ekrana yazılır.
+- **Dokümanla sohbet:** Soruya en yakın metin parçaları vektör veritabanından bulunur ve soruyla birlikte modele verilir. Cevabın altında dayandığı belge ve sayfa gösterilir. Bu mod, Erişimle Zenginleştirilmiş Üretim (RAG) yaklaşımını kullanır.
+
+İki modda da başarılı her soru-cevap çifti SQLite veritabanına kaydedilir. Modüllerin görevleri Tablo 1'de özetlenmiştir.
+
+**Tablo 1:** Uygulama modülleri ve görevleri
+
+| Modül | Görev |
+|---|---|
+| `app/main.py` | Sayfa düzeni, sohbet akışı, geçmiş sohbetler listesi |
+| `app/llm_client.py` | Ollama ile iletişim, akışlı cevap, embedding, hata çevirimi |
+| `app/history.py` | Token tahmini, bağlam penceresine sığdırma, özetleme |
+| `app/prompts.py` | Sistem promptları, personalar, RAG şablonu |
+| `app/rag/` | Belge okuma ve parçalama (`loader.py`), indeksleme (`indexer.py`), arama ve kaynaklı cevap (`retriever.py`), belge arayüzü (`ui.py`) |
+| `app/storage.py` | Sohbetlerin SQLite'ta saklanması |
+| `app/metrics.py` | İlk token süresi, toplam süre ve token/saniye ölçümü |
+| `app/config.py` | Ayarların okunması ve doğrulanması |
+
+Mimaride modeller ile uygulama arasına tek bir geçiş noktası konmuştur: hiçbir modül Ollama'yı doğrudan çağırmaz, tüm istekler `llm_client.py` üzerinden geçer. Böylece hata yönetimi ve performans ölçümü tek yerde toplanmış, testlerde Ollama'nın yerine sahte bir istemci koymak kolaylaşmıştır.
+
+## 3.2 Teknoloji yığını
+
+Teknolojiler seçilirken üç ölçüt gözetilmiştir: yerel çalışabilmek, 8 GB bellekli bir dizüstü bilgisayarda kullanılabilmek ve altı kişilik bir ekibin kısa sürede kurup geliştirebilmesi. Seçimler ve gerekçeleri Tablo 2'de verilmiştir.
+
+**Tablo 2:** Kullanılan teknolojiler ve seçim gerekçeleri
+
+| Teknoloji | Kullanım amacı | Seçim gerekçesi |
+|---|---|---|
+| Ollama [1] | Modelleri indirme ve çalıştırma | macOS, Windows ve Linux'ta çalışır; sohbet ve embedding modellerini aynı yerel HTTP arayüzünden sunar |
+| `qwen2.5:3b` | Varsayılan sohbet modeli | 8 GB bellekte tamamen GPU'da çalışır; ön denemede hız ve Türkçe kalitesi dengeli bulunmuştur (Bölüm 2.4) |
+| `nomic-embed-text` [2] | Metin parçalarını ve soruları vektöre çevirme | Ollama ile çalışır; yaklaşık 270 MB boyutuyla sohbet modeliyle birlikte kullanılabilir |
+| Streamlit [3] | Web arayüzü | Arayüz Python ile yazılır; sohbet bileşenleri ve akışlı yazdırma hazırdır |
+| ChromaDB [4] | Vektör veritabanı | Ayrı bir sunucu gerektirmeden diske yazar; parça metnini ve üst verisini vektörle birlikte saklar |
+| SQLite [5] | Sohbet geçmişi | Sunucu ve kurulum gerektirmez; Python ile birlikte gelir ve işlem (transaction) desteği sunar |
+| pypdf [6] | PDF dosyalarından metin çıkarma | Yalnızca Python ile çalışır; metni sayfa sayfa verdiği için kaynak sayfası gösterilebilir |
+| pytest [7] | Otomatik testler | Sade yazım biçimi ve geçici veritabanları için uygun test altyapısı sağlar |
+
+RAG hattı için LangChain gibi hazır bir çatı kullanılmamıştır. Gereken adımlar sınırlı olduğundan parçalama, arama ve kaynak gösterimi doğrudan yazılmış, böylece her adımın davranışı denetlenebilir ve ayrı ayrı test edilebilir tutulmuştur.
+
+## 3.3 LLM istemcisi ve bağlam yönetimi
+
+**Akışlı cevap.** `LLMClient` sınıfı cevabı tek seferde (`chat`) ya da parça parça (`stream_chat`) döndürür. Arayüz ikinci yöntemi kullanır; kullanıcı cevabın tamamını beklemeden okumaya başlar. Akış bittiğinde cevabın metni ile token sayıları, yükleme süresi ve ilk token süresi aynı sonuç nesnesinde toplanır. Cevapların altında görülen ölçümler ile model karşılaştırma deneyindeki hız ölçümleri (Bölüm 4) aynı tanımlara dayanır.
+
+**Hata çevirimi.** Ollama'dan ve ağ katmanından gelen hatalar uygulamaya özgü, anlaşılır hatalara çevrilir. Ollama kapalıysa `ollama serve`, model yüklü değilse `ollama pull <model>` komutu önerilir; zaman aşımı da ayrı bir mesajla bildirilir. Bu hataların tümü ortak bir üst sınıftan (`LLMError`) türediği için arayüz tek bir hata türünü yakalayarak çökmeden devam eder.
+
+**Bağlam penceresi.** Dil modeli önceki mesajları kendisi hatırlamaz; her istekte konuşma yeniden gönderilir. Modelin işleyebileceği token sayısı sınırlı olduğu için uzayan konuşmaların kırpılması gerekir. Uygulamada bağlam penceresi varsayılan olarak 4096 token'dır. Bunun 1024 token'ı cevaba ayrılır, kalan 3072 token mesajlar için kullanılır. `history.py` kırpma sırasında şu kuralları uygular:
+
+1. Sistem promptu her zaman korunur.
+2. Kullanıcının son mesajı her zaman korunur.
+3. Önceki mesajlar en yeniden en eskiye doğru, bütçe dolana kadar eklenir.
+4. Kırpılan konuşma bir asistan cevabıyla başlamaz; böylece rol sırası bozulmaz.
+
+Kırpma yapıldığında kullanıcıya kısa bir not gösterilir. Son mesaj tek başına bütçeyi aşıyorsa istek gönderilmez ve daha kısa bir mesaj yazılması istenir.
+
+**Token tahmini.** Token sayısı, metin uzunluğundan tahmin edilir. Yaygın "4 karakter = 1 token" kuralı Türkçe için yetersiz kalmıştır: `qwen2.5:3b` ile yapılan ölçümde Türkçe metinlerde token başına yaklaşık 3,1, kısa Türkçe mesajlarda ise yaklaşık 2,0 karakter düşmüştür. Bağlamın taşmaması için tahminde token başına 2,5 karakter kullanılmış, mesaj ve istek başına sabit birer pay eklenmiştir.
+
+**Özetleme.** Kırpılan mesajlardaki bilgileri kısa maddelere dönüştüren bir özetleme fonksiyonu da geliştirilmiştir. Bu fonksiyon ek bir model çağrısı gerektirdiğinden arayüzde etkin değildir; mevcut sürümde kırpılan mesajlar modele gönderilmez.
+
+## 3.4 Kullanıcı arayüzü
+
+Arayüz, Streamlit ile tek sayfa olarak geliştirilmiştir. Kenar çubuğunda sohbet modu seçimi, "Yeni sohbet" düğmesi ve geçmiş sohbetler bulunur. Ana alanda ise mesajlar ve mesaj giriş kutusu yer alır. Serbest sohbet ekranı Şekil 2'de gösterilmiştir. Örnekte model, önceki mesajda verilen iki bilgiyi sonraki soruda kullanmıştır.
+
+![Serbest sohbet ekranı](../figures/arayuz-sohbet.png)
+
+**Şekil 2:** Serbest sohbet ekranı ve geçmiş sohbetler listesi
+
+Her cevabın altında model adı, toplam süre, üretim hızı, ilk token süresi ve token sayısı gösterilir. Model o istekte belleğe yüklendiyse yükleme süresi de eklenir. Böylece ilk mesajdaki gecikmenin nedeni kullanıcıya açıklanmış olur.
+
+Streamlit, her etkileşimde sayfanın kodunu baştan çalıştırır. Açık sohbet bu nedenle oturum durumunda (`st.session_state`) tutulur. Serbest sohbet ile doküman sohbetinin geçmişleri ayrıdır ve mod değiştirildiğinde birbirine karışmaz.
+
+Hata durumlarında uygulama çalışmaya devam eder ve kullanıcıya yapabileceği işlemi söyler. Model hata verirse ya da boş cevap dönerse o soru-cevap çifti geçmişe eklenmez. Geçmiş veritabanına erişilemezse bir uyarı gösterilir ve sohbet kaydedilmeden sürdürülebilir.
+
+> **[Güncellenecek, #9]** Model, persona, temperature ve en fazla token ayarlarının kenar çubuğuna eklenmesi sürüyor. Görev birleştirilince bu alt bölüme ayarların anlatımı ve ekran görüntüsü eklenecek.
+
+## 3.5 Sistem promptları ve personalar
+
+Sistem promptu, modelin rolünü ve cevap biçimini belirler. `prompts.py` içinde dört persona tanımlanmıştır:
+
+- **Genel Asistan:** Kısa ve doğrudan cevap verir.
+- **Ders Asistanı:** Konuyu tanım, örnek ve kontrol sorusu başlıklarıyla anlatır.
+- **Kod Yardımcısı:** Önce kod bloğu, ardından kısa bir açıklama verir.
+- **Türkçe Öğretmeni:** Cümledeki yazım ve dil bilgisi hatalarını düzeltip kuralını açıklar.
+
+Tüm personalara ortak üç kural eklenir: her zaman Türkçe cevap vermek, kısa yazmak ve bilinmeyen bir şeyi uydurmamak. Bu kurallar, küçük modellerin ön denemelerde görülen başka dile kayma, uzun yazma ve uydurma eğilimlerini azaltmak için yazılmıştır.
+
+Prompt sürümleri küçük denemelerle karşılaştırılmıştır. Kod Yardımcısı için altı soru üçer kez sorulduğunda, biçim kuralının yeri sonucu belirgin biçimde değiştirmiştir. Kural rol tanımının içindeyken 18 cevabın 5'inde, promptun sonundayken 8'inde, en başındayken 12'sinde kod bloğu üretilmiştir. Bu nedenle kural en başa alınmıştır. Türkçe Öğretmeni'nde ise denenen sürümlerin hiçbiri 13 beklenen düzeltme ya da korumanın 5'inden fazlasını sağlayamamıştır. Bu sonuç, sorunun prompttan çok 3 milyar parametreli modelin sınırından kaynaklandığını düşündürmektedir. Örneklem küçük olduğu için bu sayılar yalnızca prompt sürümlerini karşılaştırmak amacıyla kullanılmıştır.
+
+> **[Güncellenecek, #9]** Arayüz şu an yalnızca Genel Asistan personasını kullanıyor. Persona seçimi eklenince bu alt bölüm güncellenecek.
+
+## 3.6 Dokümanla sohbet (RAG hattı)
+
+Küçük dil modelleri, özellikle Türkiye'ye özgü bilgi sorularında uydurma cevaplar verebilmektedir (Bölüm 2.4). Dokümanla sohbet modu, cevabı kullanıcının yüklediği belgeye dayandırarak bu sorunu azaltmayı amaçlar. Hat, belgenin indekslenmesi ve sorunun cevaplanması olmak üzere iki aşamadan oluşur.
+
+**İndeksleme.** Kullanıcının yüklediği PDF ya da TXT dosyası şu adımlardan geçer:
+
+1. **Okuma:** Metin sayfa sayfa çıkarılır; satır sonunda bölünen kelimeler ve fazla boşluklar düzeltilir. Metin içermeyen (taranmış) ya da parola korumalı PDF'ler için açıklayıcı bir hata verilir.
+2. **Parçalama:** Her sayfa en fazla 800 karakterlik parçalara bölünür. Kesme noktası 500–800 karakter aralığında sırasıyla paragraf, cümle, satır ve kelime sınırında aranır. Ardışık parçalar yaklaşık 100 karakter örtüşür; böylece sınıra denk gelen bilginin kaybolma olasılığı azalır. Parçalar sayfa sınırını aşmadığı için her parçanın tek bir sayfa numarası vardır.
+3. **Vektöre çevirme:** Parçalar `nomic-embed-text` ile vektöre dönüştürülür. Model, belge ve sorgu metinleri için farklı önekler beklediğinden [2] parçalara `search_document:`, sorulara `search_query:` öneki eklenir.
+4. **Saklama:** Vektörler, parça metni, dosya adı ve sayfa numarasıyla birlikte ChromaDB'ye yazılır. Dosya içeriğinin SHA-256 özeti de saklanır. Aynı dosya yeniden yüklendiğinde tekrar indekslenmez; aynı adla farklı bir içerik yüklendiğinde eski parçalar yenileriyle değiştirilir.
+
+**Cevaplama.** Soru vektöre çevrilir ve kosinüs benzerliğine göre en yakın dört parça getirilir. Parçalar bağlam penceresine sığmazsa en az benzer olanlar çıkarılır. Kalan parçalar ve soru, modele yalnızca verilen bağlamı kullanmasını söyleyen bir şablona yerleştirilir. Küçük modeller sondaki talimata daha iyi uyduğu için soru ve talimat bağlamdan sonra yazılır. Cevapların tutarlı olması için temperature değeri 0 alınır. Her belge sorusu bağımsız değerlendirilir; önceki sorular modele gönderilmez.
+
+Cevap bağlamda yoksa modelden "Bu bilgi dokümanda bulunamadı." yazması istenir. Bu karar için bir benzerlik eşiği kullanılması da denenmiştir. Ancak ilgisiz sorular 0,65–0,68, ilgili sorular 0,68–0,82 aralığında benzerlik aldığından iki grubu güvenle ayıran bir eşik bulunamamış ve karar şablondaki talimata bırakılmıştır.
+
+**Kaynak gösterimi.** Modele giden dört parçanın tümünü kaynak olarak göstermek, cevapla ilgisi olmayan sayfaları da listeleyecektir. Bunun yerine cevapta geçip soruda geçmeyen kelime ve sayıları en çok içeren parça asıl kaynak olarak seçilir. Türkçe ekler nedeniyle kelimelerin ilk beş harfi karşılaştırılır. Cevap bulunamadıysa kaynak gösterilmez. Şekil 3'te iki durum birlikte görülmektedir: ilk soru belgenin 2. sayfasına dayanarak cevaplanmış, belgede yer almayan ikinci bilgi için ise "bulunamadı" cevabı verilmiştir. Kullanılan belge, testler için hazırlanmış kurgusal bir kütüphane yönergesidir.
+
+![Dokümanla sohbet ekranı](../figures/arayuz-rag.png)
+
+**Şekil 3:** Dokümanla sohbet ekranı, kaynak gösterimi ve belgede bulunmayan bilgi
+
+## 3.7 Konfigürasyon ve sohbet geçmişi
+
+**Konfigürasyon.** Model adı, Ollama adresi, temperature, en fazla token, bağlam uzunluğu ve veri yolları `config.py` üzerinden yönetilir. Uygulama hiçbir ayar dosyası olmadan varsayılan değerlerle çalışır. Değerler sırasıyla varsayılanlar, `config.yaml`, `.env` dosyası ve ortam değişkenlerinden okunur; aynı ayar birden fazla yerde tanımlıysa sonraki kaynak geçerli olur. Geçersiz değerler ve `config.yaml` içindeki bilinmeyen ayar adları açılışta açıklayıcı bir hatayla bildirilir. Kişisel ayar dosyaları sürüm kontrolüne eklenmez.
+
+**Sohbet geçmişi.** Sohbetler SQLite'ta iki tabloda saklanır: `conversations` tablosu başlık, mod ve zaman bilgilerini; `messages` tablosu rol, içerik, performans ölçümü ve kaynakları tutar. Bir soru ile cevabı aynı işlem içinde yazılır; yazma sırasında hata olursa ikisi de kaydedilmez. Bir sohbet silindiğinde mesajları da silinir. Sohbet başlığı ilk kullanıcı mesajından üretilir ve sonradan değiştirilebilir. Uygulama yeniden başlatıldığında eski bir sohbet kenar çubuğundan açılabilir ve kaldığı yerden sürdürülebilir.
+
+Streamlit kodu farklı iş parçacıklarında çalıştırabildiğinden ortak bir veritabanı bağlantısı paylaşılmaz; her işlem kendi bağlantısını açar.
+
+> **[Güncellenecek, #15]** Sohbeti Markdown/JSON olarak dışa aktarma henüz geliştirilmedi. Görev birleştirilince buraya bir paragraf eklenecek.
+
+## 3.8 Test yaklaşımı
+
+Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 259 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
+
+- **Birim testleri:** Bağlam kırpma, parçalama, prompt oluşturma, ayar okuma, hata çevirimi ve ölçüm hesapları tek başına sınanır.
+- **Veri katmanı testleri:** SQLite ve ChromaDB, her testte oluşturulan geçici klasörlerle çalıştırılır. Böylece kullanıcının gerçek verilerine dokunmadan kaydetme, silme ve yeniden açma davranışı doğrulanır.
+- **Arayüz testleri:** Streamlit'in `AppTest` aracıyla mesaj gönderme, hata gösterme, sohbeti yeniden açma, yeniden adlandırma ve silme akışları tarayıcı açılmadan denenir.
+
+Testlerde Ollama yerine önceden belirlenmiş cevaplar döndüren sahte nesneler kullanılır. Testler bu sayede model indirmeden ve modelin değişken cevaplarından etkilenmeden birkaç saniyede tamamlanır. Bu yaklaşım modelin cevap kalitesini ölçmez; kalite ve hız, gerçek modellerle yapılan deneylerde ayrıca değerlendirilir (Bölüm 4).
+
+Geliştirme, GitHub üzerinde görev başına ayrı dal ve çekme isteği (pull request) ile yürütülmüştür.
+
+## Bu bölümün kaynakları
+
+> **[Birleştirme notu]** Numaralar bu bölüme özeldir; ortak kaynakçada metindeki ilk geçiş sırasına göre yeniden verilecek (#32).
+
+[1] Ollama, "Ollama," 2026. [Çevrimiçi]. Erişim: https://ollama.com [Erişim tarihi: 6 Ara 2026].
+
+[2] Nomic AI, "nomic-embed-text-v1.5," Hugging Face. [Çevrimiçi]. Erişim: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 [Erişim tarihi: 6 Ara 2026].
+
+[3] Streamlit, "Streamlit documentation." [Çevrimiçi]. Erişim: https://docs.streamlit.io [Erişim tarihi: 6 Ara 2026].
+
+[4] Chroma, "Chroma documentation." [Çevrimiçi]. Erişim: https://docs.trychroma.com [Erişim tarihi: 6 Ara 2026].
+
+[5] SQLite, "About SQLite." [Çevrimiçi]. Erişim: https://www.sqlite.org/about.html [Erişim tarihi: 6 Ara 2026].
+
+[6] pypdf, "pypdf documentation." [Çevrimiçi]. Erişim: https://pypdf.readthedocs.io [Erişim tarihi: 6 Ara 2026].
+
+[7] pytest, "pytest documentation." [Çevrimiçi]. Erişim: https://docs.pytest.org [Erişim tarihi: 6 Ara 2026].
