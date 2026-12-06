@@ -1,0 +1,29 @@
+# Uygulama ayarları (#4). Kullanmak için kopyalayın:
+#   Windows:     copy config.example.yaml config.yaml
+#   macOS/Linux: cp config.example.yaml config.yaml
+# config.yaml git'e eklenmez; sadece değiştirmek istediğiniz satırları bırakabilirsiniz.
+# Aynı ayarlar .env / ortam değişkenleriyle ezilebilir (bkz. .env.example).
+
+# Ollama sunucusunun adresi
+ollama_host: http://localhost:11434
+
+# Sohbet modeli (önce: ollama pull qwen2.5:3b). Seçim gerekçesi: docs/model-secimi.md
+model: qwen2.5:3b
+
+# Doküman ile sohbet (RAG) için embedding modeli
+embed_model: nomic-embed-text
+
+# 0 = tutarlı/kararlı, 1+ = yaratıcı. null = modelin kendi varsayılanı
+temperature: null
+
+# Cevap için ayrılan en fazla token (Ollama: num_predict)
+max_tokens: 1024
+
+# Modelin bir istekte gördüğü en fazla token (Ollama: num_ctx). max_tokens'tan büyük olmalı.
+context_length: 4096
+
+# Ollama isteği zaman aşımı (saniye)
+timeout: 120
+
+# RAG indeksinin tutulduğu klasör
+chroma_dir: chroma_db

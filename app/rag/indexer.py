@@ -38,6 +38,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Sequence
 
+from app.config import settings
 from app.llm_client import DEFAULT_EMBED_MODEL
 from app.rag.loader import CHUNK_OVERLAP, CHUNK_SIZE, MIN_CHUNK_SIZE, Chunk, FileInput, load_document
 from app.rag.loader import _name_of, _read_bytes  # loader ile aynı dosya adı/okuma kuralları
@@ -45,7 +46,7 @@ from app.rag.loader import _name_of, _read_bytes  # loader ile aynı dosya adı/
 if TYPE_CHECKING:
     from app.llm_client import LLMClient
 
-DEFAULT_DB_DIR = "chroma_db"  # .gitignore'da
+DEFAULT_DB_DIR = settings.chroma_dir  # varsayılan "chroma_db" (.gitignore'da)
 DEFAULT_COLLECTION = "documents"
 DOCUMENT_PREFIX = "search_document: "
 QUERY_PREFIX = "search_query: "
