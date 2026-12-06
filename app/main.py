@@ -9,6 +9,7 @@ project_root = str(Path(__file__).resolve().parents[1])
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+from app.config import settings  # noqa: E402
 from app.history import DEFAULT_CONTEXT_LENGTH, DEFAULT_REPLY_RESERVE, fit_to_context  # noqa: E402
 from app.llm_client import DEFAULT_MODEL, LLMClient, LLMError  # noqa: E402
 from app.metrics import Metrics, format_metrics  # noqa: E402
@@ -40,7 +41,11 @@ def answer_chat(client, messages, model):
     if context.was_trimmed:
         st.caption("Önceki bazı mesajlar modelin bağlam penceresine sığmadı.")
 
-    options = {"context_length": DEFAULT_CONTEXT_LENGTH, "max_tokens": DEFAULT_REPLY_RESERVE}
+    options = {
+        "context_length": DEFAULT_CONTEXT_LENGTH,
+        "max_tokens": DEFAULT_REPLY_RESERVE,
+        "temperature": settings.temperature,  # None ise gönderilmez (modelin varsayılanı)
+    }
     with st.spinner("Düşünüyor…"):
         stream = client.stream_chat(context.messages, model=model, options=options)
         content = st.write_stream(stream)

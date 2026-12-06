@@ -26,12 +26,14 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Mapping, Sequence
 
+from app.config import settings
+
 if TYPE_CHECKING:
     from app.llm_client import LLMClient
 
-# #4 (config) tamamlanınca bu varsayılanlar config'ten okunabilir.
-DEFAULT_CONTEXT_LENGTH = 4096
-DEFAULT_REPLY_RESERVE = 1024
+# config.yaml / .env'den gelir (#4): context_length ve max_tokens.
+DEFAULT_CONTEXT_LENGTH = settings.context_length
+DEFAULT_REPLY_RESERVE = settings.max_tokens
 
 CHARS_PER_TOKEN = 2.5
 TOKENS_PER_MESSAGE = 6

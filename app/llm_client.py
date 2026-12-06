@@ -15,7 +15,6 @@ Arayüz ve diğer modüller Ollama'yı doğrudan çağırmaz, bu modülü kullan
 
 from __future__ import annotations
 
-import os
 import time
 from dataclasses import dataclass, field
 from typing import Any, Iterator, Mapping, Sequence
@@ -23,10 +22,13 @@ from typing import Any, Iterator, Mapping, Sequence
 import httpx
 import ollama
 
-DEFAULT_HOST = "http://localhost:11434"
-DEFAULT_MODEL = "qwen2.5:3b"
-DEFAULT_EMBED_MODEL = "nomic-embed-text"
-DEFAULT_TIMEOUT = 120.0
+from app.config import settings
+
+# Değerler app/config.py'den gelir (config.yaml / .env ile değiştirilebilir, #4).
+DEFAULT_HOST = settings.ollama_host
+DEFAULT_MODEL = settings.model
+DEFAULT_EMBED_MODEL = settings.embed_model
+DEFAULT_TIMEOUT = settings.timeout
 
 Message = Mapping[str, str]  # {"role": "system" | "user" | "assistant", "content": "..."}
 
@@ -102,7 +104,7 @@ class ChatStream:
 # --------------------------------------------------------------------------- istemci
 class LLMClient:
     def __init__(self, host: str | None = None, timeout: float = DEFAULT_TIMEOUT, _client: Any = None):
-        self.host = host or os.getenv("OLLAMA_HOST") or DEFAULT_HOST
+        self.host = host or DEFAULT_HOST  # OLLAMA_HOST ortam değişkeni config üzerinden okunur
         self.timeout = timeout
         self._client = _client or ollama.Client(host=self.host, timeout=timeout)
 

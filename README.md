@@ -22,6 +22,18 @@ pytest                              # testler
 streamlit run app/main.py           # uygulama → http://localhost:8501
 ```
 
+### Ayarlar
+
+Model adı, Ollama adresi, temperature, max token ve bağlam uzunluğu `app/config.py` üzerinden yönetilir. Hiçbir dosya olmadan varsayılanlarla çalışır. Değiştirmek için:
+
+```bash
+cp config.example.yaml config.yaml   # Windows: copy config.example.yaml config.yaml
+cp .env.example .env                 # isteğe bağlı
+```
+
+Öncelik (sondaki kazanır): varsayılanlar → `config.yaml` → `.env` → terminaldeki ortam değişkenleri.
+Örnek: `CHATBOT_MODEL=gemma2:2b streamlit run app/main.py`. Kodda ayarlara `from app.config import settings` ile erişilir (`settings.model`, `settings.ollama_host` …). `config.yaml` ve `.env` git'e eklenmez.
+
 ## Proje yapısı
 
 ```
