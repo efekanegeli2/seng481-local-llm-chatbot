@@ -9,12 +9,15 @@ project_root = str(Path(__file__).resolve().parents[1])
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+from datetime import datetime  # noqa: E402
+
 from app import storage  # noqa: E402
 from app.config import settings  # noqa: E402
+from app.export import ExportInfo, export_filename, to_json, to_markdown  # noqa: E402
 from app.history import DEFAULT_CONTEXT_LENGTH, DEFAULT_REPLY_RESERVE, fit_to_context  # noqa: E402
 from app.llm_client import DEFAULT_MODEL, LLMClient, LLMError  # noqa: E402
 from app.metrics import Metrics, format_metrics  # noqa: E402
-from app.prompts import build_messages  # noqa: E402
+from app.prompts import DEFAULT_PERSONA, build_messages, get_persona  # noqa: E402
 
 
 def render_answer_details(message):
@@ -168,6 +171,49 @@ def history_sidebar(store, history_key, mode):
             )
 
 
+# --------------------------------------------------------------------------- dışa aktarma (#15)
+def export_info(store, history_key, mode, messages):
+    """Dosya başlığı ve üst bilgisi: kayıtlı sohbetse veritabanındaki başlık ve başlangıç zamanı."""
+    title, created_at = None, None
+    conversation_id = st.session_state.get(conversation_key(history_key))
+    if store is not None and conversation_id is not None:
+        try:
+            conversation = store.get_conversation(conversation_id)
+            title = conversation.title
+            created_at = datetime.fromisoformat(conversation.created_at).astimezone()
+        except (storage.StorageError, ValueError):
+            pass
+    if title is None:
+        first_user = next((m["content"] for m in messages if m["role"] == "user"), "")
+        title = storage.make_title(first_user)
+    # Persona: sohbet modu şu an varsayılan personayı kullanıyor (build_messages); RAG'de persona yok.
+    persona = None if mode == "document" else get_persona(DEFAULT_PERSONA).label
+    return ExportInfo(title=title, model=DEFAULT_MODEL, persona=persona, mode=mode, created_at=created_at)
+
+
+def export_section(container, store, history_key, mode, messages):
+    if not messages:
+        return
+    info = export_info(store, history_key, mode, messages)
+    with container:
+        st.subheader("Dışa aktar")
+        left, right = st.columns(2)
+        left.download_button(
+            "Markdown (.md)",
+            data=to_markdown(messages, info),
+            file_name=export_filename(info, "md"),
+            mime="text/markdown",
+            key=f"export-md-{history_key}",
+        )
+        right.download_button(
+            "JSON (.json)",
+            data=to_json(messages, info),
+            file_name=export_filename(info, "json"),
+            mime="application/json",
+            key=f"export-json-{history_key}",
+        )
+
+
 # --------------------------------------------------------------------------- sayfa
 def main():
     st.set_page_config(page_title="Yerel LLM Chatbot", page_icon="💬")
@@ -183,6 +229,7 @@ def main():
         st.session_state[history_key] = []
     store = open_store()
     history_sidebar(store, history_key, store_mode)
+    export_slot = st.sidebar.container()
     messages = st.session_state[history_key]
     client = LLMClient()
 
@@ -192,7 +239,7 @@ def main():
 
         from app.rag.indexer import IndexerError
         from app.rag.retriever import RetrieverError
-        from app.rag.ui import document_sidebar, stream_document_answer
+        from app.rag.ui import document_sidebar
 
         index = document_sidebar(client)
         generation_errors = (LLMError, IndexerError, RetrieverError, ChromaError, OSError)
@@ -202,6 +249,15 @@ def main():
     for message in messages:
         render_message(message)
 
+    try:
+        chat_turn(client, store, history_key, store_mode, messages, document_mode, index, generation_errors)
+    finally:
+        # Tur bittikten sonra doldurulur ki yeni cevap da dosyaya girsin.
+        export_section(export_slot, store, history_key, store_mode, messages)
+
+
+def chat_turn(client, store, history_key, store_mode, messages, document_mode, index, generation_errors):
+    """Kullanıcıdan bir mesaj alır, cevabı akışla gösterir ve başarılıysa kaydeder."""
     placeholder = "Belgeye bir soru sorun" if document_mode else "Mesajınızı yazın"
     prompt = (
         st.chat_input(placeholder, disabled=document_mode and index is None) or ""
@@ -214,6 +270,8 @@ def main():
     with st.chat_message("assistant"):
         try:
             if document_mode:
+                from app.rag.ui import stream_document_answer
+
                 answer = stream_document_answer(index, client, prompt, DEFAULT_MODEL)
             else:
                 answer = answer_chat(client, [*messages, user_message], DEFAULT_MODEL)

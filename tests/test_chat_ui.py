@@ -99,6 +99,33 @@ def test_rename_and_delete_conversation(monkeypatch):
     assert not [b for b in app.sidebar.button if b.key and b.key.startswith("conversation-")]
 
 
+def test_export_buttons_include_the_latest_answer(monkeypatch):
+    import app.export
+
+    fake_ollama(monkeypatch)
+    exported = []
+    original = app.export.to_markdown
+
+    def recording_to_markdown(messages, info):
+        exported.append(([m["content"] for m in messages], info))
+        return original(messages, info)
+
+    monkeypatch.setattr(app.export, "to_markdown", recording_to_markdown)
+    app_test = open_app()
+    assert not app_test.get("download_button")  # boş sohbette dışa aktarma yok
+
+    app_test.chat_input[0].set_value("İlk soru").run()
+    app_test.chat_input[0].set_value("İkinci soru").run()
+    assert not app_test.exception
+
+    labels = [b.proto.label for b in app_test.get("download_button")]
+    assert labels == ["Markdown (.md)", "JSON (.json)"]
+    contents, info = exported[-1]
+    assert contents == ["İlk soru", "Örnek yanıt", "İkinci soru", "Örnek yanıt"]
+    assert (info.title, info.mode) == ("İlk soru", "chat")
+    assert info.created_at is not None  # kayıtlı sohbetin başlangıç zamanı
+
+
 def test_connection_error_does_not_store_a_failed_turn(monkeypatch):
     def chat(**_):
         raise ConnectionError("Sunucu kapalı")
