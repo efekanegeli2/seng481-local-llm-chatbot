@@ -178,6 +178,12 @@ class LLMClient:
             response = self._client.embed(model=model, input=list(texts))
         return [list(vector) for vector in response.embeddings]
 
+    # ---- bellek
+    def unload(self, model: str) -> None:
+        """Modeli bellekten boşaltır; Ollama'nın istem önbelleği de silinir (deneyler için, #22)."""
+        with self._errors(model):
+            self._client.generate(model=model, keep_alive=0)
+
     # ---- hata çevirimi
     def _errors(self, model: str | None = None):
         return _ErrorTranslator(self.host, model)

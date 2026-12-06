@@ -24,8 +24,10 @@ python eval/analiz.py rapor                      # -> eval/results/ozet.csv, kat
 
 - **Ayarlar:** `temperature=0`, `seed=42`, `max_tokens=512`; bütün modellere aynı sistem promptu
   (`--sistem` ile değiştirilebilir). `rag` kategorisi varsayılan olarak atlanır: RAG açık/kapalı karşılaştırması #23'te.
-- **Hız:** `app/metrics.py` (#14) ile ölçülür, arayüzdeki sayılarla aynı tanımlar. Her modelde ilk soru bir
-  kez ısıtma için sorulur ve kaydedilmez; soğuk başlangıçlı ölçümler özete girmez.
+- **Hız:** `app/metrics.py` (#14) ile ölçülür, arayüzdeki sayılarla aynı tanımlar. Sorular tur tur
+  sorulur (`--tekrar` = tur sayısı). Ollama aynı istemi önbellekten hızlı cevapladığı için her turdan önce model
+  bellekten boşaltılır ve soru setinde olmayan bir soruyla ısıtılır; ısıtma kaydedilmez. Soğuk başlangıçlı
+  ölçümler özete girmez.
 - **Donanım:** her çalıştırmada `results/donanim.json` yazılır (işlemci, RAM, GPU, Ollama sürümü);
   modelin bellekte kapladığı yer `results.csv`'de `model_bellek_gb` / `model_vram_gb` sütunlarındadır.
 
