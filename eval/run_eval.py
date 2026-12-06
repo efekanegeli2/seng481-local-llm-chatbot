@@ -14,9 +14,12 @@ Kullanım:
 Yarıda kesilirse (Ctrl+C, elektrik vb.) aynı komut tekrar çalıştırılınca kaldığı yerden devam
 eder: her cevap geldiği anda CSV'ye yazılır, yapılmış (model, soru, tekrar) atlanır.
 
-Hız ölçümü app.metrics ile yapılır (#14), arayüzdeki sayılarla aynı tanımlar. Her modelde ilk
-soru ölçümden önce bir kez ısıtma için sorulur ve kaydedilmez. "rag" kategorisi varsayılan
-olarak atlanır: dokümanlı sorular RAG açık/kapalı karşılaştırmasında (#23) kullanılır.
+Hız ölçümü app.metrics ile yapılır (#14), arayüzdeki sayılarla aynı tanımlar. Ollama, model
+bellekte kaldıkça gördüğü istemleri önbellekte tutar; aynı soru yeniden sorulunca ilk token
+süresi olduğundan kısa çıkar. Bu yüzden sorular tur tur sorulur (--tekrar = tur sayısı), her
+turdan önce model bellekten boşaltılıp soru setinde olmayan bir soruyla ısıtılır. Isıtma
+kaydedilmez. "rag" kategorisi varsayılan olarak atlanır: dokümanlı sorular RAG açık/kapalı
+karşılaştırmasında (#23) kullanılır.
 """
 
 from __future__ import annotations
@@ -48,6 +51,7 @@ DEFAULT_MODELS = ["qwen2.5:3b", "llama3.2:3b", "gemma2:2b"]
 CATEGORIES = ("genel", "turkce", "mantik", "kod", "rag")
 DEFAULT_CATEGORIES = ("genel", "turkce", "mantik", "kod")
 DEFAULT_SYSTEM = "Sen yardımsever bir asistansın. Türkçe, doğru ve net cevap ver."
+WARMUP_QUESTION = "Merhaba, kendini kısaca tanıtır mısın?"  # soru setinde olmamalı (istem önbelleği)
 DEFAULT_OPTIONS = {"temperature": 0, "seed": 42, "max_tokens": 512}
 
 FIELDS = [
@@ -142,9 +146,9 @@ class ResultWriter:
 
 
 # --------------------------------------------------------------------------- deney
-def build_messages(question: Question, system: str | None) -> list[dict[str, str]]:
+def build_messages(text: str, system: str | None) -> list[dict[str, str]]:
     messages = [{"role": "system", "content": system}] if system else []
-    return messages + [{"role": "user", "content": question.soru}]
+    return messages + [{"role": "user", "content": text}]
 
 
 MemoryProbe = Callable[[str], "tuple[float | None, float | None]"]
@@ -176,23 +180,27 @@ def run_eval(
         if model not in installed:
             log(f"! {model} yüklü değil, atlanıyor (ollama pull {model})")
             continue
-        todo = [(q, r) for q in questions for r in range(repeat) if (model, q.id, r) not in skip]
+        todo = [(q, r) for r in range(repeat) for q in questions if (model, q.id, r) not in skip]
         if not todo:
             log(f"== {model}: hepsi zaten yapılmış, atlanıyor")
             continue
-        load = warmup(client, model)
-        warmup(client, model, build_messages(todo[0][0], system), options)
-        mem_gb, vram_gb = memory(model) if memory else (None, None)
-        mem_note = f", bellekte {mem_gb:.1f} GB" if mem_gb else ""
-        log(f"== {model}: {len(todo)} cevap (yükleme {load.total_s:.1f} sn{mem_note})")
+        current_round = None
         for i, (q, r) in enumerate(todo, 1):
+            if r != current_round:
+                current_round = r
+                client.unload(model)  # önceki turun istem önbelleği ilk token süresini kısaltmasın
+                load = warmup(client, model)
+                warmup(client, model, build_messages(WARMUP_QUESTION, system), options)
+                mem_gb, vram_gb = memory(model) if memory else (None, None)
+                mem_note = f", bellekte {mem_gb:.1f} GB" if mem_gb else ""
+                log(f"== {model}, tur {r + 1}/{repeat}: yükleme {load.total_s:.1f} sn{mem_note}")
             row: dict[str, Any] = {
                 "model": model, "soru_id": q.id, "kategori": q.kategori, "tekrar": r,
                 "soru": q.soru, "beklenen": q.beklenen, "model_bellek_gb": _round(mem_gb),
                 "model_vram_gb": _round(vram_gb), "zaman": datetime.now().isoformat(timespec="seconds"),
             }
             try:
-                result = measure(client, build_messages(q, system), model, options)
+                result = measure(client, build_messages(q.soru, system), model, options)
             except LLMTimeoutError as e:
                 row.update(cevap="", hata=str(e) or "zaman aşımı")
                 log(f"   [{i}/{len(todo)}] {q.id}: ✗ {row['hata']}")

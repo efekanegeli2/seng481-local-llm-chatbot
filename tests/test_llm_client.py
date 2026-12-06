@@ -45,6 +45,11 @@ class FakeOllama:
             return part(self.reply, done=True, **FINAL_STATS)
         return iter([part(c) for c in self.chunks] + [part("", done=True, **FINAL_STATS)])
 
+    def generate(self, model, keep_alive=None):
+        self.calls.append(dict(model=model, keep_alive=keep_alive))
+        if self.error:
+            raise self.error
+
     def embed(self, model, input):
         self.calls.append(dict(model=model, input=input))
         if self.error:
@@ -162,6 +167,18 @@ def test_embed_errors_are_translated(error, expected):
     client, _ = make(error=error)
     with pytest.raises(expected):
         client.embed(["metin"], model="nomic-embed-text")
+
+
+def test_unload_asks_ollama_to_drop_the_model():
+    client, fake = make()
+    client.unload("qwen2.5:3b")
+    assert fake.calls == [dict(model="qwen2.5:3b", keep_alive=0)]
+
+
+def test_unload_errors_are_translated():
+    client, _ = make(error=ConnectionError("kapalı"))
+    with pytest.raises(OllamaConnectionError):
+        client.unload("qwen2.5:3b")
 
 
 def test_all_errors_share_base_class():

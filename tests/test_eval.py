@@ -27,18 +27,29 @@ def part(content, done=False, **stats):
 
 
 class FakeOllama:
-    """Akışlı cevap veren sahte Ollama; cevap metni model ve sorudan üretilir."""
+    """Akışlı cevap veren sahte Ollama; cevap metni model ve sorudan üretilir.
+
+    Gerçeği gibi, model bellekte kaldıkça gördüğü istemleri önbellekte tutar ("cached").
+    """
 
     def __init__(self, models=("qwen2.5:3b", "gemma2:2b"), fail_on=None, error=None):
         self.models, self.fail_on, self.error = models, fail_on, error
         self.calls = []
+        self.cache = set()
+
+    def generate(self, model, keep_alive=None):
+        if keep_alive == 0:  # modeli bellekten boşalt: önbellek de gider
+            self.cache = {c for c in self.cache if c[0] != model}
 
     def list(self):
         return SimpleNamespace(models=[SimpleNamespace(model=m) for m in self.models])
 
     def chat(self, model, messages, options=None, stream=False):
         question = messages[-1]["content"]
-        self.calls.append(dict(model=model, question=question, messages=messages, options=options))
+        prompt = (model, json.dumps(messages))
+        self.calls.append(dict(model=model, question=question, messages=messages, options=options,
+                               cached=prompt in self.cache))
+        self.cache.add(prompt)
         if self.error or (self.fail_on and self.fail_on in question):
             raise self.error or LLMTimeoutError("zaman aşımı")
         final = dict(prompt_eval_count=12, eval_count=40, total_duration=NS, load_duration=int(0.01 * NS),
@@ -117,8 +128,8 @@ def test_run_eval_records_every_answer_and_skips_warmups(tmp_path, questions):
     rows = read_rows(tmp_path / "r.csv")
     assert n == len(rows) == 2 * 3 * 2
     assert list(rows[0]) == FIELDS
-    # her model için 2 ısıtma (yükleme + ilk soru) + 6 ölçüm
-    assert len(fake.calls) == 2 * (2 + 6)
+    # her model ve turda 2 ısıtma (yükleme + ısıtma sorusu) + 3 ölçüm
+    assert len(fake.calls) == 2 * 2 * (2 + 3)
     first = rows[0]
     assert first["model"] == "qwen2.5:3b" and first["soru_id"] == "genel-01" and first["tekrar"] == "0"
     assert first["cevap"] == "qwen2.5:3b cevabı: Soru 1?"
@@ -133,7 +144,19 @@ def test_run_eval_uses_system_prompt_and_options(tmp_path, questions):
     measured = fake.calls[-1]
     assert measured["messages"][0] == {"role": "system", "content": "Kısa cevap ver."}
     assert measured["options"]["temperature"] == 0 and measured["options"]["num_predict"] == 64
-    assert fake.calls[1]["messages"] == measured["messages"]  # ısıtma aynı istekle
+    warm = fake.calls[1]  # ısıtma: aynı sistem promptu ve ayarlar, ama ölçülmeyen bir soru
+    assert warm["messages"][0] == measured["messages"][0] and warm["options"] == measured["options"]
+
+
+def test_measured_prompts_never_come_from_the_prompt_cache(tmp_path, questions):
+    client, fake = client_with()
+    asked = {x.soru for x in questions}
+    for name in ("a.csv", "b.csv"):  # ikincisi: model hâlâ bellekteyken deneyi baştan başlatmak
+        run_eval.run_eval(client, ["qwen2.5:3b"], questions, ResultWriter(tmp_path / name), repeat=3,
+                          log=lambda _: None)
+    measured = [c for c in fake.calls if c["question"] in asked]
+    assert len(measured) == 2 * 3 * 3
+    assert not [c["question"] for c in measured if c["cached"]]
 
 
 def test_run_eval_skips_missing_models(tmp_path, questions):
