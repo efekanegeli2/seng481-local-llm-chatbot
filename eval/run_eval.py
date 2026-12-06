@@ -58,7 +58,7 @@ FIELDS = [
 ]
 
 
-# -------------------------------------------------------------------------- soru seti
+# --------------------------------------------------------------------------- soru seti
 class QuestionFileError(ValueError):
     """Soru dosyası okunamadı veya biçimi hatalı."""
 
