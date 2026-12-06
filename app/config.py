@@ -47,6 +47,7 @@ class Settings:
     context_length: int = 4096  # bağlam penceresi (num_ctx)
     timeout: float = 120.0  # Ollama isteği zaman aşımı (sn)
     chroma_dir: str = "chroma_db"  # RAG indeks klasörü (.gitignore'da)
+    history_db: str = "data/chat_history.db"  # sohbet geçmişi (SQLite, #11; data/ .gitignore'da)
 
 
 # Ortam değişkeni -> ayar adı. OLLAMA_HOST, Ollama'nın kendi standart adıdır.
@@ -59,6 +60,7 @@ ENV_VARS = {
     "CHATBOT_CONTEXT_LENGTH": "context_length",
     "CHATBOT_TIMEOUT": "timeout",
     "CHATBOT_CHROMA_DIR": "chroma_dir",
+    "CHATBOT_HISTORY_DB": "history_db",
 }
 
 _TYPES = {
@@ -70,6 +72,7 @@ _TYPES = {
     "context_length": int,
     "timeout": float,
     "chroma_dir": str,
+    "history_db": str,
 }
 _OPTIONAL = {"temperature"}  # boş bırakılabilen ayarlar
 

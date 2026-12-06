@@ -44,6 +44,61 @@ def test_streaming_keeps_context_and_clears_it(monkeypatch):
     assert not app.session_state.messages
 
 
+def fake_ollama(monkeypatch, reply="Örnek yanıt"):
+    requests = []
+
+    def chat(*, model, messages, options, stream):
+        requests.append(messages)
+        yield SimpleNamespace(message=SimpleNamespace(content=reply), eval_count=2, eval_duration=500_000_000)
+
+    monkeypatch.setattr("app.llm_client.ollama.Client", lambda **_: SimpleNamespace(chat=chat))
+    return requests
+
+
+def sidebar_button(app, label):
+    return next(b for b in app.sidebar.button if b.label == label)
+
+
+def test_conversation_survives_restart_and_can_be_continued(monkeypatch):
+    requests = fake_ollama(monkeypatch)
+    app = open_app()
+    app.chat_input[0].set_value("Kütüphane kaçta kapanıyor?").run()
+    assert not app.exception
+    assert sidebar_button(app, "Kütüphane kaçta kapanıyor?")
+
+    restarted = open_app()  # yeni oturum = uygulama yeniden başlatıldı
+    assert not restarted.chat_message
+    sidebar_button(restarted, "Kütüphane kaçta kapanıyor?").click().run()
+    assert [m.name for m in restarted.chat_message] == ["user", "assistant"]
+    assert all("tok/s" in caption.value for caption in restarted.caption)
+
+    restarted.chat_input[0].set_value("Hafta sonu da mı?").run()
+    assert not restarted.exception
+    assert [m["content"] for m in requests[-1][1:]] == [
+        "Kütüphane kaçta kapanıyor?",
+        "Örnek yanıt",
+        "Hafta sonu da mı?",
+    ]
+    assert len(restarted.session_state.messages) == 4
+    titles = [b.label for b in restarted.sidebar.button if b.key and b.key.startswith("conversation-")]
+    assert titles == ["Kütüphane kaçta kapanıyor?"]  # aynı sohbete eklendi, yenisi açılmadı
+
+
+def test_rename_and_delete_conversation(monkeypatch):
+    fake_ollama(monkeypatch)
+    app = open_app()
+    app.chat_input[0].set_value("İlk soru").run()
+
+    app.sidebar.text_input[0].set_value("Kendi başlığım").run()
+    sidebar_button(app, "Yeniden adlandır").click().run()
+    assert sidebar_button(app, "Kendi başlığım")
+
+    sidebar_button(app, "Sohbeti sil").click().run()
+    assert not app.exception
+    assert not app.chat_message
+    assert not [b for b in app.sidebar.button if b.key and b.key.startswith("conversation-")]
+
+
 def test_connection_error_does_not_store_a_failed_turn(monkeypatch):
     def chat(**_):
         raise ConnectionError("Sunucu kapalı")
@@ -55,6 +110,7 @@ def test_connection_error_does_not_store_a_failed_turn(monkeypatch):
     assert not app.exception
     assert "ollama serve" in app.error[0].value
     assert not app.session_state.messages
+    assert "Henüz kayıtlı sohbet yok." in [i.value for i in app.sidebar.info]
 
 
 def test_document_mode_rejects_an_overlong_question_before_retrieval(monkeypatch):

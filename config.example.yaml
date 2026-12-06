@@ -27,3 +27,6 @@ timeout: 120
 
 # RAG indeksinin tutulduğu klasör
 chroma_dir: chroma_db
+
+# Sohbet geçmişinin tutulduğu SQLite dosyası
+history_db: data/chat_history.db
