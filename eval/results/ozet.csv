@@ -1,0 +1,4 @@
+model,olcum,ilk_token_med_s,toplam_med_s,tok_s_med,cevap_token_med,kesilen,bellek_gb,hata
+gemma2:2b,27,0.048,0.857,109.982,89.0,1,1.79,0
+llama3.2:3b,27,0.035,0.797,103.894,76.0,4,2.39,0
+qwen2.5:3b,27,0.034,0.651,104.445,65.0,0,2.01,0
