@@ -30,6 +30,7 @@ try:
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.shared import Cm, Pt, RGBColor
+    from docx.text.paragraph import Paragraph
 except ImportError:  # pragma: no cover
     sys.exit("python-docx gerekli: pip install python-docx")
 
@@ -242,6 +243,18 @@ def page_break(doc):
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 
+def breaks_to_headings(doc):
+    """Kapaktan sonraki 'yalnızca sayfa sonu' paragraflarını siler, yerine sonraki paragrafa
+    'öncesinde sayfa sonu' verir. Böylece dolu bir sayfanın sonuna düşen sayfa sonu boş sayfa üretmez."""
+    breaks = [p for p in doc.paragraphs if not p.text and 'w:type="page"' in p._p.xml]
+    for p in breaks[1:]:  # ilki şablondaki kapak sayfa sonu
+        following = p._p.getnext()
+        if following is None or following.tag != qn("w:p"):
+            continue
+        Paragraph(following, p._parent).paragraph_format.page_break_before = True
+        p._p.getparent().remove(p._p)
+
+
 def shade(cell, fill):
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
@@ -256,6 +269,8 @@ def add_table(doc, rows):
     table = doc.add_table(rows=1, cols=len(header))
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    header_row = table.rows[0]._tr.get_or_add_trPr()  # tablo sayfaya bölünürse başlık satırı tekrarlanır
+    header_row.append(OxmlElement("w:tblHeader"))
     small = 9 if len(header) > 5 else 10
     for cell, text in zip(table.rows[0].cells, header):
         shade(cell, "D9E2F3")
@@ -471,6 +486,7 @@ def build(output: Path = OUTPUT) -> list[str]:
         doc.add_paragraph(owner, style="Sorumlu")
         doc.add_paragraph(f"[{guide}]", style="Yonerge")
 
+    breaks_to_headings(doc)
     doc.core_properties.title = "SENG 481 P02 Final Raporu – Birleştirme Taslağı"
     doc.save(str(output))
     return warnings
