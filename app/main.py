@@ -272,7 +272,7 @@ def chat_turn(client, store, history_key, store_mode, messages, document_mode, i
             if document_mode:
                 from app.rag.ui import stream_document_answer
 
-                answer = stream_document_answer(index, client, prompt, DEFAULT_MODEL)
+                answer = stream_document_answer(index, client, prompt, DEFAULT_MODEL, history=messages)
             else:
                 answer = answer_chat(client, [*messages, user_message], DEFAULT_MODEL)
         except generation_errors as exc:

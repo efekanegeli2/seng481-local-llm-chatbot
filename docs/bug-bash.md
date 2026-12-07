@@ -38,3 +38,17 @@ $pytestDizini = Join-Path (Get-Location) ("data/pytest-" + [guid]::NewGuid().ToS
 - [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) için ekip dışından bir ek yanıt gerekiyor. Formdaki beş yanıttan biri ekip içi pilot.
 - #70 birleşince, demo makinesinde model bellekteyken ilk token süresi tekrar ölçülecek. Yerel ayarlarda `localhost` yazıyorsa adres farkı ölçümde kayda geçirilecek.
 - #11 ve #15 birleşti. Tam demo provasında geçmiş ve dışa aktarma kontrol edilebilir. Persona ve model seçimi sahneleri #9’a bağlı.
+
+## 8 Aralık belge sohbeti düzeltmeleri ve prova
+
+| Bulgu | Sonuç |
+|---|---|
+| [#76 — Kısa takip sorusu](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/76) | Aynı belge sohbetindeki “Kaç gün?” sorusu önceki konuyu kullanıyor. Örnek PDF’den **21 gün** ve **s. 2** alındı. Bağımsız yeni soru ve yeni sohbet önceki bağlamı taşımıyor. |
+| [#77 — Geç iade ücreti](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/77) | Gündelik geç iade sorusu belge dilindeki günlük gecikme ücretiyle eşleştirildi. Örnek PDF’den **2,50 TL/gün** ve **s. 3** alındı. Süre, rezerv türü veya ödeme yeri gibi ayrıntılar içeren özgün sorular korunuyor. |
+| Belgede cevabı olmayan soru | Müdürün adı sorusuna “Bu bilgi dokümanda bulunamadı.” yanıtı verildi. Kaynak kutusu açılmadı. |
+
+Windows’ta gerçek Ollama ve Streamlit AppTest ile iki teknik prova tamamlandı. Provalarda serbest sohbet, belge sohbeti, SQLite geçmişini yeniden açma ve Markdown/JSON çıktıları doğrulandı. Kod Yardımcısı personası ve iki model karşılaştırması mevcut Ollama istemcisi üzerinden denendi. Ayrı bir tarayıcı oturumunda örnek PDF arayüzden yüklenip indekslendi ve iki hata senaryosu tekrar doğrulandı. Tam canlı provadaki persona ve model seçimi kontrolleri [#9](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/9) arayüzü birleşince yapılabilecek.
+
+Bu düzeltme günlük ücretin bulunduğu belge sorusunu kapsıyor. Çok günlük veya çok kitaplı toplam ücret hesapları modelin çıkarımına bağlı ve [RAG değerlendirmesinde](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/23) ayrı ölçülüyor.
+
+Tüm pytest paketi **300 geçti, 1 atlandı**. Kullanıcı testi [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı.

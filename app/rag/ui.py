@@ -11,6 +11,7 @@ from app.metrics import Metrics, format_metrics
 from app.prompts import build_rag_messages
 from app.rag.indexer import DocumentIndex, IndexerError
 from app.rag.loader import CHUNK_SIZE, DocumentError
+from app.rag.questions import include_question_context
 from app.rag.retriever import Retriever, source_label
 
 
@@ -65,7 +66,8 @@ def document_sidebar(client):
         return index
 
 
-def stream_document_answer(index, client, question, model):
+def stream_document_answer(index, client, question, model, *, history=()):
+    question = include_question_context(question, history)
     # Bir belge parçası ve kaynak başlığı için yer ayır.
     document_tokens = math.ceil(2 * CHUNK_SIZE / CHARS_PER_TOKEN)
     prompt_tokens = count_tokens(build_rag_messages(question, ""))

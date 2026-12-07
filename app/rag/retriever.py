@@ -44,6 +44,7 @@ from app.history import DEFAULT_CONTEXT_LENGTH, DEFAULT_REPLY_RESERVE, count_tok
 from app.llm_client import DEFAULT_MODEL, ChatResult, GenerationStats
 from app.prompts import RAG_NOT_FOUND, build_rag_messages
 from app.rag.indexer import SearchHit
+from app.rag.questions import normalize_document_question
 
 if TYPE_CHECKING:
     from app.llm_client import ChatStream
@@ -233,7 +234,8 @@ class Retriever:
 
     def build_messages(self, question: str, hits: Sequence[SearchHit]) -> list[dict]:
         """Modele gidecek mesajlar (bağlam sığacak şekilde kırpılmış)."""
-        return build_rag_messages(question, format_context(self._fit(question, hits)))
+        query = normalize_document_question(question)
+        return build_rag_messages(query, format_context(self._fit(query, hits)))
 
     # ---- cevap
     def answer(
@@ -245,11 +247,12 @@ class Retriever:
         source: str | None = None,
     ) -> RagAnswer:
         """Soruyu dokümanlara dayanarak cevaplar (tek seferde)."""
-        hits, used, elapsed = self._prepare(question, k, source)
+        query = normalize_document_question(question)
+        hits, used, elapsed = self._prepare(query, k, source)
         if not used:
             return RagAnswer(question, RAG_NOT_FOUND, hits, [], False, None, elapsed)
         result = self.client.chat(
-            build_rag_messages(question, format_context(used)), model=model, options=self._options(options)
+            build_rag_messages(query, format_context(used)), model=model, options=self._options(options)
         )
         return self._result(question, result, hits, used, elapsed)
 
@@ -263,7 +266,8 @@ class Retriever:
     ) -> RagStream:
         """Cevabı akış olarak döndürür. Arama hemen yapılır (hatalar burada fırlar);
         model hataları ilk parça istenince fırlar (LLMClient.stream_chat gibi)."""
-        hits, used, elapsed = self._prepare(question, k, source)
+        query = normalize_document_question(question)
+        hits, used, elapsed = self._prepare(query, k, source)
         stream = RagStream(question, hits, used, elapsed)
 
         def generate() -> Iterator[str]:
@@ -272,7 +276,7 @@ class Retriever:
                 yield RAG_NOT_FOUND
                 return
             chat = self.client.stream_chat(
-                build_rag_messages(question, format_context(used)), model=model, options=self._options(options)
+                build_rag_messages(query, format_context(used)), model=model, options=self._options(options)
             )
             yield from chat
             stream.result = self._result(question, chat.result, hits, used, elapsed)

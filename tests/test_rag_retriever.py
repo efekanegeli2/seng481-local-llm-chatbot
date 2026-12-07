@@ -308,3 +308,40 @@ def test_end_to_end_with_sample_pdf_shows_right_page(sample_index, question, rep
     assert (SRC, page) in [(h.source, h.page) for h in ans.hits]
     assert ans.pages == [(SRC, page)]
     assert f"s.{page}]" in client.calls[0]["messages"][1]["content"]
+
+
+@pytest.mark.parametrize("streaming", [False, True])
+def test_late_return_wording_uses_document_terms_and_keeps_the_question(streaming):
+    question = "Kitabı geç getirirsem ne kadar ceza öderim?"
+    expected_query = "Süresi içinde iade edilmeyen bir kitap için günlük gecikme ücreti ne kadar?"
+    rag, index, client = make(reply="Gecikme ücreti gün başına 2,5 TL.", hits=(P3,))
+
+    if streaming:
+        stream = rag.stream_answer(question)
+        assert "2,5 TL" in "".join(stream)
+        answer = stream.result
+    else:
+        answer = rag.answer(question)
+
+    assert index.calls[0][0] == expected_query
+    assert f"Soru: {expected_query}" in client.calls[0]["messages"][1]["content"]
+    assert answer.question == question
+    assert answer.pages == [(SRC, 3)]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Rezerv kitabı geç iade edersem ne kadar ceza öderim?",
+        "Kitabı geç getirirsem 8 gün için ne kadar ceza öderim?",
+        "Kitabı geç getirirsem cezayı hangi banka hesabına yatırırım?",
+    ],
+)
+def test_specific_questions_keep_their_original_wording(question):
+    rag, index, client = make(reply=RAG_NOT_FOUND)
+    answer = rag.answer(question)
+
+    assert index.calls[0][0] == question
+    assert f"Soru: {question}" in client.calls[0]["messages"][1]["content"]
+    assert not answer.found
+    assert answer.pages == []
