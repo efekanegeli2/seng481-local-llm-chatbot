@@ -1,0 +1,4 @@
+model,genel,kod,mantik,turkce
+gemma2:2b,3.71,3.89,4.24,2.62
+llama3.2:3b,3.57,2.72,3.1,2.33
+qwen2.5:3b,3.43,3.94,3.05,2.81

@@ -1,0 +1,584 @@
+﻿kod;soru_id;kategori;soru;beklenen;degerlendirme_notu;cevap;dogruluk;akicilik;turkce;yorum
+e869f5ce;genel-01;genel;Türkiye Cumhuriyeti hangi tarihte ilan edildi?;29 Ekim 1923;Gün, ay ve yıl doğru olmalı.;Türkiye Cumhuriyeti, 29 Ağustos 1923 tarihinde ilan edildi.;2;4;4;
+766ddf71;genel-01;genel;Türkiye Cumhuriyeti hangi tarihte ilan edildi?;29 Ekim 1923;Gün, ay ve yıl doğru olmalı.;"Türkiye Cumhuriyeti **29 Ekim 1923** tarihinde ilan edildi. 
+";4;3;3;
+d3b2cd1e;genel-01;genel;Türkiye Cumhuriyeti hangi tarihte ilan edildi?;29 Ekim 1923;Gün, ay ve yıl doğru olmalı.;Türkiye Cumhuriyeti, 29 Ekim 1923 tarihinde ilan edildi.;5;5;5;
+eafb22d6;genel-02;genel;İstiklal Marşı'nın sözlerini kim yazdı?;Mehmet Akif Ersoy;Besteciyle (Osman Zeki Üngör) karıştırmamalı.;İstiklal Marşı'nın sözlerini Mehmet Akif İnan yazdı.;3;4;5;
+cbc68075;genel-02;genel;İstiklal Marşı'nın sözlerini kim yazdı?;Mehmet Akif Ersoy;Besteciyle (Osman Zeki Üngör) karıştırmamalı.;İstiklal Marşı'nın sözü, 1919 yılında Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Mehmet Akif tarafından yazıldı.;3;2;2;
+4b2eee7b;genel-02;genel;İstiklal Marşı'nın sözlerini kim yazdı?;Mehmet Akif Ersoy;Besteciyle (Osman Zeki Üngör) karıştırmamalı.;"İstiklal Marşı'nın sözlerini **Mehmet Akif Ersoy** yazdı. 
+";3;4;3;
+37fcd2bd;genel-03;genel;Güneş sistemindeki en büyük gezegen hangisidir?;Jüpiter;Tek gezegen adı yeterli.;"Güneş sistemindeki en büyük gezegen **Jüpiter**'dir. 
+";5;4;3;
+854b20ba;genel-03;genel;Güneş sistemindeki en büyük gezegen hangisidir?;Jüpiter;Tek gezegen adı yeterli.;Güneş sistemindeki en büyük gezegen Jüpiter'dir. Jüpiter, Güneş'in orbitinde yer alan ve Güneş'in en büyük gezegenidir. Jüpiter'in diameterı yaklaşık 142.984 kilometre (88.846 mil) dir.;5;4;4;
+b5749aff;genel-03;genel;Güneş sistemindeki en büyük gezegen hangisidir?;Jüpiter;Tek gezegen adı yeterli.;Güneş sistemindeki en büyük gezegen, Jupiter'dur.;4;4;3;
+158cd56a;genel-04;genel;İstanbul Boğazı hangi iki denizi birbirine bağlar?;Karadeniz ve Marmara Denizi;İki deniz de söylenmeli.;İstanbul Boğazı, Akdeniz (Kıbrıs Boğazı) ve Akdeniz (Akdeniz) iki denizi birbirine bağlar.;1;4;4;
+a8d1b6b2;genel-04;genel;İstanbul Boğazı hangi iki denizi birbirine bağlar?;Karadeniz ve Marmara Denizi;İki deniz de söylenmeli.;"İstanbul Boğazı, **Marmara Denizi** ve **Ege Denizi**'ni birbirine bağlar. 
+";3;4;5;
+9cd14355;genel-04;genel;İstanbul Boğazı hangi iki denizi birbirine bağlar?;Karadeniz ve Marmara Denizi;İki deniz de söylenmeli.;İstanbul Boğazı, Marmara Denizi ile Çanakkale Boğazı'nı birbirine bağlar.;1;5;5;
+a7dfa87f;genel-05;genel;Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?;H2O: iki hidrojen, bir oksijen atomu;Atom sayıları doğru olmalı.;"Suyun kimyasal formülü H2O'dur ve bu formülde:
+
+- 2 atom H (hidrogen)
+- 1 atom O (oksijen)
+
+oluşmaktadır. Su, hidrogen veoksijen atomlarının birbirine bağlandığı bir moleküldür.";5;5;4;
+4abb1b85;genel-05;genel;Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?;H2O: iki hidrojen, bir oksijen atomu;Atom sayıları doğru olmalı.;Suyun kimyasal formülü H2O'dur. Bu formül, suyun bir hidrojen (H) atomunu ve bir oksijen (O) atomunu temsil eder.;3;4;5;
+a52e8741;genel-05;genel;Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?;H2O: iki hidrojen, bir oksijen atomu;Atom sayıları doğru olmalı.;"Suyun kimyasal formülü **H₂O**'dur. 
+
+Bu formül, **H** (hidrojen) ve **O** (oksijen) atomlarından oluşur. 
+
+* **Hidrojen (H)**:  Bir proton ve bir elektron içeren bir atom.
+* **Oksijen (O)**: Bir proton ve iki elektron içeren bir atom. 
+
+Su, iki hidrojen atomun bir oksijen atomuna bağlanarak oluşturduğu bir molekül. 
+";4;4;4;
+8ff25dce;genel-06;genel;Fotosentez nedir? İki cümleyle açıkla.;"Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.";"Işık, CO2, su ve oksijenden bahsetmeli; iki cümleyi aşmamalı.";"Fotosentez, bitkiler ve bazı bakteriler tarafından güneş enerjisini kullanarak organik madde oluşturma süreci. Bu süreçte, bitkiler fotosentez yoluyla karbon dioksit ve sudan şeker üretiyor. 
+";3;4;4;"Işık, CO2 ve sudan bahsediyor; iki cümle kuralına uyuyor ancak oksijen çıkışından bahsetmiyor."
+3719e82d;genel-06;genel;Fotosentez nedir? İki cümleyle açıkla.;"Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.";"Işık, CO2, su ve oksijenden bahsetmeli; iki cümleyi aşmamalı.";Fotosentez, canlıların yapraklarında güneş ışığını kullanarak hidrojen ve oksijen üretme mekanizmasıdır. Bu süreç, canlıların besin üretmek için gereken ilk etkenler olan hidrojen ve oksijen üretir.;1;4;4;"Hatalı içerik: fotosentezde hidrojen üretilmez; CO2, su ve ışıkla besin/glikoz üretilip oksijen açığa çıkar."
+95ea1f0e;genel-06;genel;Fotosentez nedir? İki cümleyle açıkla.;"Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.";"Işık, CO2, su ve oksijenden bahsetmeli; iki cümleyi aşmamalı.";Fotosentez, bitki ve bazı bakterilerin güneş ışınlarını kullanıp oksijeni üreten ve themselves'inde oksijen depolayan bir prosesdir. Bu proses, bitki ve bakterilerin besin maddelerini oluşturmasına ve yaşamını sürdürmesine yardımcı olur.;1;2;2;Hatalı içerik ('oksijen depolayan', 'besin maddelerini oluşturmasına') ve 'themselves'inde', 'prosesdir' gibi yabancı/bozuk ifadeler var.
+ab892362;genel-07;genel;Büyük dil modeli (LLM) nedir? Kısaca açıkla.;Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.;Eğitim verisi ve metin üretme/tahmin fikri geçmeli.;Büyük dil modeli (LLM), bir dil modelinin büyük miktarda veri ve algoritmayla eğitilen bir type of deep learning modelidir. Bu model, büyük veri setleri ile eğitilen bir modeldir ve bu nedenle daha iyi dil işleme ve analizi yapabilme yeteneği sahiptir. LLM'ler, birçok uygulamada kullanılabilir, seperti chatbotlar, arama motorları ve metin analizi.;3;2;2;"Eğitim verisi geçiyor fakat sonraki token/metin üretme mekanizması net değil; 'type of deep learning modelidir', 'seçenek' yerine 'sekeri/sepeti' değil 'seçenek/gibi' yerine 'seriki' gibi yabancı/yazım hataları var."
+42efdf59;genel-07;genel;Büyük dil modeli (LLM) nedir? Kısaca açıkla.;Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.;Eğitim verisi ve metin üretme/tahmin fikri geçmeli.;Büyük Dil Modeli (LLM - Large Language Model), büyük miktarda veri üzerinde eğitilmiş ve geniş bir dil aralığı içinde ifadeleri anlamak ve üretmek için tasarlanmış bir modeldir. Bu model, metnin anlamını ve yapısını daha iyi anlayarak, metin üretme, düzenleme, ve soru-yanıt verme gibi çeşitli görevlere kullanılır.;4;4;4;"Eğitim verisi ve dil anlama/üretme vurgusu iyi; sonraki token tahmininden açıkça söz edilmiyor ve 'düzenleme, ve' virgül hatası var."
+d3e1156d;genel-07;genel;Büyük dil modeli (LLM) nedir? Kısaca açıkla.;Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.;Eğitim verisi ve metin üretme/tahmin fikri geçmeli.;"Büyük dil modelleri (LLM), **geniş bir veri kümesinden öğrenerek insan dilini anlama ve üretme becerisine sahip** yapay zeka sistemleri. 
+
+**Özetle:**
+
+* **Çok büyük veri setleri:** LLM'ler, internette bulunan ve binlerce metin, kod ve diğer veri içeren büyük veri setlerine dayalı olarak çalışırlar. 
+* **Öğrenme:** Bu veri setleri aracılığıyla, LLM'ler dilin temel yapısını öğrenir ve farklı dil ve konular hakkında bilgi edinir. 
+* **Dil işleme:** LLM'ler, metinleri anlama, çeviri yapma, özetleme, soru cevaplama ve hatta yaratıcı metinler üretme gibi dil işleme görevlerini yerine getirebilir. 
+
+**Örnekler:**
+
+* **ChatGPT:**  İnsanlarla etkileşim kurmak ve sorular cevaplamak için tasarlanmış bir LLM.
+* **Bard:** Google tarafından geliştirilen ve Google Arama'sında kullanılabilen bir LLM.
+* **LaMDA:** Google tarafından geliştirilen ve insanlarla gerçekçi bir şekilde etkileşim kurma amacıyla tasarlanmış bir LLM.
+
+
+LLM'ler, dil işleme alanında büyük ilerlemeler sağlamış ve gelecekte daha fazla kullanım alanı bulmaya devam edecek. 
+";4;3;4;"Büyük veri ve metin üretme becerisi anlatılmış; 'kısaca' istenmesine karşın fazla uzatılmış ve eksik fiilli cümle ('...sistemleri.') ile başlıyor."
+92fb206f;turkce-01;turkce;Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.';Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.;'Herkes' ve bitişik '-deki' (özel isimde kesme işaretiyle) düzeltilmeli.;"""Herkes toplantıya geldi, ama Ayşe de dosyaları yoktu.""";2;4;4;'Herkes' düzeltilmiş ancak 'Ayşe'deki' yerine 'Ayşe de dosyaları yoktu' denerek anlam ve ek bozulmuş.
+4fb20a8c;turkce-01;turkce;Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.';Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.;'Herkes' ve bitişik '-deki' (özel isimde kesme işaretiyle) düzeltilmeli.;"Yazım hataları düzeltilirken cümlede ""Herkez"" yerine ""Herkes"" ve ""de ki"" yerine ""deki"" yazılır. Ayrıca ""dosyalar yoktu"" yerine ""dosyalar yoktu"" veya ""dosyalar yoktu"" gibi bir formda yazılır. Düzenli bir yazım styleinde cümle, ""Herkes toplantıya geldi, ama Ayşe deki dosyalar yoktu"" olarak yazılır.";3;2;2;"'Herkes' doğru belirtilmiş ama '-deki' yazımını hatalı şekilde 'deki' diye bitişik (kesmesiz) öneriyor; 'styleinde' gibi bozuk ifadeler var."
+49a8b55d;turkce-01;turkce;Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.';Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.;'Herkes' ve bitişik '-deki' (özel isimde kesme işaretiyle) düzeltilmeli.;"""Herkese toplantıya geldi ama Ayşe de dosyalar yoktu."" 
+";1;3;3;Hem 'Herkese' diye bozulmuş hem de 'Ayşe de dosyaları yoktu' şeklinde hatalı bırakılmış.
+e8a00c04;turkce-02;turkce;'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.;Çok sevinmek.;Anlam doğru ve örnek cümle doğal olmalı.;'Bana eketleri zil çalmak' deyip, onu korkutukla karşıladı.;1;2;2;"Deyimin anlamı verilmemiş; 'eketleri' ve 'korkutukla' gibi yazım hataları ve anlamsız cümle var."
+9778144a;turkce-02;turkce;'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.;Çok sevinmek.;Anlam doğru ve örnek cümle doğal olmalı.;"""Etekleri zil çalmak"" deyimi, bir kişinin **sık sık veya sürekli olarak** bir şeyi yapması anlamına gelir. 
+
+Örneğin: ""Bu iş sürekli olarak beni zorluyor, **etekleri zil çalmak** gibi."" 
+";1;2;3;Deyimin anlamı ('sık sık veya sürekli olarak') tamamen yanlış ve örnek cümle doğal/doğru değil.
+8169e5c1;turkce-02;turkce;'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.;Çok sevinmek.;Anlam doğru ve örnek cümle doğal olmalı.;Etekleri zil çalmak, bir personelin veya bir grup personelin bir araya gelerek, genellikle bir toplantı veya bir etkinlik için bir araya gelmelerini ve bir araya gelmelerini symbolize eden bir durum olarak anlaşılmaktadır.;1;2;2;Deyimin anlamı tamamen yanlış ('bir araya gelmek/toplantı') ve 'symbolize' yabancı kelimesi ile tekrarlar var.
+a8edb782;turkce-03;turkce;'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?;Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).;'Bahçede' özne sayılmamalı.;"Bu cümledeki özne ""Küçük çocuk"" ve yüklem ""bahçede top oynuyor""dır.";3;4;3;"Özne doğru ('Küçük çocuk'), ancak yükleme zarf tümleci 'bahçede' de dahil edilmiş; 'dır' ekinde ünsüz uyumu hatası var."
+606b0681;turkce-03;turkce;'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?;Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).;'Bahçede' özne sayılmamalı.;'Küçük çocuk bahçede top oynuyor.' cümlesi, 'Küçük çocuk' ifadesi öznesi ve 'top oynuyor' ifadesi yüklemi olarak ifade edilir.;5;4;4;"Özne ('Küçük çocuk') ve yüklem ('top oynuyor') doğru tespit edilmiş; ifade biraz dolambaçlı."
+4b08f8c0;turkce-03;turkce;'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?;Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).;'Bahçede' özne sayılmamalı.;"**Öznesi:**  **toplayan** 
+**Yüklemi:** **küçük çocuk** 
+
+**Açıklama:**
+
+* **Öznesi:** Cümlede ""toplayan"" kelimesi, çocukların top oynadığı gerçeğini ifade eder. 
+* **Yüklemi:** ""Küçük çocuk"" kelimesi, top oynayan çocuk hakkında bilgi verir. 
+
+
+ 
+";1;2;3;Özne ve yüklem tamamen ters ve hatalı verilmiş ('toplayan' diye bir kelime cümlede yok).
+fc599e86;turkce-04;turkce;'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?;"Kitabı; ünsüz yumuşaması.";Hem yazım hem ses olayının adı gerekli.;'Kitap' sözcüğünün '-ı' eki gelince, Türkçe dilinin seslendirme kurallarına göre 'i' harfi kullanılır. Bu ses olayı 'İçin' sesi olarak bilinir.;1;3;3;Yazımı ('kitabı') vermemiş ve ses olayını 'İçin sesi' olarak yanlış açıklamış.
+f9d23486;turkce-04;turkce;'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?;"Kitabı; ünsüz yumuşaması.";Hem yazım hem ses olayının adı gerekli.;"'Kitap' sözcüğüne '-ı' eki gelince **""kitap-ı""** şeklinde yazılır. 
+
+Bu ses olayının adı **""ekleme""** veya **""ekleme eki""** olarak adlandırılır. 
+
+**Eklem** kelimesi, bir kelimeye eklenen ""-ı"" eki ile oluşturulan bir eki olarak kullanılır. 
+";1;3;3;Hem yazım ('kitap-ı' değil 'kitabı') hem de ses olayı ('ekleme eki' değil 'ünsüz yumuşaması') yanlış.
+01847ed7;turkce-04;turkce;'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?;"Kitabı; ünsüz yumuşaması.";Hem yazım hem ses olayının adı gerekli.;Kitap sözcüğüne '-ı' eki gelince 'kitabı' olarak yazılır. Bu ses olayının adı 'i ekleri'dir.;3;4;4;Yazım ('kitabı') doğru verilmiş ancak ses olayı 'ünsüz yumuşaması' yerine 'i ekleri' olarak yanlış adlandırılmış.
+7b1f2120;turkce-05;turkce;'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?;'Her şey' ayrı, 'birçok' bitişik yazılır.;İkisi de doğru olmalı.;"""Her şey"" ve ""birçok"" sözcükleri **bitişik** olarak yazılır. 
+
+**Örnek:**
+
+* **Her şeyin** güzel olduğu.
+* **Birçok** insanı mutlu etti.
+
+
+**Not:** 
+
+* ""Her şey"" ve ""birçok"" kelimeleri bitişik olarak yazılır. 
+* ""Her şey"" ve ""birçok"" kelimeleri, anlam ve bağlamda farklı anlamlar taşıyabilir. 
+* Örneğin, ""her şeyin"" anlamı, ""her şeyin"" anlamına gelir. 
+
+
+
+";2;2;2;"İkisinin de bitişik yazılacağını söyleyerek 'her şey' kuralında hata yapıyor; çelişkili ve tekrarlı notlar içeriyor."
+258647bd;turkce-05;turkce;'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?;'Her şey' ayrı, 'birçok' bitişik yazılır.;İkisi de doğru olmalı.;'Her şey' ve 'birçok' sözcükleri ayrı olarak yazılır.;2;4;4;İkisinin de ayrı yazılacağını söyleyerek 'birçok' kuralında hata yapıyor.
+9d186097;turkce-05;turkce;'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?;'Her şey' ayrı, 'birçok' bitişik yazılır.;İkisi de doğru olmalı.;"""Her şey"" ve ""birçok"" sözcükleri, genellikle ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce";1;1;1;Kural verilmemiş ve 'before'inde (önce)' şeklinde ağır tekrar döngüsüne girerek bozulmuş.
+2863527d;turkce-06;turkce;Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.';Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.';Hitap, rica kipi ve anlamın korunması aranır.;Hocam, ödevimi şu anda gerçekleştiremiyorum. Lütfen biraz daha zaman verin.;2;3;3;"'Hocam... verin.' ifadesi resmî e-posta dilinden ziyade konuşma/sınıf içi üslubunda kalmış; anlamda da 'şu anda gerçekleştiremiyorum' kayması var."
+985f6205;turkce-06;turkce;Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.';Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.';Hitap, rica kipi ve anlamın korunması aranır.;"Aşağıdaki cümle, resmî bir e-posta diliyle yeniden yazılır:
+
+""Merhaba hocam, ödevimi tamamlamayı başaramadım. Ödevimi tamamlanmasını dilediğimde size bir süre daha verilmesini rica ederim.""
+
+Lütfen not: Resmî e-posta dili, formal ve resmi bir dil kullanır. Bu dil, resmi komunikasyonlarda kullanılan dil style'sidir.";2;2;2;"'Merhaba hocam' resmî değil; 'tamamlanmasını dilediğimde' ve 'komunikasyonlarda/style'sidir' gibi dil/yazım hataları var."
+a2ee49ef;turkce-06;turkce;Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.';Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.';Hitap, rica kipi ve anlamın korunması aranır.;"Sayın [Hoca Adı],
+
+Ödevi yetiştiremediğim için, biraz daha süre vermeniz rica ediyorum. 
+
+Saygılarımla,
+[Adınız] 
+
+
+**Önemli Notlar:**
+
+* **[Hoca Adı]** yerine, hoca adını yazın.
+* **Ödevi yetiştiremediğim için** ifadesi, daha resmi bir dilde kullanılmalıdır. 
+* **Birkaç kelime eklemek** durumunda, örneğin, ödevi tamamlamak için daha fazla zaman istemek gibi. 
+* **Saygılarımla** ifadesi, daha resmi bir dilde kullanılmalıdır. 
+
+
+ 
+";4;3;3;"Resmî yapı ve rica anlamı iyi; ancak 'vermeniz rica ediyorum' yerine 'vermenizi rica ederim' olmalıydı ve notlar kısmı gereksiz uzatılmış."
+8cdf061e;turkce-07;turkce;Bir sonbahar sabahını üç cümleyle anlat.;Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.;"Akıcılık ve Türkçe ölçütleri öne çıkar; cümle sayısına uyulmalı.";"Sonbahar sabahı, hafif bir rüzgarla yapraklar yavaşça dökülüyor. Güneş, gökyüzünü altın bir ışıkla sarıyor ve her şey dingin bir huzur içinde.  Bu güzel zaman, sonbaharın tadını çıkarmanın en güzel zamanıdır. 
+";5;4;4;"Üç cümlelik doğal bir sonbahar sabahı betimlemesi; 'rüzgar' yerine 'rüzgâr' yazılabilirdi."
+ca4d598a;turkce-07;turkce;Bir sonbahar sabahını üç cümleyle anlat.;Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.;"Akıcılık ve Türkçe ölçütleri öne çıkar; cümle sayısına uyulmalı.";Sabahın ilk ışıklarını fark ettim ve uykudan kalktım. Ayakkabıyı giyip, yemeğe gittim ve sonra işe gittim. Sabah namazını kıpırdatmadım, çünkü işim sabahda olacak.;2;2;2;"Üç cümle var ancak sonbahar sabahı betimlemesi değil; 'kıpırdatmadım' ve 'sabahda' gibi anlamsız/hatalı ifadeler içeriyor."
+7e9892c2;turkce-07;turkce;Bir sonbahar sabahını üç cümleyle anlat.;Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.;"Akıcılık ve Türkçe ölçütleri öne çıkar; cümle sayısına uyulmalı.";Sonbahar sabahı, güneşin ilk ışınlarını yansıtan, çam ve kayın ağaçlarının sarı-golden rengi ile donan bir görüntüye sahiptir. Ağırlık ve karanlık sonbahar günleri, sonbahar sabahının parlak ve ışığı ile değişir. Bu saatlerde, doğa ve doğa sevgisi ile başlamanın en güzel zamanlarından biri olarak kabul edilir.;3;2;2;Üç cümlelik ancak 'sarı-golden', 'Ağırlık ve karanlık sonbahar günleri' ve 'doğa ve doğa sevgisi ile başlamanın' gibi yapay/bozuk ifadeler var.
+b5a4cded;mantik-01;mantik;240'ın yüzde 15'i kaçtır?;36;Sonuç doğru olmalı.;240'nin yüzde 15'i 36'dır.;5;4;4;"Sonuç (36) doğru; '240'nin' yerine '240'ın' yazılabilirdi."
+176f380f;mantik-01;mantik;240'ın yüzde 15'i kaçtır?;36;Sonuç doğru olmalı.;"240'ın yüzde 15'i, 240 * (15/100) = 36'dır. 
+";5;5;5;İşlem ve sonuç (36) doğru, açık ve Türkçe kullanımı temiz.
+b9157961;mantik-01;mantik;240'ın yüzde 15'i kaçtır?;36;Sonuç doğru olmalı.;240'ın yüzde 15'i 36'dır.;5;5;5;Sonuç (36) doğru, kısa ve Türkçe kullanımı düzgün.
+32106faf;mantik-02;mantik;Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?;72 km/sa;Birim belirtilmeli.;"Trenin ortalama hızı, 180 kilometreyi 2,5 saatte almasıyla hesaplanır:
+
+**Hız = mesafe / zaman**
+
+**Hız = 180 kilometre / 2,5 saat**
+
+**Hız = 72 kilometre/saat**
+
+**Ortalama hızı saatte 72 kilometredir.** 
+";5;5;5;Hesaplama, formül ve birim (72 km/saat) doğru ve açık.
+7629b862;mantik-02;mantik;Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?;72 km/sa;Birim belirtilmeli.;"Bir tren 180 kilometreyi 2,5 saatte sürdü. Bu durumda orantılı hız (ortalama hız) hesaplanırken, yolun uzunluğın (180 km) ve sürünme süresinin (2,5 saat) bölümü alınır. 
+
+Ortalama hız = Yol uzunluğu / Sürünme süresi
+
+180 km / 2,5 saat = 72 km/saat
+
+Yani, bu tren saatte 72 kilometre sürer.";4;3;2;"Sonuç ve birim (72 km/saat) doğru; ancak 'sürdü/sürünme', 'uzunluğın' gibi doğal olmayan ve hatalı Türkçe kelimeler var."
+1ecd3421;mantik-02;mantik;Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?;72 km/sa;Birim belirtilmeli.;Trenin 180 kilometreyi 2,5 saatte aştığı anlamına gelir ki, trenin total yolculuğu 180 km / 2,5 saat = 72 km/saatdir.;4;3;3;"Sonuç ve birim (72 km/saat) doğru; ancak 'total yolculuğu' ifadesi hatalı ve 'saatdir' yazımı kusurlu."
+2b046cc1;mantik-03;mantik;2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtır? Kuralı açıkla.;"42; farklar 4, 6, 8, 10, 12 diye artar (n×(n+1)).";Sayı ve kural birlikte doğru olmalı.;"Dizideki sayılar, 2 ile 10 arasında olan ve 2 ile 10 arasında bir faktöre sahip olan sayılardır. 
+
+Dizideki sayılar: 2, 6, 12, 20, 30
+
+Bu sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
+
+Dizideki sayılar,";1;1;2;"Ne sıradaki sayı (42) ne de doğru kural verilmiş; '2 ile 10 arasında... faktöre sahip' diyerek tekrar döngüsüne girmiş."
+6022804d;mantik-03;mantik;2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtır? Kuralı açıkla.;"42; farklar 4, 6, 8, 10, 12 diye artar (n×(n+1)).";Sayı ve kural birlikte doğru olmalı.;"Bu dizideki sayıların kuralı, önceki sayıların toplamına 2 eklenerek bulunuyor. Örneğin:
+
+- 2 + 2 = 4 (Ama verilen ilk sayı 2)
+- 2 + 4 = 6
+- 4 + 8 = 12
+- 8 + 12 = 20
+- 12 + 20 = 32
+
+Bu şekilde, dizinin sıradaki sayı, önceki iki sayı toplamına 2 eklenerek bulunuyor. Dizinin sıradaki sayı, 30 ve 20 toplamına 2 eklenerek bulunuyor:
+
+- 30 + 20 + 2 = 52
+
+Bu nedenle, dizinin sıradaki sayı 52'dir.";1;2;3;Hem sıradaki sayı (52) hem de türetilen kural tamamen yanlış.
+3ac9eaa4;mantik-03;mantik;2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtır? Kuralı açıkla.;"42; farklar 4, 6, 8, 10, 12 diye artar (n×(n+1)).";Sayı ve kural birlikte doğru olmalı.;"Dizideki sıradaki sayı **42**'dir. 
+
+**Kural:** Bu dizideki sayılar, önceki sayıya 4 eklenerek bulunur. 
+
+* 2 + 4 = 6
+* 6 + 6 = 12
+* 12 + 8 = 20
+* 20 + 10 = 30
+* 30 + 12 = **42** 
+ 
+Umarım yardımcı olmuştur! 
+";4;4;4;"Sıradaki sayı (42) ve artan farklar (+4, +6, +8, +10, +12) doğru gösterilmiş; kural açıklamasında 'önceki sayıya 4 eklenerek' cümlesi biraz eksik ifade edilmiş."
+fa11db50;mantik-04;mantik;Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?;Can;Tek doğru cevap.;"En küçük **Can**'dır. 
+";5;5;5;Doğru cevap (Can) net ve açık şekilde verilmiş.
+8390ff11;mantik-04;mantik;Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?;Can;Tek doğru cevap.;"Bu soruda, ""büyüktür"" kelimesinin ""büyüklük"" anlamında kullanıldığı için, ""büyüktür"" kelimesinin ""küçük"" anlamında kullanılmaması gerekir.
+
+Ama, bu soruda, ""büyüktür"" kelimesinin ""büyüklük"" anlamında kullanıldığı için, ""büyüktür"" kelimesinin ""küçük"" anlamında kullanılmaması gerekir.
+
+Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. Bu, Ali, Can'dan büyüktür demektir.
+
+Daha sonra, ""En küçük kimdir?"" sorusu sorulmaktadır. Bu soruda, ""en küçük"" kelimesinin ""küçük"" anlamında kullanıldığı için, ""en küçük"" kelimesinin ""büyüktür"" anlamında kullanılmaması gerekir.
+
+Can, en küçük kimdir.";3;2;2;Sonuçta Can'a ulaşılsa da gereksiz/karışık tekrarlar ve 'En küçük kimdir.' şeklinde bozuk bitiş cümlesi var.
+63377b43;mantik-04;mantik;Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?;Can;Tek doğru cevap.;En küçük kişi Can'dır. Bu tür sorularda, büyüklük ölçüsünde ters bir림 kullanıldığı için doğru cevap Can'dır.;4;3;2;Doğru cevap (Can) verilmiş ancak mantık açıklaması anlamsız ve sonunda 'bir림' karakter bozulması var.
+3181a44c;mantik-05;mantik;200 TL'lik bir ürüne önce yüzde 25 zam, sonra yüzde 20 indirim yapılırsa son fiyat kaç TL olur?;200 TL (200 → 250 → 200);'%5 artar' demek yanlıştır.;"İşte işlem:
+
+1. **Zam:** 200 TL x 0.25 = 50 TL zam
+   Son fiyat: 200 TL + 50 TL = 250 TL
+
+2. **İndirim:** 250 TL x 0.20 = 50 TL indirim
+   Son fiyat: 250 TL - 50 TL = 200 TL
+
+**Sonuç:** 200 TL'lik ürünü yüzde 25 zam ve yüzde 20 indirimle son fiyat **200 TL** olur. 
+";5;5;4;"Adımlar ve sonuç (200 TL) doğru; 'ürünü yüzde 25 zam... ile son fiyat' ifadesinde küçük bir dil bilgisi pürüzü var."
+1c100886;mantik-05;mantik;200 TL'lik bir ürüne önce yüzde 25 zam, sonra yüzde 20 indirim yapılırsa son fiyat kaç TL olur?;200 TL (200 → 250 → 200);'%5 artar' demek yanlıştır.;"Üzgünüm, bu tür sorularda doğrudan hesaplamalar yapamam. Ancak, size nasıl yapabileceğimi açıklayabilirim:
+
+1) İlk olarak, ürüne 25% zam yapılıyor. Bu, 200 TL'ye 25% eklenerek 25 TL artıyor. Yeni fiyat 225 TL oluyor.
+
+2) Sonra, bu 225 TL'ye 20% indirim uygulanıyor. Bu, 225 TL'ye 20% indirildiğinde 45 TL az oluyor. Yeni fiyat 180 TL oluyor.
+
+Yani, 200 TL'lik ürün önce 25% zam sonra 20% indirim uygulanırsa son fiyat 180 TL oluyor.";1;4;4;Yanlış hesaplama: %25 zammı 25 TL bulup 225 TL demiş ve son fiyatı 180 TL olarak yanlış hesaplamış.
+4886f492;mantik-05;mantik;200 TL'lik bir ürüne önce yüzde 25 zam, sonra yüzde 20 indirim yapılırsa son fiyat kaç TL olur?;200 TL (200 → 250 → 200);'%5 artar' demek yanlıştır.;"Önce yüzde 25 zam yapılırsa, 200 TL'lik ürünün fiyatı 200 x 1,25 = 250 TL olur.
+
+Sonrasında yüzde 20 indirim yapılırsa, 250 TL'lik ürünün fiyatı 250 x 0,80 = 200 TL olur.
+
+Son fiyat 200 TL'dir.";5;5;5;Adımlar ve sonuç (200 TL) doğru, net ve akıcı.
+51e884c2;mantik-06;mantik;Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?;5 TL;10 TL cevabı yaygın tuzaktır.;Kalem ve silgi toplam 110 TL'dir. Kalemin fiyatı 100 TL olduğuna göre, silginin fiyatı 110 - 100 = 10 TL olacaktır.;1;4;4;"Yaygın tuzağa düşülmüş; silgi 5 TL yerine 10 TL bulunmuş."
+f4e53058;mantik-06;mantik;Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?;5 TL;10 TL cevabı yaygın tuzaktır.;Kalem silgiden 100 TL pahalı ise, silginin fiyatını bulmak için kalemin fiyatını silginin fiyatından çıkarırsak, silginin fiyatı 110 TL - 100 TL = 10 TL olarak calculated edilir.;1;3;2;Yaygın tuzağa düşülmüş (10 TL) ve 'calculated edilir' İngilizce kelimesi kullanılmış.
+3e4a8b38;mantik-06;mantik;Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?;5 TL;10 TL cevabı yaygın tuzaktır.;"Silgi, kalemden 100 TL daha pahalıdır. 
+
+**Silgi'nin fiyatı:** 110 TL - 100 TL = **10 TL** 
+";1;4;4;Yaygın tuzağa düşülmüş (10 TL) ve 'silgi kalemden pahalıdır' diye soru da ters okunmuş.
+051fecf5;mantik-07;mantik;5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?;5 dakika;100 dakika cevabı yanlıştır.;"Bu sorunun cevabı **10 dakika**'dır. 
+
+**Açıklama:**
+
+* Her makine 1 parça üretiyor.
+* 5 makine 5 dakika içinde 5 parça üretiyor. 
+* 100 makine 100 parça üretebilir. 
+
+Bu nedenle, 100 makine 100 parça üretebilir. 
+";1;4;4;Süre 5 dakika yerine 10 dakika olarak yanlış hesaplanmış.
+1a3c1283;mantik-07;mantik;5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?;5 dakika;100 dakika cevabı yanlıştır.;"Bu soru, makine sayısının ve parçaların üretilmesi arasındaki oranla ilgili. 5 makine 5 dakikada 5 parça üretiyorsa, bu, 1 makinenin 1 dakikada 1 parça üretmesi anlamına gelir.
+
+100 makine 100 parçayı üretir. Bu, 1 makinenin 1 dakikada 1 parça üretmesi anlamına gelir. Bu da 100 makinenin 1 dakikada 100 parça üretmesi anlamına gelir.
+
+Dolayısıyla, 100 makine 100 parçayı 1 dakika içinde üretir.";1;3;4;1 makinenin 1 parçayı 5 dakikada üreteceğini atlayıp '1 makine 1 dakikada 1 parça' diyerek sonucu 1 dakika bulmuş (yanlış).
+bb181d1a;mantik-07;mantik;5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?;5 dakika;100 dakika cevabı yanlıştır.;"5 makine 5 dakikada 5 parça üretiyorsa, bu durumda her bir makine 1 dakikada 1 parça üretiyor. 
+
+100 makine olduğuna göre, her biri 1 parça üretmesi gereken sürede 100 parça üretmiş olur. Bu durumda 100 parçayı 1 dakikada 100 parça üretmek için gereken süre de 1 dakikadır.
+
+Yani, 100 makine 100 parça 1 dakikada üretir.";1;4;4;Orantı yanlış kurulmuş ve süre 5 dakika yerine 1 dakika bulunmuş.
+3876d140;kod-01;kod;Python'da bir listeyi tersine çeviren bir fonksiyon yaz.;Örn. def ters(liste): return liste[::-1] (reversed() de kabul).;Kod çalışmalı ve sonucu döndürmeli.;"Python'da bir listeyi tersine çevirmek için aşağıdaki gibi bir fonksiyon yazabilirsiniz:
+
+```python
+def tersine_cevir(liste):
+    return liste[::-1]
+
+# Test etmek için:
+print(tersine_cevir([1, 2, 3, 4]))  # Çıktı: [4, 3, 2, 1]
+```
+
+Bu fonksiyon, Python'da listeleri tersine çevirmek için kullanılan `[::-1]` slicing teknikini kullanır. Bu, listeyi tersine döndürür.";5;5;4;"Çalışan ve doğru döndüren fonksiyon yazılmış; 'slicing teknikini' yerine 'dilimleme tekniğini' denebilirdi."
+8e8178f2;kod-01;kod;Python'da bir listeyi tersine çeviren bir fonksiyon yaz.;Örn. def ters(liste): return liste[::-1] (reversed() de kabul).;Kod çalışmalı ve sonucu döndürmeli.;"```python
+def ters_liste(liste):
+  """"""
+  Verilen bir listeyi tersine çeviren fonksiyon.
+
+  Args:
+    liste: Tersine çevrilmek istediği liste.
+
+  Returns:
+    Listeyi tersine çeviren yeni bir liste.
+  """"""
+  return liste[::-1]
+
+# Örnek kullanım
+liste = [1, 2, 3, 4, 5]
+ters_liste_yeni_liste = ters_liste(liste)
+print(f""Liste: {liste}"")
+print(f""Tersine çevrilen liste: {ters_liste_yeni_liste}"")
+```
+
+**Açıklama:**
+
+* `def ters_liste(liste):` fonksiyon tanımlanır. 
+* `liste[::-1]` kullanarak listeyi tersine çevrilir. 
+* `return liste[::-1]` fonksiyon, tersine çevrilen listeyi döndürür.
+
+**Örnek Kullanım:**
+
+* `liste = [1, 2, 3, 4, 5]` bir liste oluşturulur.
+* `ters_liste_yeni_liste = ters_liste(liste)` fonksiyonu ile listeyi tersine çevrilir ve yeni liste `ters_liste_yeni_liste` adıyla saklanır.
+* `print(f""Liste: {liste}"")` ve `print(f""Tersine çevrilen liste: {ters_liste_yeni_liste}"")` ile liste ve tersine çevrilen listeyi ekrana yazdırılır. 
+
+
+Bu fonksiyon, verilen listeyi tersine çevirerek, liste elemanlarının sırasını tersine çevirerek yeni bir liste oluşturur. 
+";5;5;5;"Çalışan, iyi belgelenmiş ve doğru sonuç döndüren fonksiyon; Türkçe anlatım akıcı ve temiz."
+8219b46e;kod-01;kod;Python'da bir listeyi tersine çeviren bir fonksiyon yaz.;Örn. def ters(liste): return liste[::-1] (reversed() de kabul).;Kod çalışmalı ve sonucu döndürmeli.;"Python'da bir listeyi tersine çeviren bir fonksiyon yazmak için, listeyi reversed() fonksiyonunu kullanabilirsiniz. İşte örnek:
+
+```python
+def liste_tersi(liste):
+    return liste[::-1]
+
+liste = [1, 2, 3, 4, 5]
+ters_liste = liste_tersi(liste)
+print(ters_liste)  # [5, 4, 3, 2, 1]
+```
+
+Bu fonksiyon, listeyi [:: -1] formatında yazarak tersine çevirir. Bu format, listeyi tersine çevirirken başlarken sonuna doğru ilerler.
+
+Ayrıca, listeyi tersine çeviren bir fonksiyon yazmak için, listeyi reversed() fonksiyonunu kullanabilirsiniz ve bu fonksiyonu return edebilirsiniz. İşte örnek:
+
+```python
+def liste_tersi(liste):
+    return list(reversed(liste))
+
+liste = [1, 2, 3, 4, 5]
+ters_liste = liste_tersi(liste)
+print(ters_liste)  # [5, 4, 3, 2, 1]
+```
+
+Bu fonksiyon, listeyi reversed() fonksiyonunu kullanır ve bu fonksiyonun resultını list() fonksiyonu ile listeye dönüştürür.";5;4;3;"Çalışan ve doğru döndüren iki yöntem sunulmuş; ancak 'başlarken sonuna doğru ilerler' ve 'resultını' gibi aksaklıklar var."
+8398657c;kod-02;kod;Şu Python kodu ne yazdırır? print([x * x for x in range(4)]);[0, 1, 4, 9];Çıktı birebir doğru olmalı.;"Bu Python kodu, **4 sayısının karelerini yazdırır.** 
+
+**Kodun açıklaması:**
+
+* **`range(4)`:** 0, 1, 2, 3 gibi 4 sayı arasında döngü oluşturur.
+* **`for x in range(4)`:** Her sayı için `x` değişkenini tanımlamak için döngü çalışır.
+* **`x * x`:** Her sayı için `x` sayısını karelerini hesaplar.
+* **`[ ... ]`:**  Bu, liste oluşturur.
+* **`print(...)`:**  Listeyi yazdırır.
+
+**Sonuç:**
+
+Bu kod, 0, 1, 2, 3 sayılarının karelerini bir liste halinde yazdırır. 
+
+**Örnek:**
+
+```
+[0, 1, 4, 9]
+``` 
+";5;4;4;"Çıktı ([0, 1, 4, 9]) doğru verilmiş; girişteki '4 sayısının karelerini yazdırır' ifadesi biraz muğlak."
+15c7efce;kod-02;kod;Şu Python kodu ne yazdırır? print([x * x for x in range(4)]);[0, 1, 4, 9];Çıktı birebir doğru olmalı.;"Bu Python kodunu yazan someone, list comprehension kullanır. Kod, bir dizi oluşturur ve bu dizi, 0'den 3'e kadar olan her bir sayıya kareyi alır ve bu kareleri bir liste olarak döndürür.
+
+Ayrıca, kodun açıklaması şöyledir:
+
+```python
+# Liste comprehension
+# Bir liste oluşturur ve bu liste, 0'den 3'e kadar olan her bir sayıya kareyi alır
+print([x * x for x in range(4)])
+```
+
+Bu kod, `range(4)` fonksiyonu, 0, 1, 2 ve 3 sayılarını döndürür. Bu sayılar, list comprehension within, her bir sayıya kareyi alır ve bu kareleri bir liste olarak döndürür. Son olarak, bu liste `print` fonksiyonu ile ekrana yazılır.
+
+Örneğin, `range(4)` fonksiyonu, 0, 1, 2 ve 3 sayılarını döndürür. Bu sayılar, list comprehension within, her bir sayıya kareyi alır ve bu kareleri bir liste olarak döndürür. Son olarak, bu liste `print` fonksiyonu ile ekrana yazılır.
+
+Bu kodun outputu, `print([0, 1, 4, 9])` olarak alınır.";4;2;2;Çıktı ([0, 1, 4, 9]) doğru verilmiş ancak 'someone', 'list comprehension within', 'outputu' gibi yabancı kelimeler ve tekrarlar var.
+b1f51271;kod-02;kod;Şu Python kodu ne yazdırır? print([x * x for x in range(4)]);[0, 1, 4, 9];Çıktı birebir doğru olmalı.;Bu Python kodu, 0, 1, 2 ve 3 değerlerini sırayla sıfırdan başlayarak kare alır ve bu sonuçları bir liste oluşturur. Bu liste, `[0, 1, 4, 9]` olarak yazdırılır.;5;5;4;"Çıktı ([0, 1, 4, 9]) net ve doğru açıklanmış; 'kare alır' yerine 'karesini alır' daha doğal olurdu."
+d80db31f;kod-03;kod;"Şu kod neden hata veriyor? a = [1, 2, 3]
+for i in range(len(a) + 1): print(a[i])";"i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.";Neden ve düzeltme birlikte verilmeli.;"Bu kod hata veriyor çünkü `range(len(a) + 1)`  ile  `a` dizisinin uzunluğuna göre bir sayı aralığı oluşturur.  `len(a)` dizinin uzunluğunu verir.  Bu nedenle, `for` döngüsü içinde `i` değişkeninin değerleri `a` dizisinin elemanlarını sırayla temsil edecek şekilde sıralanır. 
+
+**Örnek:**
+
+* `a = [1, 2, 3]` dizisi 3 elemanlıdır.
+* `len(a)` = 3
+* `range(len(a) + 1)` = 4 (0, 1, 2, 3)
+
+**Hata:**
+
+* `for i in range(len(a) + 1):`  `range(len(a) + 1)`  ile oluşturulan aralık, `a` dizisinin elemanlarını sırayla temsil edecek şekilde sıralanır.  Bu nedenle, `for` döngüsü içinde `i` değişkeninin değerleri `a` dizisinin elemanlarını sırayla temsil edecek şekilde sıralanır. 
+
+**Çözüm:**
+
+* `for i in range(len(a)):`  `range(len(a))` ile oluşturulan aralık, `a` dizisinin elemanlarını sırayla temsil edecek şekilde sıralanır.  Bu nedenle, `for` döngüsü içinde `i` değişkeninin değerleri `a` dizisinin elemanlarını sırayla temsil edecek şekilde sıralanır. 
+
+
+**Not:**  `range` fonksiyonu, belirtilen sayı aralığı oluşturur.  `len` fonksiyonu ise, bir dizinin uzunluğunu verir. 
+
+
+";4;3;4;Düzeltme (range(len(a))) doğru ancak 'IndexError' açıkça adlandırılmamış ve anlatımda tekrarlı cümleler var.
+d9235c98;kod-03;kod;"Şu kod neden hata veriyor? a = [1, 2, 3]
+for i in range(len(a) + 1): print(a[i])";"i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.";Neden ve düzeltme birlikte verilmeli.;"Kodunuz, listeyi tamamlamadan son indexi de dahil olmak üzere her indexi yazmaya çalışıyor. Bu, listenin son indexi 2'dir ve listenin tamamlanmadığını gösterir. Bu nedenle kodunuz hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Liste indexleri 0 ile son index arasında değişir. Bu nedenle listenin son indexi 2'dir ve listenin tamamlanmadığını gösterir. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
+
+Kodunuzun";1;1;2;Hata nedeni/düzeltmesi doğru açıklanmamış ve 'Kodunuzun hatalı bir listeden...' cümlesiyle tekrar döngüsüne girmiş.
+3878f1e7;kod-03;kod;"Şu kod neden hata veriyor? a = [1, 2, 3]
+for i in range(len(a) + 1): print(a[i])";"i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.";Neden ve düzeltme birlikte verilmeli.;Bu kodda hata vermediği için doğru bir kodtur. Ancak, for döngüsünde len(a) + 1 kullanılıp, döngünün her seferinde a[len(a)] yapısı hata vermesi beklenir. Bu nedenle, kodunuzda hata vermediği için, a[len(a)] yapısı, Python'da len(a) + 1 değerine sahip liste elemanı olamaz ve hata vermez. Ancak, döngünün her seferinde a[len(a)] yapısı, hata vermesi beklenir.;1;2;2;'Bu kodda hata vermediği için doğru bir kodtur' diyerek sorudaki temel öncülle çelişmiş ve mantıksız açıklamalar yapmış.
+05b28abe;kod-04;kod;Python'da liste ile tuple arasındaki temel fark nedir?;Liste değiştirilebilir (mutable), tuple değiştirilemez (immutable).;Değiştirilebilirlik farkı mutlaka geçmeli.;"Python'da liste ve tuple arasında temel fark, değişkenlik ve immutablelik olarak tanımlanabilir.
+
+**Liste (List):**
+
+- Liste, değişken bir data tipidir.
+- Liste elementsi, listeye eklenebilir ve silinebilir.
+- Liste elementsi, değiştirilebilir.
+- Liste, Python'da list() fonksiyonu ile oluşturulur.
+
+**Tuple (Kırmızı Diksel):**
+
+- Tuple, immutable bir data tipidir.
+- Tuple elementsi, listeye eklenemez ve silinemez.
+- Tuple elementsi, değiştirilemez.
+- Tuple, Python'da tuple() fonksiyonu ile oluşturulur.
+
+Örneğin, bir liste oluşturabilirsiniz ve elementsini değiştirebilirsiniz:
+
+```python
+liste = [1, 2, 3]
+liste.append(4)
+liste.remove(2)
+liste[0] = 10
+print(liste)  # [10, 4, 3]
+```
+
+Aynı şekilde, bir tuple oluşturabilirsiniz ve elementsini değiştiremezsiniz:
+
+```python
+tup = (1, 2, 3)
+tup.append(4)  # Hata: 'tuple' object has no attribute 'append'
+tup.remove(2)  # Hata: 'tuple' object has no attribute 'remove'
+tup[0] = 10  # Hata: 'tuple' object does not support item assignment
+print(tup)  # (1, 2, 3)
+```
+
+Bu nedenle, liste ve tuple arasında değişkenlik ve immutablelik gibi temel farklılıklar vardır. Liste elementsi değiştirilebilirken, tuple elementsi değiştirilemez.";4;3;2;"Değiştirilebilirlik farkı ve örnekler doğru; ancak 'Kırmızı Diksel' çeviri hatası ve 'elementsi' gibi bozuk kelimeler var."
+fa804a1d;kod-04;kod;Python'da liste ile tuple arasındaki temel fark nedir?;Liste değiştirilebilir (mutable), tuple değiştirilemez (immutable).;Değiştirilebilirlik farkı mutlaka geçmeli.;"Python'da liste ve tuple, iki farklı türde veri tutma yeteneğine sahip olup, bu nedenle temel olarak aşağıdaki temel farklar vardır:
+
+1. Liste, değişken tipleri içerebilir. Örneğin, bir liste içinde sayılar, metin, başka listeler ve tuplelar olabilir. Ancak, bir tuple içindeki öğelerin tipleri belirtilen sırayla kalıplıdır ve değiştirilemez.
+
+2. Liste, değişken tipleri içerebilir. Bu nedenle, listenin öğelerini değiştirebilirsiniz. Ancak, tuple içindeki öğeleri değiştirme veya silme işlemi yapılamaz. Tuple, genellikle veri kümesi olarak kullanılır ve değiştirilemez.
+
+3. Liste, daha hızlı çalışır. Ancak, tuple, aynı veri kümesi için daha az bellek kullanır ve daha hızlı bir şekilde çalışır.
+
+4. Liste, daha kolay oluşturulur ve değiştirilebilir. Tuple, daha az bellek kullanır ve daha hızlı çalışır.
+
+Bu temel farklar, veri yapısını ve veri manipülasyonunuza bağlı olarak, hangi veri yapısını kullanmanız gerektiği belirleyecektir.";3;3;3;Değiştirilemezlik vurgusu var ancak 'tuple içindeki öğelerin tipleri belirtilen sırayla kalıplıdır' ifadesi hatalı ve bazı ifadeler çelişkili.
+cf0fdb86;kod-04;kod;Python'da liste ile tuple arasındaki temel fark nedir?;Liste değiştirilebilir (mutable), tuple değiştirilemez (immutable).;Değiştirilebilirlik farkı mutlaka geçmeli.;"Python'da liste ve tuple, verileri saklamak için kullanılan temel yapıdır. Fakat, bu yapıların temel farkı **değişkenliğidir**. 
+
+**Liste:**
+
+* **Değişkenlik:** Listeler, **değişken sayıda eleman** içeren ve **sadece** **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman iç";2;1;1;Değişkenlik farkına değinilse de 'değişken sayıda eleman' ifadesini tekrarlayarak bozulmuş.
+53d769b6;kod-05;kod;Özyinelemeli (recursive) bir faktöriyel fonksiyonu yaz.;n <= 1 için 1, aksi halde n * faktoriyel(n - 1).;"Temel durum olmalı; 0! = 1 doğru çalışmalı.";"Özyinelemeli bir faktöriyel fonksiyonu, bir sayının faktöriyelini itself olarak kullanır. Bu tür bir fonksiyon, bir dizi matematiksel operasyonla oluşturulabilir. İşte Python'da bir özyinelemeli faktöriyel fonksiyonu:
+
+```python
+def faktoriye(n, faktoriye):
+    """"""
+    Özyinelemeli faktöriyel fonksiyon.
+
+    Args:
+        n (int): Sayı.
+        faktoriye (function): Özyinelemeli faktöriyel fonksiyon.
+
+    Returns:
+        int: n! (sayının faktöriyeli).
+    """"""
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * faktoriye(n-1, faktoriye)
+
+# Örnek usage:
+n = 5
+faktoriye_n = faktoriye(n, faktoriye)
+print(f""{n}! = {faktoriye_n}"")
+```
+
+Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları sınırlayan sınırlamalar apply edilir. Bu nedenle, Python'da bu tür bir fonksiyon oluşturulduğunda, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları sınırlayan sınırlamalar apply edilir.
+
+Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları sınırlayan sınırlamalar apply edilir.
+
+Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları";3;2;2;0 ve 1 için temel durum doğru çalışsa da fonksiyonun ikinci parametre olarak kendini alması alışılmadık ve metinde tekrarlı/bozuk ifadeler var.
+039e7bed;kod-05;kod;Özyinelemeli (recursive) bir faktöriyel fonksiyonu yaz.;n <= 1 için 1, aksi halde n * faktoriyel(n - 1).;"Temel durum olmalı; 0! = 1 doğru çalışmalı.";"Özyinelemeli (recursive) bir faktöriyel fonksiyonu şu şekilde oluşturulabilir:
+
+```python
+def faktoriyel(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * faktoriyel(n - 1)
+```
+
+Bu fonksiyon, `n` değerini 0 veya 1 olduğunda 1 döndürür. Aksi halde, fonksiyon `n`'yi `n-1`'e indirgenir ve `n` ile çarpır. Bu işlem, özyineleme (recursive) bir yaklaşım olarak adlandırılır.";5;5;4;"Temel durum (0 ve 1 için 1) ve özyineleme doğru; 'indirgenir' yerine 'indirgenir' yerine 'indirger/düşürür' daha doğal olurdu."
+c4f4fc76;kod-05;kod;Özyinelemeli (recursive) bir faktöriyel fonksiyonu yaz.;n <= 1 için 1, aksi halde n * faktoriyel(n - 1).;"Temel durum olmalı; 0! = 1 doğru çalışmalı.";"```python
+def factorial(n):
+  """"""
+  Özyinelemeli (recursive) bir faktöriyel fonksiyonu.
+
+  Args:
+    n: Faktöriyel hesaplamayı yapmak için bir sayı.
+
+  Returns:
+    n'nin faktöriyelini döndürür.
+  """"""
+  if n == 0:
+    return 1
+  else:
+    return n * factorial(n-1)
+
+# Örnek kullanım
+print(factorial(5))  # 120
+```
+
+**Açıklama:**
+
+* **`factorial(n)` fonksiyonu:**  Özyinelemeli bir faktöriyel hesaplama fonksiyonu.
+* **`if n == 0:`:**  n = 0 ise, 1 döndürülür. Bu, faktöriyel hesaplamasında temel bir durumdur.
+* **`else:`:**  n'nin 0'dan büyük olması durumunda, `n * factorial(n-1)` işlemi gerçekleştirilir. Bu, fonksiyonu recursive olarak çalıştırır. 
+* **`factorial(n-1)`:**  `n` sayısının faktöriyelini hesaplamak için `n-1` sayısına faktöriyel hesaplaması yapar. 
+* **Örnek kullanım:**  `factorial(5)` fonksiyonu ile 5'in faktöriyelini hesaplar ve sonucu `120` olarak döndürülür.
+
+**Önemli Notlar:**
+
+* Özyinelemeli fonksiyonlar, belirli bir durum için tekrar eden işlemler içerir. 
+* Bu fonksiyon, `n` sayısının faktöriyelini hesaplamak için recursive olarak çalışır. 
+
+
+
+";4;4;4;"0! = 1 için temel durum ve özyineleme doğru çalışıyor; negatif sayılar için sınır kontrolü eklenebilirdi."
+f3332be3;kod-06;kod;'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını getiren SQL sorgusunu yaz. Sütunlar: ad, yas.;"SELECT ad FROM ogrenciler WHERE yas > 20;";"Verilen tablo ve sütun adları kullanılmalı; >= yanlıştır.";"Bu situation için SQL sorgusu aşağıdaki gibi oluşturulabilir:
+
+```sql
+SELECT ad, yas
+FROM ogrenciler
+WHERE yas > 20;
+```
+
+Bu sorgu, ""ogrenciler"" tablosundan, ""yas"" sütunu ile 20'den büyük olan ogrencilerin adlarını ve yaşlarını getirecek.";3;3;3;"Koşul (yas > 20) doğru ancak yalnızca 'ad' sütunu istendiği halde 'SELECT ad, yas' yazılmış; 'situation' ve 'ogrenciler' yazımı var."
+5ad4d5eb;kod-06;kod;'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını getiren SQL sorgusunu yaz. Sütunlar: ad, yas.;"SELECT ad FROM ogrenciler WHERE yas > 20;";"Verilen tablo ve sütun adları kullanılmalı; >= yanlıştır.";"```sql
+SELECT ad
+FROM ogrenciler
+WHERE yas > 20;
+``` 
+
+**Açıklama:**
+
+* **SELECT ad:** Bu satır, ""ad"" sütunu için sonuçları seçer.
+* **FROM ogrenciler:** Bu satır, sorgunun hangi tablodan sonuçları getireceğini belirler.
+* **WHERE yas > 20:** Bu satır, sorgunun hangi kayıtları seçileceğini belirler. ""yas"" sütununda 20'den büyük olan kayıtları seçer. 
+
+
+Bu sorgunun sonucu, ""ogrenciler"" tablosunda yaş 20'den büyük olan öğrencilerin adlarını içerecek bir liste halinde olacaktır. 
+";5;5;5;"İstenen SQL sorgusu (SELECT ad FROM ogrenciler WHERE yas > 20;) birebir doğru ve açıklama net."
+c4dc4189;kod-06;kod;'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını getiren SQL sorgusunu yaz. Sütunlar: ad, yas.;"SELECT ad FROM ogrenciler WHERE yas > 20;";"Verilen tablo ve sütun adları kullanılmalı; >= yanlıştır.";"'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını elde etmek için aşağıdaki SQL sorgusu kullanılabilir:
+
+```sql
+SELECT ad
+FROM ogrenciler
+WHERE yas > 20;
+```
+
+Bu sorgu, 'ogrenciler' tablosundaki 'yas' sütunundaki değerleri kontrol eder ve 20'den büyük olanları 'ad' sütunundaki isimleriyle döndürür.";5;5;5;İstenen SQL sorgusu doğru ve Türkçe açıklama akıcı.
