@@ -1,12 +1,12 @@
 # 4. Deneyler ve Sonuçlar
 
-> **[Taslak notu — teslimden önce silinecek]** Bu bölüm #29 kapsamında yazılmaktadır. `[BEKLİYOR: …]` ile işaretli yerler kalite puanlaması (#22), RAG değerlendirmesi (#23) ve kullanıcı testi (#24) tamamlanınca doldurulacaktır. Hız değerleri 6 Aralık ölçümüdür; ölçüm, güncel ölçüm yöntemiyle ve bilgisayar şarja takılıyken tekrarlanacak, değerler bu tekrar sonrasında güncellenecektir.
+> **[Taslak notu — teslimden önce silinecek]** Bu bölüm #29 kapsamında yazılmaktadır. `[BEKLİYOR: …]` ile işaretli yerler kalite puanlaması (#22), RAG değerlendirmesi (#23) ve kullanıcı testi (#24) tamamlanınca doldurulacaktır. Hız değerleri 7 Aralık'ta, bilgisayar şarja takılıyken güncel ölçüm yöntemiyle alınmış tam ölçümdür (#66).
 
 Bu bölümde, uygulamada kullanılabilecek üç açık kaynak modelin hız ve cevap kalitesi bakımından karşılaştırıldığı deney, belgeyle sohbet (RAG) modunun değerlendirmesi ve kullanıcı testinin sonuçları sunulmaktadır.
 
 ## 4.1 Deney kurulumu
 
-**Donanım ve yazılım.** Tüm ölçümler aynı bilgisayarda yapılmıştır: Intel Core i7-12650H işlemci, 15,7 GB RAM, 6 GB belleğe sahip NVIDIA GeForce RTX 3060 Laptop GPU, Windows 10 ve Ollama 0.40.21 [1]. Donanım bilgisi deney sırasında otomatik olarak kaydedilmiştir (`eval/results/donanim.json`).
+**Donanım ve yazılım.** Tüm ölçümler aynı bilgisayarda yapılmıştır: Intel Core i7-12650H işlemci, 15,7 GB RAM, 6 GB belleğe sahip NVIDIA GeForce RTX 3060 Laptop GPU, Windows 10 ve Ollama 0.40.21 [1]. Ölçümler sırasında bilgisayar şarja takılıydı ve arka planda başka model yüklü değildi. Donanım bilgisi deney sırasında otomatik olarak kaydedilmiştir (`eval/results/donanim.json`).
 
 **Modeller.** Bölüm 2.4'teki ön değerlendirmede aday olarak belirlenen üç model karşılaştırılmıştır: varsayılan model `qwen2.5:3b`, hafif alternatif `gemma2:2b` ve karşılaştırma modeli `llama3.2:3b`. Üç model de 4 bit kuantize edilmiş hâlleriyle Ollama üzerinden çalıştırılmış ve ekran kartı belleğine tamamen sığmıştır (1,8–2,4 GB).
 
@@ -38,19 +38,17 @@ Bir cevabın kalite puanı bu üç puanın ortalamasıdır. Puanlama kör yapıl
 
 | Model | İlk token (sn) | Token/sn | Toplam süre (sn) | Cevap uzunluğu (token) | 512 token'da kesilen cevap | Bellek (GB) |
 |---|---|---|---|---|---|---|
-| qwen2.5:3b | 0,034 | 104,4 | 0,65 | 65 | 0 | 2,01 |
-| llama3.2:3b | 0,035 | 103,9 | 0,80 | 76 | 4 | 2,39 |
-| gemma2:2b | 0,048 | 110,0 | 0,86 | 89 | 1 | 1,79 |
+| qwen2.5:3b | 0,031 | 103,6 | 0,65 | 65 | 0 | 2,01 |
+| llama3.2:3b | 0,032 | 102,4 | 0,87 | 76 | 4 | 2,39 |
+| gemma2:2b | 0,046 | 101,8 | 0,92 | 89 | 1 | 1,79 |
 
 ![Modellerin üretim hızı ve ilk token süresi](../figures/hiz.png)
 
 **Şekil 1:** Modellerin üretim hızı (token/sn) ve ilk token süresi (sn), medyan değerler
 
-Ölçülen donanımda üç model arasında hız bakımından belirgin bir fark yoktur. Üretim hızları 104–110 token/sn aralığında, ilk token süreleri ise 0,05 saniyenin altındadır. Bu hızlarda yaklaşık 100 token'lık tipik bir cevap bir saniyeden kısa sürede tamamlanır; dolayısıyla üç model de kullanıcı açısından anlık cevap verir.
+Ölçülen donanımda üç model arasında hız bakımından belirgin bir fark yoktur. Üretim hızları 102–104 token/sn aralığındadır (fark %2'nin altında), ilk token süreleri ise 0,05 saniyenin altındadır. Bu hızlarda yaklaşık 100 token'lık tipik bir cevap bir saniyeden kısa sürede tamamlanır; dolayısıyla üç model de kullanıcı açısından anlık cevap verir.
 
-Toplam süredeki farklar modelin hızından çok cevap uzunluğundan kaynaklanmaktadır. `qwen2.5:3b` en kısa cevapları vermiş (medyan 65 token) ve toplam sürede en hızlı model olmuştur. `gemma2:2b` token başına en hızlı model olmasına karşın daha uzun cevaplar ürettiği için toplam sürede en yavaş kalmıştır. `llama3.2:3b`'nin dört cevabı 512 token sınırına ulaşıp kesilmiştir; bunlardan biri tek cümlelik bir yazım sorusudur (`turkce-05`) ve modelin kendini tekrar eden bir döngüye girdiğini düşündürmektedir. Bu durum hızdan çok bir kalite sorunu olduğu için Bölüm 4.3'te ele alınmıştır.
-
-`[BEKLİYOR: Tablo 1 ve Şekil 1, şarja takılı tekrar ölçümle güncellenecek.]`
+Toplam süredeki farklar modelin hızından çok cevap uzunluğundan kaynaklanmaktadır. `qwen2.5:3b` en kısa cevapları vermiş (medyan 65 token) ve toplam sürede en hızlı model olmuştur. `gemma2:2b` en uzun cevapları ürettiği için (medyan 89 token) toplam sürede en yavaş kalmıştır. Cevap uzadıkça üretim hızı da bir miktar düşmektedir: 200 token'ı aşan kod cevaplarında `llama3.2:3b` 91–97, `gemma2:2b` 96–100 token/sn'ye inmiştir. `llama3.2:3b`'nin dört cevabı 512 token sınırına ulaşıp kesilmiştir; bunlardan biri tek cümlelik bir yazım sorusudur (`turkce-05`) ve modelin kendini tekrar eden bir döngüye girdiğini düşündürmektedir. Bu durum hızdan çok bir kalite sorunu olduğu için Bölüm 4.3'te ele alınmıştır.
 
 ## 4.3 Cevap kalitesi
 
@@ -110,7 +108,7 @@ Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulm
 ## 5.2 Sınırlılıklar
 
 - **Tek bilgisayar.** Hız ölçümleri tek bir ekran kartlı bilgisayarda yapılmıştır; sonuçlar ekran kartı olmayan ya da daha az belleğe sahip bilgisayarlara doğrudan genellenemez.
-- **Ölçüm koşullarına duyarlılık.** Aynı deney, bilgisayar pille çalışırken ve arka planda uygulama açıkken tekrarlandığında üretim hızları %18–48 oranında düşmüştür. Raporlanan değerler şarja takılı ve arka planda başka model yüklü değilken yapılan ölçümdür; günlük kullanımda hız daha düşük olabilir.
+- **Ölçüm koşullarına duyarlılık.** Aynı deney, bilgisayar pille çalışırken ve arka planda uygulama açıkken tekrarlandığında üretim hızları %17–47 oranında düşmüştür. Raporlanan değerler şarja takılı ve arka planda başka model yüklü değilken yapılan ölçümdür; günlük kullanımda hız daha düşük olabilir.
 - **Küçük soru seti.** Karşılaştırma 27 soruyla yapılmıştır; kategori başına 6–7 soru, kategoriler arası farkların güvenilir biçimde ayırt edilmesi için azdır.
 - **Öznel puanlama.** Kalite puanları insan değerlendirmesine dayanır. Kör puanlama, ortak ölçüt ve uzlaşma adımı öznelliği azaltır ancak ortadan kaldırmaz.
 - **Tek çalıştırma.** `temperature=0` ile her soru bir kez sorulmuştur; modellerin farklı sıcaklıklardaki davranışı ve cevapların çeşitliliği ölçülmemiştir.
