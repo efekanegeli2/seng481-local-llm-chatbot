@@ -53,4 +53,4 @@ Bir katılımcı yanıtın başlaması için her mesajda yaklaşık 3 saniye bek
 | PR dalında düzeltme sonrası, `127.0.0.1`, model bellekte | 0,24 sn |
 | Düzeltme sonrası, Streamlit yeniden başlatıldıktan sonraki ilk soru | 5,42 sn, bunun yaklaşık 5,2 sn’si model yükleme |
 
-7 Aralık kontrolünde düzeltme PR’ı incelemedeydi. Pilot dışı örneklem dört kişi olduğu için kullanıcı testinin beş ekip dışı katılımcı hedefi için bir ek yanıt gerekiyor.
+ı’ı incelemedeydi. Pilot dışı örneklem dört kişi olduğu için kullanıcı testinin beş ekip dışı katılımcı hedefi için bir ek yanıt gerekiyor.
