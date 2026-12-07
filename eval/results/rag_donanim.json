@@ -1,0 +1,18 @@
+{
+  "tarih": "2026-12-07T21:10:38",
+  "isletim_sistemi": "Darwin 25.6.0 (Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:29 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8122)",
+  "python": "3.14.0",
+  "islemci": "Apple M3",
+  "cekirdek": 8,
+  "ram_gb": 8.0,
+  "gpu": "Apple M3 (bütünleşik GPU)",
+  "ollama": "ollama version is 0.40.21",
+  "ollama_adresi": "http://localhost:11434",
+  "modeller": [
+    "gemma2:2b",
+    "llama3.2:3b",
+    "nomic-embed-text:latest",
+    "qwen2.5:3b",
+    "qwen2.5:7b"
+  ]
+}

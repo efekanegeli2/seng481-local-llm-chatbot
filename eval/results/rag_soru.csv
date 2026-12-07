@@ -1,0 +1,55 @@
+soru_id,model,rag,beklenen_sayfalar,kaynak_sayfalar,bulunamadi
+rag-01,gemma2:2b · RAG açık,acik,1,1,0.0
+rag-01,gemma2:2b · RAG kapalı,kapali,1,,
+rag-01,llama3.2:3b · RAG açık,acik,1,1,0.0
+rag-01,llama3.2:3b · RAG kapalı,kapali,1,,
+rag-01,qwen2.5:3b · RAG açık,acik,1,1,0.0
+rag-01,qwen2.5:3b · RAG kapalı,kapali,1,,
+rag-02,gemma2:2b · RAG açık,acik,2,2,0.0
+rag-02,gemma2:2b · RAG kapalı,kapali,2,,
+rag-02,llama3.2:3b · RAG açık,acik,2,2,0.0
+rag-02,llama3.2:3b · RAG kapalı,kapali,2,,
+rag-02,qwen2.5:3b · RAG açık,acik,2,2,0.0
+rag-02,qwen2.5:3b · RAG kapalı,kapali,2,,
+rag-03,gemma2:2b · RAG açık,acik,2,2,0.0
+rag-03,gemma2:2b · RAG kapalı,kapali,2,,
+rag-03,llama3.2:3b · RAG açık,acik,2,2,0.0
+rag-03,llama3.2:3b · RAG kapalı,kapali,2,,
+rag-03,qwen2.5:3b · RAG açık,acik,2,2,0.0
+rag-03,qwen2.5:3b · RAG kapalı,kapali,2,,
+rag-04,gemma2:2b · RAG açık,acik,3,,1.0
+rag-04,gemma2:2b · RAG kapalı,kapali,3,,
+rag-04,llama3.2:3b · RAG açık,acik,3,3,0.0
+rag-04,llama3.2:3b · RAG kapalı,kapali,3,,
+rag-04,qwen2.5:3b · RAG açık,acik,3,,1.0
+rag-04,qwen2.5:3b · RAG kapalı,kapali,3,,
+rag-05,gemma2:2b · RAG açık,acik,3,3,0.0
+rag-05,gemma2:2b · RAG kapalı,kapali,3,,
+rag-05,llama3.2:3b · RAG açık,acik,3,3,0.0
+rag-05,llama3.2:3b · RAG kapalı,kapali,3,,
+rag-05,qwen2.5:3b · RAG açık,acik,3,3,0.0
+rag-05,qwen2.5:3b · RAG kapalı,kapali,3,,
+rag-06,gemma2:2b · RAG açık,acik,4,4,0.0
+rag-06,gemma2:2b · RAG kapalı,kapali,4,,
+rag-06,llama3.2:3b · RAG açık,acik,4,4,0.0
+rag-06,llama3.2:3b · RAG kapalı,kapali,4,,
+rag-06,qwen2.5:3b · RAG açık,acik,4,4,0.0
+rag-06,qwen2.5:3b · RAG kapalı,kapali,4,,
+rag-07,gemma2:2b · RAG açık,acik,1 4,,1.0
+rag-07,gemma2:2b · RAG kapalı,kapali,1 4,,
+rag-07,llama3.2:3b · RAG açık,acik,1 4,,1.0
+rag-07,llama3.2:3b · RAG kapalı,kapali,1 4,,
+rag-07,qwen2.5:3b · RAG açık,acik,1 4,1,0.0
+rag-07,qwen2.5:3b · RAG kapalı,kapali,1 4,,
+rag-08,gemma2:2b · RAG açık,acik,,,1.0
+rag-08,gemma2:2b · RAG kapalı,kapali,,,
+rag-08,llama3.2:3b · RAG açık,acik,,,1.0
+rag-08,llama3.2:3b · RAG kapalı,kapali,,,
+rag-08,qwen2.5:3b · RAG açık,acik,,,1.0
+rag-08,qwen2.5:3b · RAG kapalı,kapali,,,
+rag-09,gemma2:2b · RAG açık,acik,,,1.0
+rag-09,gemma2:2b · RAG kapalı,kapali,,,
+rag-09,llama3.2:3b · RAG açık,acik,,,1.0
+rag-09,llama3.2:3b · RAG kapalı,kapali,,,
+rag-09,qwen2.5:3b · RAG açık,acik,,,1.0
+rag-09,qwen2.5:3b · RAG kapalı,kapali,,,

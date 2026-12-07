@@ -11,6 +11,15 @@ Kullanım:
     python eval/run_eval.py --kategoriler genel turkce --tekrar 3
     python eval/run_eval.py --yeniden               # var olan sonuçları silip baştan başla
 
+RAG açık/kapalı (#23):
+    python eval/run_eval.py --rag                   # -> eval/results/rag_results.csv
+    python eval/analiz.py --rag sablon --puanlayan ali   # -> eval/puanlama_rag/ali.csv
+    python eval/analiz.py --rag rapor                    # -> eval/results/rag_*.csv, docs/figures/rag.png
+    "rag" sorularını her modele iki kez sorar: RAG kapalı (#22 ile aynı istek) ve RAG açık
+    (arayüzdeki Retriever, #16; doküman eval/docs/'tan geçici bir indekse eklenir). Model
+    sütunu "qwen2.5:3b · RAG açık" gibi yazılır; böylece kör puanlama koşulu da gizler.
+    #22'nin dosyalarına (results.csv, donanim.json, eval/puanlama/) dokunmaz.
+
 Yarıda kesilirse (Ctrl+C, elektrik vb.) aynı komut tekrar çalıştırılınca kaldığı yerden devam
 eder: her cevap geldiği anda CSV'ye yazılır, yapılmış (model, soru, tekrar) atlanır.
 
@@ -40,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.llm_client import LLMClient, LLMError, LLMTimeoutError  # noqa: E402
-from app.metrics import format_metrics, measure, warmup  # noqa: E402
+from app.metrics import Metrics, format_metrics, measure, warmup  # noqa: E402
 
 EVAL_DIR = ROOT / "eval"
 QUESTIONS_FILE = EVAL_DIR / "questions.jsonl"
@@ -59,6 +68,15 @@ FIELDS = [
     "ttft_s", "total_s", "tokens_per_s", "prompt_tokens", "completion_tokens",
     "load_s", "prompt_eval_s", "eval_s", "done_reason", "cold_start", "truncated",
     "model_bellek_gb", "model_vram_gb", "zaman",
+]
+
+# RAG açık/kapalı (#23)
+RAG_RESULTS_FILE = RESULTS_DIR / "rag_results.csv"
+DOCS_DIR = EVAL_DIR / "docs"
+RAG_CONDITIONS = (False, True)  # önce kapalı, sonra açık
+RAG_FIELDS = FIELDS + [
+    "temel_model", "rag", "beklenen_sayfalar", "getirilen_sayfalar", "kaynak_sayfalar",
+    "dogru_getirme", "dogru_kaynak", "bulunamadi", "arama_s",
 ]
 
 
@@ -128,21 +146,22 @@ def done_keys(path: Path) -> set[tuple[str, str, int]]:
 class ResultWriter:
     """Her satırı hemen diske yazar; yarıda kesilen deney kaybolmaz."""
 
-    def __init__(self, path: Path, fresh: bool = False):
+    def __init__(self, path: Path, fresh: bool = False, fields: Sequence[str] = FIELDS):
         self.path = path
+        self.fields = list(fields)
         path.parent.mkdir(parents=True, exist_ok=True)
         if fresh or not path.exists() or path.stat().st_size == 0:
             with path.open("w", encoding="utf-8", newline="") as f:
-                csv.DictWriter(f, fieldnames=FIELDS).writeheader()
+                csv.DictWriter(f, fieldnames=self.fields).writeheader()
         else:
             with path.open(encoding="utf-8", newline="") as f:
                 header = next(csv.reader(f), [])
-            if header != FIELDS:
+            if header != self.fields:
                 raise ValueError(f"{path} başka bir sürümün sütunlarına sahip; --yeniden ile baştan başlatın")
 
     def write(self, row: Mapping[str, Any]) -> None:
         with self.path.open("a", encoding="utf-8", newline="") as f:
-            csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore").writerow(row)
+            csv.DictWriter(f, fieldnames=self.fields, extrasaction="ignore").writerow(row)
 
 
 # --------------------------------------------------------------------------- deney
@@ -216,6 +235,116 @@ def run_eval(
 
 def _round(v: float | None) -> float | None:
     return None if v is None else round(v, 2)
+
+
+# --------------------------------------------------------------------------- RAG açık/kapalı (#23)
+def rag_label(model: str, rag: bool) -> str:
+    """Sonuç dosyasındaki "model" değeri: koşul da model adı gibi kör puanlamada gizlenir."""
+    return f"{model} · RAG {'açık' if rag else 'kapalı'}"
+
+
+def _pages(hits) -> list[int]:
+    """Parçaların sayfa numaraları, tekrarsız ve sıra korunarak."""
+    return list(dict.fromkeys(h.page for h in hits if h.page is not None))
+
+
+def _covers(expected: Sequence[int], pages: Sequence[int]) -> int | None:
+    """Beklenen sayfaların hepsi listede mi (puanlama.md "doğru kaynak")? Beklenen yoksa None."""
+    return int(set(expected) <= set(pages)) if expected else None
+
+
+def run_rag_eval(
+    client: LLMClient,
+    retriever: Any,
+    models: Sequence[str],
+    questions: Sequence[Question],
+    writer: ResultWriter,
+    *,
+    system: str | None = DEFAULT_SYSTEM,
+    options: Mapping[str, Any] | None = None,
+    skip: Iterable[tuple[str, str, int]] = (),
+    memory: MemoryProbe | None = None,
+    log: Callable[[str], None] = print,
+) -> int:
+    """Her soruyu her modele RAG kapalı ve açık sorar; cevabı, hızı ve kaynakları yazar.
+
+    RAG kapalı: run_eval ile aynı istek (sistem promptu + soru). RAG açık: arayüzdeki gibi
+    retriever.stream_answer (bağlam + RAG şablonu, app/prompts.py). İki koşulda da aynı
+    options gider. Isıtma ve model boşaltma run_eval ile aynıdır; ısıtma kaydedilmez.
+    """
+    from app.prompts import build_rag_messages
+
+    options = dict(DEFAULT_OPTIONS if options is None else options)
+    skip = set(skip)
+    installed = set(client.list_models())
+    written = 0
+    for model in models:
+        if model not in installed:
+            log(f"! {model} yüklü değil, atlanıyor (ollama pull {model})")
+            continue
+        for rag in RAG_CONDITIONS:
+            label = rag_label(model, rag)
+            todo = [q for q in questions if (label, q.id, 0) not in skip]
+            if not todo:
+                log(f"== {label}: hepsi zaten yapılmış, atlanıyor")
+                continue
+            client.unload(model)
+            load = warmup(client, model)
+            warm = build_rag_messages(WARMUP_QUESTION, "") if rag else build_messages(WARMUP_QUESTION, system)
+            warmup(client, model, warm, options)
+            mem_gb, vram_gb = memory(model) if memory else (None, None)
+            log(f"== {label}: yükleme {load.total_s:.1f} sn")
+            for i, q in enumerate(todo, 1):
+                row: dict[str, Any] = {
+                    "model": label, "soru_id": q.id, "kategori": q.kategori, "tekrar": 0,
+                    "soru": q.soru, "beklenen": q.beklenen, "model_bellek_gb": _round(mem_gb),
+                    "model_vram_gb": _round(vram_gb), "zaman": datetime.now().isoformat(timespec="seconds"),
+                    "temel_model": model, "rag": "acik" if rag else "kapali",
+                    "beklenen_sayfalar": " ".join(map(str, q.sayfalar)),
+                }
+                try:
+                    if rag:
+                        stream = retriever.stream_answer(q.soru, model=model, options=options, source=q.dokuman)
+                        for _ in stream:
+                            pass
+                        res = stream.result
+                        content, metrics = res.answer, (Metrics.from_stats(res.stats) if res.stats else None)
+                        fetched, shown = _pages(res.hits), _pages(res.cited)
+                        row.update(
+                            getirilen_sayfalar=" ".join(map(str, fetched)),
+                            kaynak_sayfalar=" ".join(map(str, shown)),
+                            dogru_getirme=_covers(q.sayfalar, fetched),
+                            dogru_kaynak=_covers(q.sayfalar, shown),
+                            bulunamadi=int(not res.found), arama_s=round(res.retrieval_s, 3),
+                        )
+                    else:
+                        result = measure(client, build_messages(q.soru, system), model, options)
+                        content, metrics = result.content, result.metrics
+                except LLMTimeoutError as e:
+                    row.update(cevap="", hata=str(e) or "zaman aşımı")
+                    log(f"   [{i}/{len(todo)}] {q.id}: ✗ {row['hata']}")
+                else:
+                    row.update(cevap=content, hata="")
+                    if metrics:
+                        stats = metrics.as_row()
+                        stats.pop("model")
+                        row.update(stats)
+                    note = f" · kaynak s.{row['kaynak_sayfalar'] or '-'}" if rag else ""
+                    log(f"   [{i}/{len(todo)}] {q.id}: {content[:60]!r}{note}")
+                writer.write(row)
+                written += 1
+    return written
+
+
+def build_rag_index(questions: Sequence[Question], client: LLMClient, path: Path, docs_dir: Path = DOCS_DIR):
+    """Soruların dokümanlarını geçici bir ChromaDB indeksine ekler (kullanıcının indeksine dokunmaz)."""
+    from app.rag.indexer import DocumentIndex
+
+    index = DocumentIndex(path=path, client=client)
+    for name in sorted({q.dokuman for q in questions if q.dokuman}):
+        result = index.add_document(docs_dir / name)
+        print(f"İndeks: {name} · {result.chunks} parça")
+    return index
 
 
 # --------------------------------------------------------------------------- bellek ve donanım
@@ -335,9 +464,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tekrar", type=int, default=1, help="her soru kaç kez sorulsun (hız için; varsayılan 1)")
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_OPTIONS["max_tokens"])
     parser.add_argument("--sistem", default=DEFAULT_SYSTEM, help="sistem promptu ('' = yok)")
-    parser.add_argument("--cikti", type=Path, default=RESULTS_FILE)
+    parser.add_argument("--cikti", type=Path, help=f"sonuç dosyası (varsayılan {RESULTS_FILE.name}, "
+                                                    f"--rag ile {RAG_RESULTS_FILE.name})")
     parser.add_argument("--yeniden", action="store_true", help="var olan sonuçları silip baştan başla")
+    parser.add_argument("--rag", action="store_true",
+                        help="RAG açık/kapalı karşılaştırması (#23): sadece 'rag' soruları, her model iki koşulda")
     args = parser.parse_args(argv)
+    if args.rag:
+        args.kategoriler, args.tekrar = ["rag"], 1
+    output = args.cikti or (RAG_RESULTS_FILE if args.rag else RESULTS_FILE)
 
     path = args.sorular or QUESTIONS_FILE
     try:
@@ -350,13 +485,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     client = LLMClient()
-    writer = ResultWriter(args.cikti, fresh=args.yeniden)
-    skip = set() if args.yeniden else done_keys(args.cikti)
+    writer = ResultWriter(output, fresh=args.yeniden, fields=RAG_FIELDS if args.rag else FIELDS)
+    skip = set() if args.yeniden else done_keys(output)
     if skip:
         print(f"{len(skip)} cevap önceki çalıştırmadan var, kaldığı yerden devam ediliyor.\n")
 
     hardware = collect_hardware(client)
-    hw_file = args.cikti.parent / "donanim.json"
+    hw_file = output.parent / ("rag_donanim.json" if args.rag else "donanim.json")
     hw_file.write_text(json.dumps(hardware, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Donanım: {hardware['islemci']} · {hardware['ram_gb']} GB RAM · GPU: {hardware['gpu']}")
     print(f"Soru: {len(questions)} ({path.name}) · model: {len(args.models)} · tekrar: {args.tekrar}\n")
@@ -365,17 +500,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     probe = ollama_memory_probe(ollama.Client(host=client.host).ps)
     start = time.perf_counter()
     try:
-        n = run_eval(client, args.models, questions, writer, repeat=args.tekrar, system=args.sistem or None,
-                     options=options, skip=skip, memory=probe)
+        if args.rag:
+            import tempfile
+
+            from app.history import DEFAULT_CONTEXT_LENGTH
+            from app.rag.retriever import Retriever
+
+            # Arayüzdeki bağlam penceresi; iki koşulda aynı olsun diye RAG kapalıya da verilir.
+            options["context_length"] = DEFAULT_CONTEXT_LENGTH
+            with tempfile.TemporaryDirectory(prefix="rag_eval_") as tmp:
+                retriever = Retriever(build_rag_index(questions, client, Path(tmp)), client)
+                n = run_rag_eval(client, retriever, args.models, questions, writer, system=args.sistem or None,
+                                 options=options, skip=skip, memory=probe)
+        else:
+            n = run_eval(client, args.models, questions, writer, repeat=args.tekrar, system=args.sistem or None,
+                         options=options, skip=skip, memory=probe)
     except LLMError as e:
         print(f"\nHata: {e}\nO ana kadarki cevaplar kaydedildi; aynı komutla devam edebilirsiniz.", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         print("\nDurduruldu. Aynı komutla kaldığı yerden devam edebilirsiniz.")
         return 130
-    print(f"\n{n} cevap kaydedildi ({time.perf_counter() - start:.0f} sn): {args.cikti}")
+    print(f"\n{n} cevap kaydedildi ({time.perf_counter() - start:.0f} sn): {output}")
     print(f"Donanım bilgisi: {hw_file}")
-    print("Sonraki adım: python eval/analiz.py sablon --puanlayan <adınız>")
+    print(f"Sonraki adım: python eval/analiz.py {'--rag ' if args.rag else ''}sablon --puanlayan <adınız>")
     return 0
 
 

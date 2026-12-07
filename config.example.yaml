@@ -4,8 +4,8 @@
 # config.yaml git'e eklenmez; sadece değiştirmek istediğiniz satırları bırakabilirsiniz.
 # Aynı ayarlar .env / ortam değişkenleriyle ezilebilir (bkz. .env.example).
 
-# Ollama sunucusunun adresi
-ollama_host: http://localhost:11434
+# Ollama sunucusunun adresi. Windows'ta localhost her bağlantıda ~2 sn gecikme yaratır, 127.0.0.1 kullanın (#25)
+ollama_host: http://127.0.0.1:11434
 
 # Sohbet modeli (önce: ollama pull qwen2.5:3b). Seçim gerekçesi: docs/model-secimi.md
 model: qwen2.5:3b

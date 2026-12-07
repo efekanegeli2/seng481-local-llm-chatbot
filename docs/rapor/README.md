@@ -24,5 +24,7 @@ Yazım kuralları şablonun ikinci sayfasındadır; final dosyada o sayfa silini
 4. Rapor editörü (#32) bölümleri `scripts/rapor_birlestir.py` ile şablona yerleştirir; numaralar
    tek sıraya çevrilir → `SENG481_P02_Rapor_Taslak.docx`. Ortak numaralar ve bölüm sahiplerine
    notlar: [birlestirme-notlari.md](birlestirme-notlari.md).
-5. Teslimden önce taslak Word'de açılıp alanlar güncellenir (sağ tık → **Alanı Güncelleştir**),
-   yönerge metinleri silinir ve PDF alınır.
+5. PDF: `scripts/rapor_pdf.py` taslağı LibreOffice ile açar, İçindekiler ve şekil/tablo listelerini
+   günceller ve PDF'e çevirir (Word gerekmez; LibreOffice'in Python'u ile çalışır, kullanımı dosyanın
+   başında). Word ile de olur: alanlara sağ tık → **Alanı Güncelleştir**, sonra PDF olarak kaydet.
+   Teslimden önce taslak notları ve yönerge metinleri silinmiş olmalıdır.
