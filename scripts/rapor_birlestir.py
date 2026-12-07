@@ -8,9 +8,9 @@ Bölüm dosyaları değiştikçe script yeniden çalıştırılır; bölüm sahi
 Birleştirirken yapılanlar:
   * Kapak ve stiller şablondan (SENG481_P02_Rapor_Sablonu.docx) alınır, Yazım Kuralları sayfası atılır.
   * Başlık seviyeleri birleştirilir ("1. Giriş" -> Başlık 1, "1.1 ..." -> Başlık 2).
-  * Her bölümün kendi kaynak ve tablo numaraları tek sıraya çevrilir (SECTIONS içindeki eşlemeler).
+  * Her bölümün kendi kaynak, tablo ve şekil numaraları tek sıraya çevrilir (SECTIONS içindeki eşlemeler).
   * Bölüm sonlarındaki kaynakça listeleri atılır; ortak Kaynakça sona tek liste olarak yazılır.
-  * Henüz yazılmamış bölümler, şablondaki yönerge metniyle yer tutucu olarak kalır.
+  * Henüz yazılmamış ya da dosyası repoya gelmemiş bölümler, yönerge metniyle yer tutucu olarak kalır.
 
 Desteklenen Markdown: başlık, paragraf, **kalın**, *italik*, `kod`, madde ve numaralı liste,
 tablo, resim (![..](yol)), "**Şekil N:** ..." / "**Tablo N:** ..." yazıları, "> " notları.
@@ -30,6 +30,7 @@ try:
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from docx.shared import Cm, Pt, RGBColor
+    from docx.text.paragraph import Paragraph
 except ImportError:  # pragma: no cover
     sys.exit("python-docx gerekli: pip install python-docx")
 
@@ -42,24 +43,29 @@ CODE_FONT = "Consolas"
 
 @dataclass
 class Section:
-    path: str | None  # None: henüz yazılmadı, yer tutucu basılır
+    path: str | None  # None ya da dosya yoksa yer tutucu basılır
     ref_map: dict[int, int] = field(default_factory=dict)  # bölümdeki [n] -> ortak numara
     table_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Tablo n -> ortak numara
+    figure_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Şekil n -> ortak numara
     placeholder: list[tuple[str, str]] = field(default_factory=list)  # (başlık, yönerge)
     owner: str = ""
 
 
 # Bölüm sırası. Yeni bir bölüm dosyası gelince burada path verilir ve eşlemeler doldurulur.
+# Ortak sıra: Tablo 1 (Bölüm 2), Tablo 2–3 ve Şekil 1–3 (Bölüm 3), Tablo 4–6 ve Şekil 4–6 (Bölüm 4).
 SECTIONS = [
     Section("bolum-1-2-giris-arkaplan.md"),  # [1]–[18] ve Tablo 1 zaten ortak sırada
     Section(
         "03-sistem-mimarisi.md",
-        # Bölüm 3'ün kendi listesi: [1] Ollama=[9], [4] Chroma=[18] (Bölüm 1–2'de var), diğerleri yeni.
+        # Tablo ve şekil numaraları dosyada zaten ortak sırada (#69). Kaynaklar bölüme özel:
+        # [1] Ollama=[9], [4] Chroma=[18] (Bölüm 1–2'de var), diğerleri yeni.
         ref_map={1: 9, 2: 19, 3: 20, 4: 18, 5: 21, 6: 22, 7: 23},
-        # Tablo 2 ve 3 dosyada zaten ortak sırada.
     ),
     Section(
-        None,
+        "04-05-deneyler-tartisma.md",  # #29; dosya main'e gelene kadar yer tutucu basılır
+        ref_map={1: 9},  # bölümün tek kaynağı Ollama
+        table_map={1: 4, 2: 5, 3: 6},
+        figure_map={1: 4, 2: 5, 3: 6},
         owner="Sorumlu: @VarnaToent0 · Issue #29",
         placeholder=[
             ("4. Deneyler ve Sonuçlar", ""),
@@ -73,15 +79,7 @@ SECTIONS = [
             ("5.2 Sınırlılıklar", "Donanım, model boyutu, Türkçe kalitesi, değerlendirme setinin büyüklüğü."),
         ],
     ),
-    Section(
-        None,
-        owner="Sorumlu: @eymenaslan-gh · Issue #32",
-        placeholder=[
-            ("6. Sonuç ve Gelecek Çalışmalar", ""),
-            ("6.1 Sonuç", "Bölüm 4 sonuçları geldikten sonra yazılacak."),
-            ("6.2 Gelecek çalışmalar", "Daha büyük modeller, persona/model seçimi, çok dilli RAG vb."),
-        ],
-    ),
+    Section("06-sonuc.md"),  # #32; kaynak numaraları doğrudan ortak sırada
 ]
 
 # Bölüm 1–2'nin listesinden sonra eklenen, Bölüm 3'te ilk kez geçen kaynaklar (yeni numaralarıyla).
@@ -108,22 +106,31 @@ ABSTRACT = (
     "cevabı kullanıcının yüklediği PDF ve TXT belgelerine dayandıran ve kaynak sayfayı gösteren bir "
     "erişimle zenginleştirilmiş üretim (RAG) hattı eklenmiştir. 8 GB belleğe sahip bir dizüstü "
     "bilgisayarda yapılan ön denemede altı açık model karşılaştırılmış ve hız ile Türkçe kalitesi "
-    "dengesi nedeniyle qwen2.5:3b varsayılan model olarak seçilmiştir."
+    "dengesi nedeniyle qwen2.5:3b varsayılan model olarak seçilmiştir. Ekran kartlı bir dizüstü "
+    "bilgisayarda 27 soruluk bir setle yapılan karşılaştırmada üç aday modelin (qwen2.5:3b, gemma2:2b, "
+    "llama3.2:3b) üretim hızı saniyede 100 token'ın üzerinde ve birbirine çok yakın çıkmış; bu donanımda "
+    "model seçimini hızdan çok cevap kalitesinin belirlediği görülmüştür. Kör puanlamada en yüksek "
+    "ortalama kalite puanını gemma2:2b almış, üç model için de en zayıf alan Türkçe dil bilgisi soruları "
+    "olmuştur."
 )
 ABSTRACT_TODO = (
-    "Bölüm 4 sonuçları gelince eklenecek: model karşılaştırmasının ana bulgusu (ör. en hızlı model ve "
-    "token/saniye), RAG'in doğruluğa etkisi ve kullanıcı testi sonucu, birer cümleyle."
+    "Teslimden önce güncellenecek: ikinci puanlayıcıdan sonra kalite sonucu ve varsayılan model kararı, "
+    "RAG değerlendirmesinin (#23) ve kullanıcı testinin (#24) ana bulgusu, birer cümleyle."
 )
 KEYWORDS = "büyük dil modeli, yerel LLM, Ollama, erişimle zenginleştirilmiş üretim (RAG), chatbot, Türkçe"
 
+# (başlık, sorumlu, yönerge, dosya): dosyası olan ek bölüm gibi okunur, olmayan yer tutucu kalır.
 APPENDICES = [
-    ("Ek A. Kurulum ve Çalıştırma", "Sorumlu: @eymenaslan-gh", "README ve docs/KURULUM.md'nin kısa özeti."),
-    ("Ek B. Değerlendirme Soru Seti", "Sorumlu: @VarnaToent0", "eval/ klasöründeki soru seti ve puanlama ölçütü."),
-    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan)."),
+    ("Ek A. Kurulum ve Çalıştırma", "Sorumlu: @eymenaslan-gh", "README ve docs/KURULUM.md'nin kısa özeti.",
+     "ek-a-kurulum.md"),
+    ("Ek B. Değerlendirme Soru Seti", "Sorumlu: @VarnaToent0", "eval/ klasöründeki soru seti ve puanlama ölçütü.",
+     None),
+    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan).", None),
 ]
 
 SECTION_HEADING = re.compile(r"^(\d+)\.\s+\S")  # "3. Sistem ..."
 SUB_HEADING = re.compile(r"^\d+\.\d+\s+\S")  # "3.2 Teknoloji ..."
+APPENDIX_HEADING = re.compile(r"^Ek [A-Z]\.\s+\S")  # "Ek A. Kurulum ..."
 REF_HEADING = re.compile(r"^#+\s*(Kaynakça|Bu bölümün kaynakları)", re.I)
 CAPTION = re.compile(r"^\*\*(Şekil|Tablo)\s+(\d+):\*\*\s*(.+)$")
 IMAGE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$")
@@ -131,10 +138,15 @@ INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*])
 
 
 # --------------------------------------------------------------------------- Markdown okuma
+def is_top_heading(text: str) -> bool:
+    """'4. Deneyler …' ve 'Ek A. Kurulum …' Başlık 1 olur; '4.1 …' ve 'A.1 …' Başlık 2."""
+    return bool(APPENDIX_HEADING.match(text) or (SECTION_HEADING.match(text) and not SUB_HEADING.match(text)))
+
+
 def section_lines(path: Path) -> list[str]:
     """Bölüm dosyasının rapora girecek satırları: baştaki not/başlık ve sondaki kaynakça atılır."""
     lines = path.read_text(encoding="utf-8").splitlines()
-    start = next(i for i, l in enumerate(lines) if l.startswith("#") and SECTION_HEADING.match(l.lstrip("# ")))
+    start = next(i for i, l in enumerate(lines) if l.startswith("#") and is_top_heading(l.lstrip("# ")))
     end = next((i for i, l in enumerate(lines) if REF_HEADING.match(l)), len(lines))
     return lines[start:end]
 
@@ -168,17 +180,21 @@ def suffix_for(number: int, suffix: str) -> str:
 def renumber(text: str, section: Section) -> str:
     if section.ref_map:
         text = re.sub(r"\[(\d+)\]", lambda m: f"[{section.ref_map.get(int(m.group(1)), int(m.group(1)))}]", text)
-    if section.table_map:
-        def table(m):
-            new = section.table_map.get(int(m.group(1)), int(m.group(1)))
-            return f"Tablo {new}" + (f"'{suffix_for(new, m.group(2))}" if m.group(2) else "")
-        text = re.sub(r"Tablo (\d+)(?:'([a-zçğıöşü]+))?", table, text)
+    for label, mapping in (("Tablo", section.table_map), ("Şekil", section.figure_map)):
+        if not mapping:
+            continue
+
+        def change(m, label=label, mapping=mapping):
+            new = mapping.get(int(m.group(1)), int(m.group(1)))
+            return f"{label} {new}" + (f"'{suffix_for(new, m.group(2))}" if m.group(2) else "")
+
+        text = re.sub(rf"{label} (\d+)(?:'([a-zçğıöşü]+))?", change, text)
     return text
 
 
 def read_references(path: Path) -> dict[int, str]:
     lines = path.read_text(encoding="utf-8").splitlines()
-    start = next(i for i, l in enumerate(lines) if REF_HEADING.match(l))
+    start = next((i for i, l in enumerate(lines) if REF_HEADING.match(l)), len(lines))
     refs = {}
     for line in lines[start:]:
         if m := re.match(r"^\[(\d+)\]\s+(.+)$", line.strip()):
@@ -227,6 +243,18 @@ def page_break(doc):
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 
+def breaks_to_headings(doc):
+    """Kapaktan sonraki 'yalnızca sayfa sonu' paragraflarını siler, yerine sonraki paragrafa
+    'öncesinde sayfa sonu' verir. Böylece dolu bir sayfanın sonuna düşen sayfa sonu boş sayfa üretmez."""
+    breaks = [p for p in doc.paragraphs if not p.text and 'w:type="page"' in p._p.xml]
+    for p in breaks[1:]:  # ilki şablondaki kapak sayfa sonu
+        following = p._p.getnext()
+        if following is None or following.tag != qn("w:p"):
+            continue
+        Paragraph(following, p._parent).paragraph_format.page_break_before = True
+        p._p.getparent().remove(p._p)
+
+
 def shade(cell, fill):
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
@@ -241,6 +269,8 @@ def add_table(doc, rows):
     table = doc.add_table(rows=1, cols=len(header))
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    header_row = table.rows[0]._tr.get_or_add_trPr()  # tablo sayfaya bölünürse başlık satırı tekrarlanır
+    header_row.append(OxmlElement("w:tblHeader"))
     small = 9 if len(header) > 5 else 10
     for cell, text in zip(table.rows[0].cells, header):
         shade(cell, "D9E2F3")
@@ -261,6 +291,28 @@ def add_table(doc, rows):
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 
+def add_code(doc, code_lines):
+    """Kod bloğu: gri zeminli, tek aralıklı Consolas; satırlar satır sonuyla ayrılır."""
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    fmt = p.paragraph_format
+    fmt.line_spacing = 1.0
+    fmt.left_indent = Cm(0.5)
+    fmt.space_after = Pt(8)
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), "F2F2F2")
+    p._p.get_or_add_pPr().append(shd)
+    for n, line in enumerate(code_lines):
+        run = p.add_run(line)
+        run.font.name = CODE_FONT
+        run.font.size = Pt(9)
+        run._r.get_or_add_rPr().get_or_add_rFonts().set(qn("w:hAnsi"), CODE_FONT)
+        if n < len(code_lines) - 1:
+            run.add_break()
+
+
 def add_caption(doc, label, number, text):
     p = doc.add_paragraph(style="Caption")
     p.add_run(f"{label} ")
@@ -279,9 +331,18 @@ def add_markdown(doc, lines, base: Path, warnings: list[str]):
             continue
         if stripped.startswith("#"):
             text = stripped.lstrip("#").strip()
-            level = 1 if SECTION_HEADING.match(text) and not SUB_HEADING.match(text) else 2
+            level = 1 if is_top_heading(text) else 2
             doc.add_paragraph(text, style=f"Heading {level}")
             i += 1
+            continue
+        if stripped.startswith("```"):
+            i += 1
+            code = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i].rstrip())
+                i += 1
+            i += 1  # kapanış satırı
+            add_code(doc, code)
             continue
         if stripped.startswith("|"):
             block = []
@@ -330,7 +391,7 @@ def add_markdown(doc, lines, base: Path, warnings: list[str]):
         # Paragraf: boş satıra kadar devam eden satırlar birleşir.
         text = [stripped]
         i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||!\[|>|[-*]\s|\d+\.\s)", lines[i].strip()):
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||!\[|>|```|[-*]\s|\d+\.\s)", lines[i].strip()):
             text.append(lines[i].strip())
             i += 1
         joined = " ".join(text)
@@ -383,7 +444,10 @@ def build(output: Path = OUTPUT) -> list[str]:
 
     references: dict[int, str] = {}
     for section in SECTIONS:
-        if section.path is None:
+        path = RAPOR / section.path if section.path else None
+        if path is None or not path.is_file():
+            if path is not None:
+                warnings.append(f"Bölüm dosyası henüz yok, yer tutucu basıldı: {section.path}")
             for heading, guide in section.placeholder:
                 level = 2 if SUB_HEADING.match(heading) else 1
                 doc.add_paragraph(heading, style=f"Heading {level}")
@@ -393,7 +457,6 @@ def build(output: Path = OUTPUT) -> list[str]:
                     doc.add_paragraph(f"[{guide}]", style="Yonerge")
             page_break(doc)
             continue
-        path = RAPOR / section.path
         if not section.ref_map:
             references.update(read_references(path))
         lines = [renumber(l, section) for l in section_lines(path)]
@@ -414,11 +477,16 @@ def build(output: Path = OUTPUT) -> list[str]:
         add_inline(p, f"[{number}]\t{references[number]}")
     page_break(doc)
 
-    for i, (title, owner, guide) in enumerate(APPENDICES):
+    for title, owner, guide, filename in APPENDICES:
+        path = RAPOR / filename if filename else None
+        if path is not None and path.is_file():
+            add_markdown(doc, section_lines(path), path.parent, warnings)
+            continue
         doc.add_paragraph(title, style="Heading 1")
         doc.add_paragraph(owner, style="Sorumlu")
         doc.add_paragraph(f"[{guide}]", style="Yonerge")
 
+    breaks_to_headings(doc)
     doc.core_properties.title = "SENG 481 P02 Final Raporu – Birleştirme Taslağı"
     doc.save(str(output))
     return warnings
