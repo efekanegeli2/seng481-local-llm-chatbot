@@ -28,7 +28,7 @@ Modelin belleğe yüklenmesi ilk isteği yavaşlattığı için her model ölç�
 - **Akıcılık:** cevabın anlaşılır, düzenli ve istenen uzunlukta olması,
 - **Türkçe:** yazım ve dil bilgisi hatalarının bulunmaması, araya başka dil karışmaması.
 
-Bir cevabın kalite puanı bu üç puanın ortalamasıdır. Puanlama kör yapılmıştır: puanlayıcılar model adlarını görmemiş, aynı sorunun cevaplarını her puanlayıcı farklı sırayla değerlendirmiştir. Her cevap en az iki kişi tarafından birbirinden bağımsız olarak puanlanmış; aynı ölçütte iki veya daha fazla puan fark olan cevaplarda puanlayıcılar konuşarak uzlaşmıştır. `[BEKLİYOR: puanlayıcı sayısı ve uzlaşma sayısı]`
+Bir cevabın kalite puanı bu üç puanın ortalamasıdır. Puanlama kör yapılmıştır: puanlayıcılar model adlarını görmemiş, aynı sorunun cevaplarını her puanlayıcı farklı sırayla değerlendirmiştir. Yöntem, her cevabın en az iki kişi tarafından birbirinden bağımsız puanlanmasını ve aynı ölçütte iki veya daha fazla puan fark olan cevaplarda puanlayıcıların konuşarak uzlaşmasını öngörmektedir. Bu taslaktaki sonuçlar, proje ekibinden bir puanlayıcının 81 cevabın tamamını kör olarak puanlamasına dayanmaktadır. `[BEKLİYOR: ikinci puanlayıcı — puanlayıcı sayısı, uyum ve uzlaşma sayısı]`
 
 ## 4.2 Hız sonuçları
 
@@ -52,17 +52,17 @@ Toplam süredeki farklar modelin hızından çok cevap uzunluğundan kaynaklanma
 
 ## 4.3 Cevap kalitesi
 
-`[BEKLİYOR: kör puanlama (#22) — en az iki puanlayıcı]`
-
 Modellerin üç ölçütteki ortalama puanları Tablo 2'de, kategorilere göre kalite puanları Şekil 2'de, hız ile kalite arasındaki denge Şekil 3'te gösterilmiştir.
 
 **Tablo 2:** Modellerin ortalama kalite puanları (1–5)
 
 | Model | Doğruluk | Akıcılık | Türkçe | Kalite (ortalama) |
 |---|---|---|---|---|
-| qwen2.5:3b | … | … | … | … |
-| llama3.2:3b | … | … | … | … |
-| gemma2:2b | … | … | … | … |
+| gemma2:2b | 3,41 | 3,67 | 3,74 | **3,60** |
+| qwen2.5:3b | 2,81 | 3,63 | 3,41 | 3,28 |
+| llama3.2:3b | 2,85 | 2,96 | 3,00 | 2,94 |
+
+*27 soru × 3 model = 81 cevap, bir puanlayıcı (taslak).*
 
 ![Kategoriye göre cevap kalitesi](../figures/kalite_kategori.png)
 
@@ -72,7 +72,16 @@ Modellerin üç ölçütteki ortalama puanları Tablo 2'de, kategorilere göre k
 
 **Şekil 3:** Modellerin üretim hızı ve ortalama kalite puanı
 
-`[BEKLİYOR: puanlayıcılar arası uyum (ortalama puan farkı, en fazla 1 puan fark oranı); en iyi ve en zayıf kategoriler; 1–2 örnek cevap (ör. llama3.2:3b turkce-05 tekrar döngüsü).]`
+Kalitede en yüksek ortalamayı `gemma2:2b` almıştır (3,60). Fark en çok doğruluk ölçütündedir: `gemma2:2b`'nin cevaplarının %59'u doğrulukta 4 veya 5 puan alırken bu oran `qwen2.5:3b`'de %41, `llama3.2:3b`'de %30'dur. `gemma2:2b` özellikle mantık sorularında öne çıkmış (4,24), kod sorularında ise `qwen2.5:3b` ile benzer sonuç vermiştir (3,89 ve 3,94). `qwen2.5:3b` akıcılıkta `gemma2:2b`'ye yakındır (3,63) ancak bilgi ve mantık sorularında daha sık hata yapmıştır.
+
+Kategoriler arasında en zayıf alan, üç model için de Türkçe dil bilgisi sorularıdır (ortalama 2,59; diğer kategorilerde 3,46–3,57). Deyim anlamı (`turkce-02`) ile "her şey / birçok" yazımı (`turkce-05`) sorularını hiçbir model doğru cevaplayamamıştır. Mantık bölümündeki iki "tuzak" soruyu da (`mantik-06`: kalem ile silgi, `mantik-07`: makine ve parça) hiçbir model doğru çözememiştir; kalem-silgi sorusunda üç model de yaygın yanlış cevap olan 10 TL'yi vermiştir. Buna karşılık basit bilgi, yüzde hesabı ve temel kod soruları (`genel-03`, `mantik-01`, `mantik-02`, `kod-01`, `kod-02`) üç modelce de doğru cevaplanmıştır.
+
+İki hata türü öne çıkmaktadır:
+
+- **Tekrar döngüsü:** 81 cevabın 7'sinde model aynı cümleyi defalarca tekrarlayıp 512 token sınırına kadar sürdürmüştür; bunların dördü `llama3.2:3b`'ye aittir. Örneğin tek satırlık yazım sorusunda (`turkce-05`) model, "sözcüklerinin before'inde (önce) kullanıldıklarında" ifadesini cevap kesilene kadar tekrarlamıştır.
+- **Araya İngilizce karışması:** "calculated edilir", "themselves'inde", "list comprehension within" gibi İngilizce sözcük ve eklerin cümleye karıştığı cevapların neredeyse tamamı `llama3.2:3b`'ye aittir (15 cevap); diğer iki modelde yalnızca tek tük teknik terim (ör. "slicing") görülmüştür. Bu durum modelin Türkçe puanının en düşük çıkmasının başlıca nedenidir.
+
+`[BEKLİYOR: ikinci puanlayıcı tamamlanınca puanlayıcılar arası uyum (ortalama puan farkı, en fazla 1 puan fark oranı) ve uzlaşma sayısı.]`
 
 ## 4.4 RAG değerlendirmesi
 
@@ -101,7 +110,7 @@ Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulm
 
 **Cevap uzunluğu ve talimata uyum.** Kesilen cevaplar ve cevap uzunluğu farkları, küçük modellerin "kısa ve net cevap ver" talimatına farklı ölçüde uyduğunu göstermektedir. `qwen2.5:3b` en kısa cevapları vermiş ve hiçbir cevabı sınıra ulaşmamıştır; `llama3.2:3b` ise basit bir soruda bile tekrar döngüsüne girebilmiştir.
 
-**Varsayılan model.** `[BEKLİYOR: kalite sonuçları]` Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir.
+**Varsayılan model.** Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir. Kalite sonuçlarında ise `gemma2:2b` öndedir (3,60'a karşı 3,28) ve fark özellikle doğruluk ölçütündedir. Hızlar arasındaki fark %2'nin altında olduğu için bu bulgu varsayılan model seçiminin yeniden değerlendirilmesini gerektirmektedir. `[BEKLİYOR: ikinci puanlayıcı sonucu ve ekip kararı — varsayılan modelin gemma2:2b yapılması ya da qwen2.5:3b'nin gerekçesinin (ör. lisans, kod başarımı) yazılması]`
 
 **RAG'ın katkısı.** `[BEKLİYOR: #23 sonuçları]` Bölüm 2.4'teki ön denemede altı modelin hiçbiri "Türkiye'nin en uzun nehri" sorusuna doğru cevap verememiş, var olmayan nehir adları üretmiştir. Küçük modellerin bilgi sorularındaki bu halüsinasyon eğilimi, cevabın belgeye dayandırıldığı RAG modunun temel gerekçesidir.
 
@@ -110,6 +119,7 @@ Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulm
 - **Tek bilgisayar.** Hız ölçümleri tek bir ekran kartlı bilgisayarda yapılmıştır; sonuçlar ekran kartı olmayan ya da daha az belleğe sahip bilgisayarlara doğrudan genellenemez.
 - **Ölçüm koşullarına duyarlılık.** Aynı deney, bilgisayar pille çalışırken ve arka planda uygulama açıkken tekrarlandığında üretim hızları %17–47 oranında düşmüştür. Raporlanan değerler şarja takılı ve arka planda başka model yüklü değilken yapılan ölçümdür; günlük kullanımda hız daha düşük olabilir.
 - **Küçük soru seti.** Karşılaştırma 27 soruyla yapılmıştır; kategori başına 6–7 soru, kategoriler arası farkların güvenilir biçimde ayırt edilmesi için azdır.
+- **Puanlayıcı sayısı.** Bu taslaktaki kalite sonuçları tek puanlayıcıya dayanmaktadır; puanlayıcılar arası uyum henüz ölçülmemiştir.
 - **Öznel puanlama.** Kalite puanları insan değerlendirmesine dayanır. Kör puanlama, ortak ölçüt ve uzlaşma adımı öznelliği azaltır ancak ortadan kaldırmaz.
 - **Tek çalıştırma.** `temperature=0` ile her soru bir kez sorulmuştur; modellerin farklı sıcaklıklardaki davranışı ve cevapların çeşitliliği ölçülmemiştir.
 - **Model boyutu.** Yalnızca 2–3 milyar parametreli modeller karşılaştırılmıştır. Daha büyük modeller Türkçede daha iyi sonuç verebilir ancak hedeflenen donanımda pratik değildir.
