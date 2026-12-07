@@ -66,3 +66,27 @@ def test_table_and_figure_numbers_run_in_one_sequence(tmp_path):
         numbers = [int(m.group(1)) for p in d.paragraphs if p.style.name == "Caption"
                    for m in [re.match(rf"{label} (\d+):", p.text)] if m]
         assert numbers == list(range(1, len(numbers) + 1)), (label, numbers)
+
+
+@pytest.mark.parametrize(
+    "text, top",
+    [("4. Deneyler ve Sonuçlar", True), ("4.1 Deney kurulumu", False), ("Ek A. Kurulum ve Çalıştırma", True),
+     ("A.1 Gereksinimler", False)],
+)
+def test_heading_levels(text, top):
+    assert rb.is_top_heading(text) is top
+
+
+def test_appendix_a_is_read_with_code_blocks(tmp_path):
+    out = tmp_path / "taslak.docx"
+    rb.build(out)
+    d = docx.Document(str(out))
+    paragraphs = d.paragraphs
+    start = next(i for i, p in enumerate(paragraphs) if p.text == "Ek A. Kurulum ve Çalıştırma")
+    assert paragraphs[start].style.name == "Heading 1"
+    assert paragraphs[start + 1].style.name != "Sorumlu"  # yer tutucu değil, dosyadan okundu
+    following = paragraphs[start:]
+    assert any(p.text == "A.3 Uygulamayı çalıştırma" and p.style.name == "Heading 2" for p in following)
+    code = next(p for p in following if "streamlit run app/main.py" in p.text)
+    assert code.runs[0].font.name == rb.CODE_FONT
+    assert "```" not in "\n".join(p.text for p in paragraphs)

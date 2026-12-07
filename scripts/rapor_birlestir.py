@@ -118,14 +118,18 @@ ABSTRACT_TODO = (
 )
 KEYWORDS = "büyük dil modeli, yerel LLM, Ollama, erişimle zenginleştirilmiş üretim (RAG), chatbot, Türkçe"
 
+# (başlık, sorumlu, yönerge, dosya): dosyası olan ek bölüm gibi okunur, olmayan yer tutucu kalır.
 APPENDICES = [
-    ("Ek A. Kurulum ve Çalıştırma", "Sorumlu: @eymenaslan-gh", "README ve docs/KURULUM.md'nin kısa özeti."),
-    ("Ek B. Değerlendirme Soru Seti", "Sorumlu: @VarnaToent0", "eval/ klasöründeki soru seti ve puanlama ölçütü."),
-    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan)."),
+    ("Ek A. Kurulum ve Çalıştırma", "Sorumlu: @eymenaslan-gh", "README ve docs/KURULUM.md'nin kısa özeti.",
+     "ek-a-kurulum.md"),
+    ("Ek B. Değerlendirme Soru Seti", "Sorumlu: @VarnaToent0", "eval/ klasöründeki soru seti ve puanlama ölçütü.",
+     None),
+    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan).", None),
 ]
 
 SECTION_HEADING = re.compile(r"^(\d+)\.\s+\S")  # "3. Sistem ..."
 SUB_HEADING = re.compile(r"^\d+\.\d+\s+\S")  # "3.2 Teknoloji ..."
+APPENDIX_HEADING = re.compile(r"^Ek [A-Z]\.\s+\S")  # "Ek A. Kurulum ..."
 REF_HEADING = re.compile(r"^#+\s*(Kaynakça|Bu bölümün kaynakları)", re.I)
 CAPTION = re.compile(r"^\*\*(Şekil|Tablo)\s+(\d+):\*\*\s*(.+)$")
 IMAGE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$")
@@ -133,10 +137,15 @@ INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*])
 
 
 # --------------------------------------------------------------------------- Markdown okuma
+def is_top_heading(text: str) -> bool:
+    """'4. Deneyler …' ve 'Ek A. Kurulum …' Başlık 1 olur; '4.1 …' ve 'A.1 …' Başlık 2."""
+    return bool(APPENDIX_HEADING.match(text) or (SECTION_HEADING.match(text) and not SUB_HEADING.match(text)))
+
+
 def section_lines(path: Path) -> list[str]:
     """Bölüm dosyasının rapora girecek satırları: baştaki not/başlık ve sondaki kaynakça atılır."""
     lines = path.read_text(encoding="utf-8").splitlines()
-    start = next(i for i, l in enumerate(lines) if l.startswith("#") and SECTION_HEADING.match(l.lstrip("# ")))
+    start = next(i for i, l in enumerate(lines) if l.startswith("#") and is_top_heading(l.lstrip("# ")))
     end = next((i for i, l in enumerate(lines) if REF_HEADING.match(l)), len(lines))
     return lines[start:end]
 
@@ -267,6 +276,28 @@ def add_table(doc, rows):
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 
+def add_code(doc, code_lines):
+    """Kod bloğu: gri zeminli, tek aralıklı Consolas; satırlar satır sonuyla ayrılır."""
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    fmt = p.paragraph_format
+    fmt.line_spacing = 1.0
+    fmt.left_indent = Cm(0.5)
+    fmt.space_after = Pt(8)
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), "F2F2F2")
+    p._p.get_or_add_pPr().append(shd)
+    for n, line in enumerate(code_lines):
+        run = p.add_run(line)
+        run.font.name = CODE_FONT
+        run.font.size = Pt(9)
+        run._r.get_or_add_rPr().get_or_add_rFonts().set(qn("w:hAnsi"), CODE_FONT)
+        if n < len(code_lines) - 1:
+            run.add_break()
+
+
 def add_caption(doc, label, number, text):
     p = doc.add_paragraph(style="Caption")
     p.add_run(f"{label} ")
@@ -285,9 +316,18 @@ def add_markdown(doc, lines, base: Path, warnings: list[str]):
             continue
         if stripped.startswith("#"):
             text = stripped.lstrip("#").strip()
-            level = 1 if SECTION_HEADING.match(text) and not SUB_HEADING.match(text) else 2
+            level = 1 if is_top_heading(text) else 2
             doc.add_paragraph(text, style=f"Heading {level}")
             i += 1
+            continue
+        if stripped.startswith("```"):
+            i += 1
+            code = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i].rstrip())
+                i += 1
+            i += 1  # kapanış satırı
+            add_code(doc, code)
             continue
         if stripped.startswith("|"):
             block = []
@@ -336,7 +376,7 @@ def add_markdown(doc, lines, base: Path, warnings: list[str]):
         # Paragraf: boş satıra kadar devam eden satırlar birleşir.
         text = [stripped]
         i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||!\[|>|[-*]\s|\d+\.\s)", lines[i].strip()):
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#|\||!\[|>|```|[-*]\s|\d+\.\s)", lines[i].strip()):
             text.append(lines[i].strip())
             i += 1
         joined = " ".join(text)
@@ -422,7 +462,11 @@ def build(output: Path = OUTPUT) -> list[str]:
         add_inline(p, f"[{number}]\t{references[number]}")
     page_break(doc)
 
-    for i, (title, owner, guide) in enumerate(APPENDICES):
+    for title, owner, guide, filename in APPENDICES:
+        path = RAPOR / filename if filename else None
+        if path is not None and path.is_file():
+            add_markdown(doc, section_lines(path), path.parent, warnings)
+            continue
         doc.add_paragraph(title, style="Heading 1")
         doc.add_paragraph(owner, style="Sorumlu")
         doc.add_paragraph(f"[{guide}]", style="Yonerge")

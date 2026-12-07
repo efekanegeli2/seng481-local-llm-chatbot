@@ -58,6 +58,9 @@ Taslak, `feature/29-rapor-deneyler` dalındaki `04-05-deneyler-tartisma.md` dosy
 
 - [x] Bölüm 6 taslağı yazıldı: `06-sonuc.md`. Sayılar Bölüm 4'teki tablolardan alındı.
 - [x] Özete hız ve kalite bulguları eklendi.
+- [x] Ek A (Kurulum ve Çalıştırma) yazıldı: `ek-a-kurulum.md`, README ve `docs/KURULUM.md`'den özet.
+  Ek B (@VarnaToent0) ve Ek C (@efekanegeli2) aynı biçimde `ek-b-….md` / `ek-c-….md` olarak
+  yazılıp script'teki `APPENDICES` listesine dosya adı eklenirse taslağa girer.
 - [ ] İkinci puanlayıcı, #23 ve #24 sonuçlarıyla Bölüm 6'daki `[BEKLİYOR: …]` yerleri ve özet
   tamamlanacak.
 
