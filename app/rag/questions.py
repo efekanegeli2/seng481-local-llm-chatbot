@@ -13,14 +13,6 @@ _FOLLOW_UP = re.compile(
     re.IGNORECASE,
 )
 
-_LATE_BOOK_RETURN_FEE = re.compile(
-    r"(?:bir |normal )?kitab[ıi](?:m[ıi])? (?:geç|süresinden sonra) "
-    r"(?:getirirsem|verirsem|iade edersem|teslim edersem),? "
-    r"(?:ne kadar (?:ceza|gecikme ücreti) öderim|(?:ceza|gecikme ücreti) ne kadar(?: olur)?)",
-    re.IGNORECASE,
-)
-
-
 def include_question_context(question: str, history: Sequence[Mapping[str, str]]) -> str:
     """Öznesi olmayan takip sorusuna son açık kullanıcı sorusunun konusunu ekler."""
     follow_up = _FOLLOW_UP.fullmatch(" ".join(question.split()).rstrip(" ?!."))
@@ -35,13 +27,4 @@ def include_question_context(question: str, history: Sequence[Mapping[str, str]]
             topic = shorten(previous, width=400, placeholder="").strip() or previous[:400]
             return f"{topic}? Peki {follow_up.group('question').lower()}?"
 
-    return question
-
-
-def normalize_document_question(question: str) -> str:
-    """Basit geç iade sorusunu belge dilindeki günlük ücret ifadesiyle sorar."""
-    text = " ".join(question.split()).rstrip(" ?!.")
-    if _LATE_BOOK_RETURN_FEE.fullmatch(text):
-        # Miktar, süre, rezerv türü veya ödeme yeri içeren sorular kendi haliyle gider.
-        return "Süresi içinde iade edilmeyen bir kitap için günlük gecikme ücreti ne kadar?"
     return question
