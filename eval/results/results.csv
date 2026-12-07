@@ -1,31 +1,31 @@
 model,soru_id,kategori,tekrar,soru,beklenen,cevap,hata,ttft_s,total_s,tokens_per_s,prompt_tokens,completion_tokens,load_s,prompt_eval_s,eval_s,done_reason,cold_start,truncated,model_bellek_gb,model_vram_gb,zaman
-qwen2.5:3b,genel-01,genel,0,Türkiye Cumhuriyeti hangi tarihte ilan edildi?,29 Ekim 1923,"Türkiye Cumhuriyeti, 29 Ekim 1923 tarihinde ilan edildi.",,0.039,0.457,64.606,50,27,0.008,0.027,0.418,stop,False,False,2.01,2.01,2026-12-06T14:51:38
-qwen2.5:3b,genel-02,genel,0,İstiklal Marşı'nın sözlerini kim yazdı?,Mehmet Akif Ersoy,"İstiklal Marşı'nın sözü, 1919 yılında Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Mehmet Akif tarafından yazıldı.",,6.078,7.758,104.155,49,175,0.008,6.061,1.68,stop,False,False,2.01,2.01,2026-12-06T14:51:38
-qwen2.5:3b,genel-03,genel,0,Güneş sistemindeki en büyük gezegen hangisidir?,Jüpiter,"Güneş sistemindeki en büyük gezegen, Jupiter'dur.",,0.032,0.199,107.614,50,18,0.007,0.016,0.167,stop,False,False,2.01,2.01,2026-12-06T14:51:46
-qwen2.5:3b,genel-04,genel,0,İstanbul Boğazı hangi iki denizi birbirine bağlar?,Karadeniz ve Marmara Denizi,"İstanbul Boğazı, Akdeniz (Kıbrıs Boğazı) ve Akdeniz (Akdeniz) iki denizi birbirine bağlar.",,0.028,0.386,106.341,50,38,0.006,0.016,0.357,stop,False,False,2.01,2.01,2026-12-06T14:51:46
+qwen2.5:3b,genel-01,genel,0,Türkiye Cumhuriyeti hangi tarihte ilan edildi?,29 Ekim 1923,"Türkiye Cumhuriyeti, 29 Ağustos 1923 tarihinde ilan edildi.",,0.045,0.33,91.266,50,26,0.007,0.032,0.285,stop,False,False,2.01,2.01,2026-12-07T14:00:22
+qwen2.5:3b,genel-02,genel,0,İstiklal Marşı'nın sözlerini kim yazdı?,Mehmet Akif Ersoy,"İstiklal Marşı'nın sözü, 1919 yılında Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Meşrutiyet'in ilk cumhur bayramı törenlerinde okunduğu Oğlakta Meclisinden (İstambul'da) Mehmet Akif tarafından yazıldı.",,0.033,2.041,87.109,49,175,0.008,0.018,2.009,stop,False,False,2.01,2.01,2026-12-07T14:00:23
+qwen2.5:3b,genel-03,genel,0,Güneş sistemindeki en büyük gezegen hangisidir?,Jüpiter,"Güneş sistemindeki en büyük gezegen, Jupiter'dur.",,0.033,0.226,93.427,50,18,0.005,0.018,0.193,stop,False,False,2.01,2.01,2026-12-07T14:00:25
+qwen2.5:3b,genel-04,genel,0,İstanbul Boğazı hangi iki denizi birbirine bağlar?,Karadeniz ve Marmara Denizi,"İstanbul Boğazı, Akdeniz (Kıbrıs Boğazı) ve Akdeniz (Akdeniz) iki denizi birbirine bağlar.",,0.03,0.454,89.504,50,38,0.003,0.019,0.425,stop,False,False,2.01,2.01,2026-12-07T14:00:25
 qwen2.5:3b,genel-05,genel,0,Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?,"H2O: iki hidrojen, bir oksijen atomu","Suyun kimyasal formülü H2O'dur ve bu formülde:
 
 - 2 atom H (hidrogen)
 - 1 atom O (oksijen)
 
-oluşmaktadır. Su, hidrogen veoksijen atomlarının birbirine bağlandığı bir moleküldür.",,0.032,0.651,105.015,52,65,0.006,0.016,0.619,stop,False,False,2.01,2.01,2026-12-06T14:51:46
-qwen2.5:3b,genel-06,genel,0,Fotosentez nedir? İki cümleyle açıkla.,Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.,"Fotosentez, canlıların yapraklarında güneş ışığını kullanarak hidrojen ve oksijen üretme mekanizmasıdır. Bu süreç, canlıların besin üretmek için gereken ilk etkenler olan hidrojen ve oksijen üretir.",,0.031,0.63,105.218,46,63,0.008,0.015,0.599,stop,False,False,2.01,2.01,2026-12-06T14:51:47
-qwen2.5:3b,genel-07,genel,0,Büyük dil modeli (LLM) nedir? Kısaca açıkla.,"Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.","Büyük Dil Modeli (LLM - Large Language Model), büyük miktarda veri üzerinde eğitilmiş ve geniş bir dil aralığı içinde ifadeleri anlamak ve üretmek için tasarlanmış bir modeldir. Bu model, metnin anlamını ve yapısını daha iyi anlayarak, metin üretme, düzenleme, ve soru-yanıt verme gibi çeşitli görevlere kullanılır.",,0.03,0.891,104.514,52,90,0.006,0.016,0.861,stop,False,False,2.01,2.01,2026-12-06T14:51:48
-qwen2.5:3b,turkce-01,turkce,0,Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.',Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.,"""Herkes toplantıya geldi, ama Ayşe de dosyaları yoktu.""",,0.035,0.22,108.147,66,20,0.007,0.021,0.185,stop,False,False,2.01,2.01,2026-12-06T14:51:48
-qwen2.5:3b,turkce-02,turkce,0,'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.,Çok sevinmek.,"'Bana eketleri zil çalmak' deyip, onu korkutukla karşıladı.",,0.035,0.278,106.853,56,26,0.006,0.019,0.243,stop,False,False,2.01,2.01,2026-12-06T14:51:49
-qwen2.5:3b,turkce-03,turkce,0,'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?,Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).,"'Küçük çocuk bahçede top oynuyor.' cümlesi, 'Küçük çocuk' ifadesi öznesi ve 'top oynuyor' ifadesi yüklemi olarak ifade edilir.",,0.035,0.54,104.954,61,53,0.005,0.02,0.505,stop,False,False,2.01,2.01,2026-12-06T14:51:49
-qwen2.5:3b,turkce-04,turkce,0,'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?,Kitabı; ünsüz yumuşaması.,"'Kitap' sözcüğünün '-ı' eki gelince, Türkçe dilinin seslendirme kurallarına göre 'i' harfi kullanılır. Bu ses olayı 'İçin' sesi olarak bilinir.",,0.033,0.552,104.097,62,54,0.006,0.02,0.519,stop,False,False,2.01,2.01,2026-12-06T14:51:50
-qwen2.5:3b,turkce-05,turkce,0,'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?,"'Her şey' ayrı, 'birçok' bitişik yazılır.",'Her şey' ve 'birçok' sözcükleri ayrı olarak yazılır.,,0.034,0.219,107.644,56,20,0.006,0.019,0.186,stop,False,False,2.01,2.01,2026-12-06T14:51:50
-qwen2.5:3b,turkce-06,turkce,0,"Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.'","Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.'","Hocam, ödevimi şu anda gerçekleştiremiyorum. Lütfen biraz daha zaman verin.",,0.036,0.31,105.639,72,29,0.006,0.022,0.275,stop,False,False,2.01,2.01,2026-12-06T14:51:50
-qwen2.5:3b,turkce-07,turkce,0,Bir sonbahar sabahını üç cümleyle anlat.,"Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.","Sabahın ilk ışıklarını fark ettim ve uykudan kalktım. Ayakkabıyı giyip, yemeğe gittim ve sonra işe gittim. Sabah namazını kıpırdatmadım, çünkü işim sabahda olacak.",,0.029,0.662,104.265,47,66,0.005,0.016,0.633,stop,False,False,2.01,2.01,2026-12-06T14:51:51
-qwen2.5:3b,mantik-01,mantik,0,240'ın yüzde 15'i kaçtır?,36,240'nin yüzde 15'i 36'dır.,,0.029,0.186,108.535,46,17,0.006,0.016,0.157,stop,False,False,2.01,2.01,2026-12-06T14:51:51
+oluşmaktadır. Su, hidrogen veoksijen atomlarının birbirine bağlandığı bir moleküldür.",,0.03,0.767,88.093,52,65,0.004,0.019,0.738,stop,False,False,2.01,2.01,2026-12-07T14:00:25
+qwen2.5:3b,genel-06,genel,0,Fotosentez nedir? İki cümleyle açıkla.,Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.,"Fotosentez, canlıların yapraklarında güneş ışığını kullanarak hidrojen ve oksijen üretme mekanizmasıdır. Bu süreç, canlıların besin üretmek için gereken ilk etkenler olan hidrojen ve oksijen üretir.",,0.032,0.744,88.476,46,63,0.004,0.019,0.712,stop,False,False,2.01,2.01,2026-12-07T14:00:26
+qwen2.5:3b,genel-07,genel,0,Büyük dil modeli (LLM) nedir? Kısaca açıkla.,"Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.","Büyük Dil Modeli (LLM - Large Language Model), büyük miktarda veri üzerinde eğitilmiş ve geniş bir dil aralığı içinde ifadeleri anlamak ve üretmek için tasarlanmış bir modeldir. Bu model, metnin anlamını ve yapısını daha iyi anlayarak, metin üretme, düzenleme, ve soru-yanıt verme gibi çeşitli görevlere kullanılır.",,0.031,1.081,86.106,52,90,0.004,0.018,1.045,stop,False,False,2.01,2.01,2026-12-07T14:00:27
+qwen2.5:3b,turkce-01,turkce,0,Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.',Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.,"""Herkes toplantıya geldi, ama Ayşe de dosyaları yoktu.""",,0.27,1.12,23.419,66,20,0.069,0.123,0.854,stop,False,False,2.01,2.01,2026-12-07T14:00:28
+qwen2.5:3b,turkce-02,turkce,0,'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.,Çok sevinmek.,"'Bana eketleri zil çalmak' deyip, onu korkutukla karşıladı.",,0.039,0.324,91.3,56,26,0.008,0.022,0.285,stop,False,False,2.01,2.01,2026-12-07T14:00:29
+qwen2.5:3b,turkce-03,turkce,0,'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?,Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).,"'Küçük çocuk bahçede top oynuyor.' cümlesi, 'Küçük çocuk' ifadesi öznesi ve 'top oynuyor' ifadesi yüklemi olarak ifade edilir.",,0.04,0.639,88.564,61,53,0.007,0.023,0.598,stop,False,False,2.01,2.01,2026-12-07T14:00:29
+qwen2.5:3b,turkce-04,turkce,0,'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?,Kitabı; ünsüz yumuşaması.,"'Kitap' sözcüğünün '-ı' eki gelince, Türkçe dilinin seslendirme kurallarına göre 'i' harfi kullanılır. Bu ses olayı 'İçin' sesi olarak bilinir.",,0.042,1.477,37.614,62,54,0.008,0.024,1.436,stop,False,False,2.01,2.01,2026-12-07T14:00:30
+qwen2.5:3b,turkce-05,turkce,0,'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?,"'Her şey' ayrı, 'birçok' bitişik yazılır.",'Her şey' ve 'birçok' sözcükleri ayrı olarak yazılır.,,0.039,0.256,91.837,56,20,0.006,0.022,0.218,stop,False,False,2.01,2.01,2026-12-07T14:00:32
+qwen2.5:3b,turkce-06,turkce,0,"Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.'","Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.'","Hocam, ödevimi şu anda gerçekleştiremiyorum. Lütfen biraz daha zaman verin.",,0.04,0.367,88.649,72,29,0.006,0.025,0.327,stop,False,False,2.01,2.01,2026-12-07T14:00:32
+qwen2.5:3b,turkce-07,turkce,0,Bir sonbahar sabahını üç cümleyle anlat.,"Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.","Sabahın ilk ışıklarını fark ettim ve uykudan kalktım. Ayakkabıyı giyip, yemeğe gittim ve sonra işe gittim. Sabah namazını kıpırdatmadım, çünkü işim sabahda olacak.",,0.033,1.605,41.981,47,66,0.006,0.018,1.572,stop,False,False,2.01,2.01,2026-12-07T14:00:32
+qwen2.5:3b,mantik-01,mantik,0,240'ın yüzde 15'i kaçtır?,36,240'nin yüzde 15'i 36'dır.,,0.032,0.214,93.031,46,17,0.007,0.017,0.183,stop,False,False,2.01,2.01,2026-12-07T14:00:34
 qwen2.5:3b,mantik-02,mantik,0,"Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?",72 km/sa,"Bir tren 180 kilometreyi 2,5 saatte sürdü. Bu durumda orantılı hız (ortalama hız) hesaplanırken, yolun uzunluğın (180 km) ve sürünme süresinin (2,5 saat) bölümü alınır. 
 
 Ortalama hız = Yol uzunluğu / Sürünme süresi
 
 180 km / 2,5 saat = 72 km/saat
 
-Yani, bu tren saatte 72 kilometre sürer.",,0.035,1.197,104.08,64,121,0.007,0.02,1.163,stop,False,False,2.01,2.01,2026-12-06T14:51:51
+Yani, bu tren saatte 72 kilometre sürer.",,0.037,2.249,54.709,64,121,0.005,0.023,2.212,stop,False,False,2.01,2.01,2026-12-07T14:00:34
 qwen2.5:3b,mantik-03,mantik,0,"2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtır? Kuralı açıkla.","42; farklar 4, 6, 8, 10, 12 diye artar (n×(n+1)).","Bu dizideki sayıların kuralı, önceki sayıların toplamına 2 eklenerek bulunuyor. Örneğin:
 
 - 2 + 2 = 4 (Ama verilen ilk sayı 2)
@@ -38,21 +38,21 @@ Bu şekilde, dizinin sıradaki sayı, önceki iki sayı toplamına 2 eklenerek b
 
 - 30 + 20 + 2 = 52
 
-Bu nedenle, dizinin sıradaki sayı 52'dir.",,0.037,1.837,103.868,65,187,0.005,0.02,1.8,stop,False,False,2.01,2.01,2026-12-06T14:51:53
-qwen2.5:3b,mantik-04,mantik,0,"Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?",Can,"En küçük kişi Can'dır. Bu tür sorularda, büyüklük ölçüsünde ters bir림 kullanıldığı için doğru cevap Can'dır.",,0.034,0.364,106.152,58,35,0.006,0.019,0.33,stop,False,False,2.01,2.01,2026-12-06T14:51:54
+Bu nedenle, dizinin sıradaki sayı 52'dir.",,0.039,3.842,49.168,65,187,0.003,0.023,3.803,stop,False,False,2.01,2.01,2026-12-07T14:00:36
+qwen2.5:3b,mantik-04,mantik,0,"Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?",Can,"En küçük kişi Can'dır. Bu tür sorularda, büyüklük ölçüsünde ters bir림 kullanıldığı için doğru cevap Can'dır.",,0.037,0.424,90.373,58,35,0.005,0.024,0.387,stop,False,False,2.01,2.01,2026-12-07T14:00:40
 qwen2.5:3b,mantik-05,mantik,0,"200 TL'lik bir ürüne önce yüzde 25 zam, sonra yüzde 20 indirim yapılırsa son fiyat kaç TL olur?",200 TL (200 → 250 → 200),"Üzgünüm, bu tür sorularda doğrudan hesaplamalar yapamam. Ancak, size nasıl yapabileceğimi açıklayabilirim:
 
 1) İlk olarak, ürüne 25% zam yapılıyor. Bu, 200 TL'ye 25% eklenerek 25 TL artıyor. Yeni fiyat 225 TL oluyor.
 
 2) Sonra, bu 225 TL'ye 20% indirim uygulanıyor. Bu, 225 TL'ye 20% indirildiğinde 45 TL az oluyor. Yeni fiyat 180 TL oluyor.
 
-Yani, 200 TL'lik ürün önce 25% zam sonra 20% indirim uygulanırsa son fiyat 180 TL oluyor.",,0.037,1.894,103.952,67,193,0.008,0.02,1.857,stop,False,False,2.01,2.01,2026-12-06T14:51:55
-qwen2.5:3b,mantik-06,mantik,0,Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?,5 TL,"Kalem ve silgi toplam 110 TL'dir. Kalemin fiyatı 100 TL olduğuna göre, silginin fiyatı 110 - 100 = 10 TL olacaktır.",,0.038,0.512,105.471,70,50,0.006,0.02,0.474,stop,False,False,2.01,2.01,2026-12-06T14:51:57
+Yani, 200 TL'lik ürün önce 25% zam sonra 20% indirim uygulanırsa son fiyat 180 TL oluyor.",,0.044,3.929,49.662,67,193,0.008,0.023,3.886,stop,False,False,2.01,2.01,2026-12-07T14:00:41
+qwen2.5:3b,mantik-06,mantik,0,Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?,5 TL,"Kalem ve silgi toplam 110 TL'dir. Kalemin fiyatı 100 TL olduğuna göre, silginin fiyatı 110 - 100 = 10 TL olacaktır.",,0.037,0.596,89.453,70,50,0.003,0.023,0.559,stop,False,False,2.01,2.01,2026-12-07T14:00:44
 qwen2.5:3b,mantik-07,mantik,0,"5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?",5 dakika,"5 makine 5 dakikada 5 parça üretiyorsa, bu durumda her bir makine 1 dakikada 1 parça üretiyor. 
 
 100 makine olduğuna göre, her biri 1 parça üretmesi gereken sürede 100 parça üretmiş olur. Bu durumda 100 parçayı 1 dakikada 100 parça üretmek için gereken süre de 1 dakikadır.
 
-Yani, 100 makine 100 parça 1 dakikada üretir.",,0.036,1.249,103.862,69,126,0.006,0.021,1.213,stop,False,False,2.01,2.01,2026-12-06T14:51:57
+Yani, 100 makine 100 parça 1 dakikada üretir.",,0.038,2.309,55.472,69,126,0.004,0.026,2.271,stop,False,False,2.01,2.01,2026-12-07T14:00:45
 qwen2.5:3b,kod-01,kod,0,Python'da bir listeyi tersine çeviren bir fonksiyon yaz.,Örn. def ters(liste): return liste[::-1] (reversed() de kabul).,"Python'da bir listeyi tersine çevirmek için aşağıdaki gibi bir fonksiyon yazabilirsiniz:
 
 ```python
@@ -63,10 +63,10 @@ def tersine_cevir(liste):
 print(tersine_cevir([1, 2, 3, 4]))  # Çıktı: [4, 3, 2, 1]
 ```
 
-Bu fonksiyon, Python'da listeleri tersine çevirmek için kullanılan `[::-1]` slicing teknikini kullanır. Bu, listeyi tersine döndürür.",,0.031,1.303,103.743,51,132,0.006,0.016,1.272,stop,False,False,2.01,2.01,2026-12-06T14:51:59
-qwen2.5:3b,kod-02,kod,0,Şu Python kodu ne yazdırır? print([x * x for x in range(4)]),"[0, 1, 4, 9]","Bu Python kodu, 0, 1, 2 ve 3 değerlerini sırayla sıfırdan başlayarak kare alır ve bu sonuçları bir liste oluşturur. Bu liste, `[0, 1, 4, 9]` olarak yazdırılır.",,0.035,0.657,104.445,55,65,0.005,0.018,0.622,stop,False,False,2.01,2.01,2026-12-06T14:52:00
+Bu fonksiyon, Python'da listeleri tersine çevirmek için kullanılan `[::-1]` slicing teknikini kullanır. Bu, listeyi tersine döndürür.",,0.032,2.382,56.167,51,132,0.004,0.019,2.35,stop,False,False,2.01,2.01,2026-12-07T14:00:47
+qwen2.5:3b,kod-02,kod,0,Şu Python kodu ne yazdırır? print([x * x for x in range(4)]),"[0, 1, 4, 9]","Bu Python kodu, 0, 1, 2 ve 3 değerlerini sırayla sıfırdan başlayarak kare alır ve bu sonuçları bir liste oluşturur. Bu liste, `[0, 1, 4, 9]` olarak yazdırılır.",,0.039,1.604,41.541,55,65,0.009,0.021,1.565,stop,False,False,2.01,2.01,2026-12-07T14:00:50
 qwen2.5:3b,kod-03,kod,0,"Şu kod neden hata veriyor? a = [1, 2, 3]
-for i in range(len(a) + 1): print(a[i])",i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.,"Bu kodda hata vermediği için doğru bir kodtur. Ancak, for döngüsünde len(a) + 1 kullanılıp, döngünün her seferinde a[len(a)] yapısı hata vermesi beklenir. Bu nedenle, kodunuzda hata vermediği için, a[len(a)] yapısı, Python'da len(a) + 1 değerine sahip liste elemanı olamaz ve hata vermez. Ancak, döngünün her seferinde a[len(a)] yapısı, hata vermesi beklenir.",,0.034,1.314,103.894,69,133,0.006,0.02,1.28,stop,False,False,2.01,2.01,2026-12-06T14:52:00
+for i in range(len(a) + 1): print(a[i])",i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.,"Bu kodda hata vermediği için doğru bir kodtur. Ancak, for döngüsünde len(a) + 1 kullanılıp, döngünün her seferinde a[len(a)] yapısı hata vermesi beklenir. Bu nedenle, kodunuzda hata vermediği için, a[len(a)] yapısı, Python'da len(a) + 1 değerine sahip liste elemanı olamaz ve hata vermez. Ancak, döngünün her seferinde a[len(a)] yapısı, hata vermesi beklenir.",,0.036,2.393,56.431,69,133,0.004,0.024,2.357,stop,False,False,2.01,2.01,2026-12-07T14:00:51
 qwen2.5:3b,kod-04,kod,0,Python'da liste ile tuple arasındaki temel fark nedir?,"Liste değiştirilebilir (mutable), tuple değiştirilemez (immutable).","Python'da liste ve tuple, iki farklı türde veri tutma yeteneğine sahip olup, bu nedenle temel olarak aşağıdaki temel farklar vardır:
 
 1. Liste, değişken tipleri içerebilir. Örneğin, bir liste içinde sayılar, metin, başka listeler ve tuplelar olabilir. Ancak, bir tuple içindeki öğelerin tipleri belirtilen sırayla kalıplıdır ve değiştirilemez.
@@ -77,7 +77,7 @@ qwen2.5:3b,kod-04,kod,0,Python'da liste ile tuple arasındaki temel fark nedir?,
 
 4. Liste, daha kolay oluşturulur ve değiştirilebilir. Tuple, daha az bellek kullanır ve daha hızlı çalışır.
 
-Bu temel farklar, veri yapısını ve veri manipülasyonunuza bağlı olarak, hangi veri yapısını kullanmanız gerektiği belirleyecektir.",,0.034,2.77,103.408,46,283,0.009,0.016,2.737,stop,False,False,2.01,2.01,2026-12-06T14:52:02
+Bu temel farklar, veri yapısını ve veri manipülasyonunuza bağlı olarak, hangi veri yapısını kullanmanız gerektiği belirleyecektir.",,0.031,5.367,53.078,46,283,0.003,0.018,5.332,stop,False,False,2.01,2.01,2026-12-07T14:00:54
 qwen2.5:3b,kod-05,kod,0,Özyinelemeli (recursive) bir faktöriyel fonksiyonu yaz.,"n <= 1 için 1, aksi halde n * faktoriyel(n - 1).","Özyinelemeli (recursive) bir faktöriyel fonksiyonu şu şekilde oluşturulabilir:
 
 ```python
@@ -88,7 +88,7 @@ def faktoriyel(n):
         return n * faktoriyel(n - 1)
 ```
 
-Bu fonksiyon, `n` değerini 0 veya 1 olduğunda 1 döndürür. Aksi halde, fonksiyon `n`'yi `n-1`'e indirgenir ve `n` ile çarpır. Bu işlem, özyineleme (recursive) bir yaklaşım olarak adlandırılır.",,0.034,1.46,103.719,54,148,0.006,0.019,1.427,stop,False,False,2.01,2.01,2026-12-06T14:52:05
+Bu fonksiyon, `n` değerini 0 veya 1 olduğunda 1 döndürür. Aksi halde, fonksiyon `n`'yi `n-1`'e indirgenir ve `n` ile çarpır. Bu işlem, özyineleme (recursive) bir yaklaşım olarak adlandırılır.",,0.223,3.018,52.81,54,148,0.068,0.088,2.802,stop,False,False,2.01,2.01,2026-12-07T14:00:59
 qwen2.5:3b,kod-06,kod,0,"'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını getiren SQL sorgusunu yaz. Sütunlar: ad, yas.",SELECT ad FROM ogrenciler WHERE yas > 20;,"'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını elde etmek için aşağıdaki SQL sorgusu kullanılabilir:
 
 ```sql
@@ -97,27 +97,27 @@ FROM ogrenciler
 WHERE yas > 20;
 ```
 
-Bu sorgu, 'ogrenciler' tablosundaki 'yas' sütunundaki değerleri kontrol eder ve 20'den büyük olanları 'ad' sütunundaki isimleriyle döndürür.",,0.038,1.103,103.252,73,110,0.006,0.022,1.065,stop,False,False,2.01,2.01,2026-12-06T14:52:06
-llama3.2:3b,genel-01,genel,0,Türkiye Cumhuriyeti hangi tarihte ilan edildi?,29 Ekim 1923,"Türkiye Cumhuriyeti, 29 Ekim 1923 tarihinde ilan edildi.",,0.041,0.292,55.626,52,14,0.007,0.03,0.252,stop,False,False,2.39,2.39,2026-12-06T14:52:51
-llama3.2:3b,genel-02,genel,0,İstiklal Marşı'nın sözlerini kim yazdı?,Mehmet Akif Ersoy,İstiklal Marşı'nın sözlerini Mehmet Akif İnan yazdı.,,0.048,0.217,106.462,56,18,0.006,0.037,0.169,stop,False,False,2.39,2.39,2026-12-06T14:52:51
-llama3.2:3b,genel-03,genel,0,Güneş sistemindeki en büyük gezegen hangisidir?,Jüpiter,"Güneş sistemindeki en büyük gezegen Jüpiter'dir. Jüpiter, Güneş'in orbitinde yer alan ve Güneş'in en büyük gezegenidir. Jüpiter'in diameterı yaklaşık 142.984 kilometre (88.846 mil) dir.",,0.025,0.605,105.123,57,61,0.006,0.015,0.58,stop,False,False,2.39,2.39,2026-12-06T14:52:51
-llama3.2:3b,genel-04,genel,0,İstanbul Boğazı hangi iki denizi birbirine bağlar?,Karadeniz ve Marmara Denizi,"İstanbul Boğazı, Marmara Denizi ile Çanakkale Boğazı'nı birbirine bağlar.",,0.03,0.275,106.038,56,26,0.007,0.016,0.245,stop,False,False,2.39,2.39,2026-12-06T14:52:52
-llama3.2:3b,genel-05,genel,0,Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?,"H2O: iki hidrojen, bir oksijen atomu","Suyun kimyasal formülü H2O'dur. Bu formül, suyun bir hidrojen (H) atomunu ve bir oksijen (O) atomunu temsil eder.",,0.03,0.437,105.573,60,43,0.006,0.016,0.407,stop,False,False,2.39,2.39,2026-12-06T14:52:52
-llama3.2:3b,genel-06,genel,0,Fotosentez nedir? İki cümleyle açıkla.,Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.,"Fotosentez, bitki ve bazı bakterilerin güneş ışınlarını kullanıp oksijeni üreten ve themselves'inde oksijen depolayan bir prosesdir. Bu proses, bitki ve bakterilerin besin maddelerini oluşturmasına ve yaşamını sürdürmesine yardımcı olur.",,0.032,0.693,104.388,57,69,0.01,0.015,0.661,stop,False,False,2.39,2.39,2026-12-06T14:52:53
-llama3.2:3b,genel-07,genel,0,Büyük dil modeli (LLM) nedir? Kısaca açıkla.,"Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.","Büyük dil modeli (LLM), bir dil modelinin büyük miktarda veri ve algoritmayla eğitilen bir type of deep learning modelidir. Bu model, büyük veri setleri ile eğitilen bir modeldir ve bu nedenle daha iyi dil işleme ve analizi yapabilme yeteneği sahiptir. LLM'ler, birçok uygulamada kullanılabilir, seperti chatbotlar, arama motorları ve metin analizi.",,0.029,0.934,103.851,59,94,0.006,0.015,0.905,stop,False,False,2.39,2.39,2026-12-06T14:52:53
-llama3.2:3b,turkce-01,turkce,0,Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.',Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.,"Yazım hataları düzeltilirken cümlede ""Herkez"" yerine ""Herkes"" ve ""de ki"" yerine ""deki"" yazılır. Ayrıca ""dosyalar yoktu"" yerine ""dosyalar yoktu"" veya ""dosyalar yoktu"" gibi bir formda yazılır. Düzenli bir yazım styleinde cümle, ""Herkes toplantıya geldi, ama Ayşe deki dosyalar yoktu"" olarak yazılır.",,0.035,1.034,104.076,77,104,0.006,0.021,0.999,stop,False,False,2.39,2.39,2026-12-06T14:52:54
-llama3.2:3b,turkce-02,turkce,0,'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.,Çok sevinmek.,"Etekleri zil çalmak, bir personelin veya bir grup personelin bir araya gelerek, genellikle bir toplantı veya bir etkinlik için bir araya gelmelerini ve bir araya gelmelerini symbolize eden bir durum olarak anlaşılmaktadır.",,0.035,0.577,105.141,67,57,0.006,0.019,0.542,stop,False,False,2.39,2.39,2026-12-06T14:52:55
-llama3.2:3b,turkce-03,turkce,0,'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?,Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).,"Bu cümledeki özne ""Küçük çocuk"" ve yüklem ""bahçede top oynuyor""dır.",,0.034,0.278,106.629,67,26,0.006,0.019,0.244,stop,False,False,2.39,2.39,2026-12-06T14:52:56
-llama3.2:3b,turkce-04,turkce,0,'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?,Kitabı; ünsüz yumuşaması.,Kitap sözcüğüne '-ı' eki gelince 'kitabı' olarak yazılır. Bu ses olayının adı 'i ekleri'dir.,,0.034,0.357,105.082,69,34,0.006,0.02,0.324,stop,False,False,2.39,2.39,2026-12-06T14:52:56
-llama3.2:3b,turkce-05,turkce,0,'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?,"'Her şey' ayrı, 'birçok' bitişik yazılır.","""Her şey"" ve ""birçok"" sözcükleri, genellikle ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce",,0.033,5.022,102.63,65,512,0.006,0.019,4.989,length,False,True,2.39,2.39,2026-12-06T14:52:56
+Bu sorgu, 'ogrenciler' tablosundaki 'yas' sütunundaki değerleri kontrol eder ve 20'den büyük olanları 'ad' sütunundaki isimleriyle döndürür.",,0.042,2.134,52.583,73,110,0.003,0.027,2.092,stop,False,False,2.01,2.01,2026-12-07T14:01:02
+llama3.2:3b,genel-01,genel,0,Türkiye Cumhuriyeti hangi tarihte ilan edildi?,29 Ekim 1923,"Türkiye Cumhuriyeti, 29 Ekim 1923 tarihinde ilan edildi.",,0.048,0.196,94.654,52,14,0.008,0.03,0.148,stop,False,False,2.39,2.39,2026-12-07T14:01:10
+llama3.2:3b,genel-02,genel,0,İstiklal Marşı'nın sözlerini kim yazdı?,Mehmet Akif Ersoy,İstiklal Marşı'nın sözlerini Mehmet Akif İnan yazdı.,,0.029,0.226,91.412,56,18,0.006,0.019,0.197,stop,False,False,2.39,2.39,2026-12-07T14:01:11
+llama3.2:3b,genel-03,genel,0,Güneş sistemindeki en büyük gezegen hangisidir?,Jüpiter,"Güneş sistemindeki en büyük gezegen Jüpiter'dir. Jüpiter, Güneş'in orbitinde yer alan ve Güneş'in en büyük gezegenidir. Jüpiter'in diameterı yaklaşık 142.984 kilometre (88.846 mil) dir.",,0.028,0.725,87.457,57,61,0.005,0.018,0.697,stop,False,False,2.39,2.39,2026-12-07T14:01:11
+llama3.2:3b,genel-04,genel,0,İstanbul Boğazı hangi iki denizi birbirine bağlar?,Karadeniz ve Marmara Denizi,"İstanbul Boğazı, Marmara Denizi ile Çanakkale Boğazı'nı birbirine bağlar.",,0.031,0.319,90.112,56,26,0.003,0.018,0.289,stop,False,False,2.39,2.39,2026-12-07T14:01:11
+llama3.2:3b,genel-05,genel,0,Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?,"H2O: iki hidrojen, bir oksijen atomu","Suyun kimyasal formülü H2O'dur. Bu formül, suyun bir hidrojen (H) atomunu ve bir oksijen (O) atomunu temsil eder.",,0.032,0.513,89.415,60,43,0.006,0.018,0.481,stop,False,False,2.39,2.39,2026-12-07T14:01:12
+llama3.2:3b,genel-06,genel,0,Fotosentez nedir? İki cümleyle açıkla.,Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.,"Fotosentez, bitki ve bazı bakterilerin güneş ışınlarını kullanıp oksijeni üreten ve themselves'inde oksijen depolayan bir prosesdir. Bu proses, bitki ve bakterilerin besin maddelerini oluşturmasına ve yaşamını sürdürmesine yardımcı olur.",,0.034,0.816,88.25,57,69,0.004,0.018,0.782,stop,False,False,2.39,2.39,2026-12-07T14:01:12
+llama3.2:3b,genel-07,genel,0,Büyük dil modeli (LLM) nedir? Kısaca açıkla.,"Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.","Büyük dil modeli (LLM), bir dil modelinin büyük miktarda veri ve algoritmayla eğitilen bir type of deep learning modelidir. Bu model, büyük veri setleri ile eğitilen bir modeldir ve bu nedenle daha iyi dil işleme ve analizi yapabilme yeteneği sahiptir. LLM'ler, birçok uygulamada kullanılabilir, seperti chatbotlar, arama motorları ve metin analizi.",,0.038,1.929,49.687,59,94,0.004,0.017,1.892,stop,False,False,2.39,2.39,2026-12-07T14:01:13
+llama3.2:3b,turkce-01,turkce,0,Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.',Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.,"Yazım hataları düzeltilirken cümlede ""Herkez"" yerine ""Herkes"" ve ""de ki"" yerine ""deki"" yazılır. Ayrıca ""dosyalar yoktu"" yerine ""dosyalar yoktu"" veya ""dosyalar yoktu"" gibi bir formda yazılır. Düzenli bir yazım styleinde cümle, ""Herkes toplantıya geldi, ama Ayşe deki dosyalar yoktu"" olarak yazılır.",,0.045,1.94,55.084,77,104,0.004,0.024,1.888,stop,False,False,2.39,2.39,2026-12-07T14:01:15
+llama3.2:3b,turkce-02,turkce,0,'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.,Çok sevinmek.,"Etekleri zil çalmak, bir personelin veya bir grup personelin bir araya gelerek, genellikle bir toplantı veya bir etkinlik için bir araya gelmelerini ve bir araya gelmelerini symbolize eden bir durum olarak anlaşılmaktadır.",,0.254,1.015,74.932,67,57,0.075,0.062,0.761,stop,False,False,2.39,2.39,2026-12-07T14:01:17
+llama3.2:3b,turkce-03,turkce,0,'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?,Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).,"Bu cümledeki özne ""Küçük çocuk"" ve yüklem ""bahçede top oynuyor""dır.",,0.042,0.568,49.977,67,26,0.006,0.022,0.52,stop,False,False,2.39,2.39,2026-12-07T14:01:18
+llama3.2:3b,turkce-04,turkce,0,'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?,Kitabı; ünsüz yumuşaması.,Kitap sözcüğüne '-ı' eki gelince 'kitabı' olarak yazılır. Bu ses olayının adı 'i ekleri'dir.,,0.474,1.084,55.262,69,34,0.062,0.321,0.615,stop,False,False,2.39,2.39,2026-12-07T14:01:19
+llama3.2:3b,turkce-05,turkce,0,'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?,"'Her şey' ayrı, 'birçok' bitişik yazılır.","""Her şey"" ve ""birçok"" sözcükleri, genellikle ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce) kullanıldıklarında, ""her"" ve ""bir"" sözcüklerinin before'inde (önce",,0.04,9.304,55.262,65,512,0.006,0.024,9.265,length,False,True,2.39,2.39,2026-12-07T14:01:20
 llama3.2:3b,turkce-06,turkce,0,"Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.'","Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.'","Aşağıdaki cümle, resmî bir e-posta diliyle yeniden yazılır:
 
 ""Merhaba hocam, ödevimi tamamlamayı başaramadım. Ödevimi tamamlanmasını dilediğimde size bir süre daha verilmesini rica ederim.""
 
-Lütfen not: Resmî e-posta dili, formal ve resmi bir dil kullanır. Bu dil, resmi komunikasyonlarda kullanılan dil style'sidir.",,0.047,1.009,103.894,81,100,0.005,0.021,0.963,stop,False,False,2.39,2.39,2026-12-06T14:53:02
-llama3.2:3b,turkce-07,turkce,0,Bir sonbahar sabahını üç cümleyle anlat.,"Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.","Sonbahar sabahı, güneşin ilk ışınlarını yansıtan, çam ve kayın ağaçlarının sarı-golden rengi ile donan bir görüntüye sahiptir. Ağırlık ve karanlık sonbahar günleri, sonbahar sabahının parlak ve ışığı ile değişir. Bu saatlerde, doğa ve doğa sevgisi ile başlamanın en güzel zamanlarından biri olarak kabul edilir.",,0.032,1.045,103.625,56,105,0.006,0.015,1.013,stop,False,False,2.39,2.39,2026-12-06T14:53:03
-llama3.2:3b,mantik-01,mantik,0,240'ın yüzde 15'i kaçtır?,36,240'ın yüzde 15'i 36'dır.,,0.03,0.139,110.09,52,12,0.006,0.014,0.109,stop,False,False,2.39,2.39,2026-12-06T14:53:04
-llama3.2:3b,mantik-02,mantik,0,"Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?",72 km/sa,"Trenin 180 kilometreyi 2,5 saatte aştığı anlamına gelir ki, trenin total yolculuğu 180 km / 2,5 saat = 72 km/saatdir.",,0.03,0.47,104.593,69,46,0.006,0.019,0.44,stop,False,False,2.39,2.39,2026-12-06T14:53:04
+Lütfen not: Resmî e-posta dili, formal ve resmi bir dil kullanır. Bu dil, resmi komunikasyonlarda kullanılan dil style'sidir.",,0.056,2.028,50.69,81,100,0.005,0.025,1.973,stop,False,False,2.39,2.39,2026-12-07T14:01:29
+llama3.2:3b,turkce-07,turkce,0,Bir sonbahar sabahını üç cümleyle anlat.,"Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.","Sonbahar sabahı, güneşin ilk ışınlarını yansıtan, çam ve kayın ağaçlarının sarı-golden rengi ile donan bir görüntüye sahiptir. Ağırlık ve karanlık sonbahar günleri, sonbahar sabahının parlak ve ışığı ile değişir. Bu saatlerde, doğa ve doğa sevgisi ile başlamanın en güzel zamanlarından biri olarak kabul edilir.",,0.034,2.062,51.768,56,105,0.007,0.017,2.028,stop,False,False,2.39,2.39,2026-12-07T14:01:31
+llama3.2:3b,mantik-01,mantik,0,240'ın yüzde 15'i kaçtır?,36,240'ın yüzde 15'i 36'dır.,,0.029,0.152,97.306,52,12,0.004,0.016,0.123,stop,False,False,2.39,2.39,2026-12-07T14:01:33
+llama3.2:3b,mantik-02,mantik,0,"Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?",72 km/sa,"Trenin 180 kilometreyi 2,5 saatte aştığı anlamına gelir ki, trenin total yolculuğu 180 km / 2,5 saat = 72 km/saatdir.",,0.032,1.39,33.998,69,46,0.003,0.025,1.353,stop,False,False,2.39,2.39,2026-12-07T14:01:33
 llama3.2:3b,mantik-03,mantik,0,"2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtır? Kuralı açıkla.","42; farklar 4, 6, 8, 10, 12 diye artar (n×(n+1)).","Dizideki sayılar, 2 ile 10 arasında olan ve 2 ile 10 arasında bir faktöre sahip olan sayılardır. 
 
 Dizideki sayılar: 2, 6, 12, 20, 30
@@ -144,7 +144,7 @@ Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sa
 
 Dizideki sayılar, 2 ile 10 arasında olan ve 2, 3, 4, 5, 6, 10 faktörlerine sahip olan sayılardır. 
 
-Dizideki sayılar,",,0.037,5.046,102.212,71,512,0.006,0.02,5.009,length,False,True,2.39,2.39,2026-12-06T14:53:04
+Dizideki sayılar,",,0.049,9.588,53.674,71,512,0.011,0.026,9.539,length,False,True,2.39,2.39,2026-12-07T14:01:35
 llama3.2:3b,mantik-04,mantik,0,"Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?",Can,"Bu soruda, ""büyüktür"" kelimesinin ""büyüklük"" anlamında kullanıldığı için, ""büyüktür"" kelimesinin ""küçük"" anlamında kullanılmaması gerekir.
 
 Ama, bu soruda, ""büyüktür"" kelimesinin ""büyüklük"" anlamında kullanıldığı için, ""büyüktür"" kelimesinin ""küçük"" anlamında kullanılmaması gerekir.
@@ -153,18 +153,18 @@ Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. Bu, Ali, Can'dan büyükt�
 
 Daha sonra, ""En küçük kimdir?"" sorusu sorulmaktadır. Bu soruda, ""en küçük"" kelimesinin ""küçük"" anlamında kullanıldığı için, ""en küçük"" kelimesinin ""büyüktür"" anlamında kullanılmaması gerekir.
 
-Can, en küçük kimdir.",,0.053,2.06,103.163,70,207,0.005,0.019,2.007,stop,False,False,2.39,2.39,2026-12-06T14:53:09
+Can, en küçük kimdir.",,0.049,4.091,51.21,70,207,0.004,0.022,4.042,stop,False,False,2.39,2.39,2026-12-07T14:01:44
 llama3.2:3b,mantik-05,mantik,0,"200 TL'lik bir ürüne önce yüzde 25 zam, sonra yüzde 20 indirim yapılırsa son fiyat kaç TL olur?",200 TL (200 → 250 → 200),"Önce yüzde 25 zam yapılırsa, 200 TL'lik ürünün fiyatı 200 x 1,25 = 250 TL olur.
 
 Sonrasında yüzde 20 indirim yapılırsa, 250 TL'lik ürünün fiyatı 250 x 0,80 = 200 TL olur.
 
-Son fiyat 200 TL'dir.",,0.043,0.762,104.165,71,75,0.01,0.02,0.72,stop,False,False,2.39,2.39,2026-12-06T14:53:11
-llama3.2:3b,mantik-06,mantik,0,Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?,5 TL,"Kalem silgiden 100 TL pahalı ise, silginin fiyatını bulmak için kalemin fiyatını silginin fiyatından çıkarırsak, silginin fiyatı 110 TL - 100 TL = 10 TL olarak calculated edilir.",,0.04,0.588,104.012,72,57,0.006,0.02,0.548,stop,False,False,2.39,2.39,2026-12-06T14:53:12
+Son fiyat 200 TL'dir.",,0.039,1.738,44.15,71,75,0.004,0.023,1.699,stop,False,False,2.39,2.39,2026-12-07T14:01:48
+llama3.2:3b,mantik-06,mantik,0,Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?,5 TL,"Kalem silgiden 100 TL pahalı ise, silginin fiyatını bulmak için kalemin fiyatını silginin fiyatından çıkarırsak, silginin fiyatı 110 TL - 100 TL = 10 TL olarak calculated edilir.",,0.041,0.679,89.287,72,57,0.005,0.023,0.638,stop,False,False,2.39,2.39,2026-12-07T14:01:50
 llama3.2:3b,mantik-07,mantik,0,"5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?",5 dakika,"Bu soru, makine sayısının ve parçaların üretilmesi arasındaki oranla ilgili. 5 makine 5 dakikada 5 parça üretiyorsa, bu, 1 makinenin 1 dakikada 1 parça üretmesi anlamına gelir.
 
 100 makine 100 parçayı üretir. Bu, 1 makinenin 1 dakikada 1 parça üretmesi anlamına gelir. Bu da 100 makinenin 1 dakikada 100 parça üretmesi anlamına gelir.
 
-Dolayısıyla, 100 makine 100 parçayı 1 dakika içinde üretir.",,0.037,1.318,103.053,75,132,0.007,0.021,1.281,stop,False,False,2.39,2.39,2026-12-06T14:53:13
+Dolayısıyla, 100 makine 100 parçayı 1 dakika içinde üretir.",,0.04,2.39,56.143,75,132,0.006,0.024,2.351,stop,False,False,2.39,2.39,2026-12-07T14:01:51
 llama3.2:3b,kod-01,kod,0,Python'da bir listeyi tersine çeviren bir fonksiyon yaz.,Örn. def ters(liste): return liste[::-1] (reversed() de kabul).,"Python'da bir listeyi tersine çeviren bir fonksiyon yazmak için, listeyi reversed() fonksiyonunu kullanabilirsiniz. İşte örnek:
 
 ```python
@@ -189,7 +189,7 @@ ters_liste = liste_tersi(liste)
 print(ters_liste)  # [5, 4, 3, 2, 1]
 ```
 
-Bu fonksiyon, listeyi reversed() fonksiyonunu kullanır ve bu fonksiyonun resultını list() fonksiyonu ile listeye dönüştürür.",,0.034,2.869,100.529,58,285,0.006,0.015,2.835,stop,False,False,2.39,2.39,2026-12-06T14:53:14
+Bu fonksiyon, listeyi reversed() fonksiyonunu kullanır ve bu fonksiyonun resultını list() fonksiyonu ile listeye dönüştürür.",,0.032,5.832,49.138,58,285,0.003,0.019,5.8,stop,False,False,2.39,2.39,2026-12-07T14:01:53
 llama3.2:3b,kod-02,kod,0,Şu Python kodu ne yazdırır? print([x * x for x in range(4)]),"[0, 1, 4, 9]","Bu Python kodunu yazan someone, list comprehension kullanır. Kod, bir dizi oluşturur ve bu dizi, 0'den 3'e kadar olan her bir sayıya kareyi alır ve bu kareleri bir liste olarak döndürür.
 
 Ayrıca, kodun açıklaması şöyledir:
@@ -204,7 +204,7 @@ Bu kod, `range(4)` fonksiyonu, 0, 1, 2 ve 3 sayılarını döndürür. Bu sayıl
 
 Örneğin, `range(4)` fonksiyonu, 0, 1, 2 ve 3 sayılarını döndürür. Bu sayılar, list comprehension within, her bir sayıya kareyi alır ve bu kareleri bir liste olarak döndürür. Son olarak, bu liste `print` fonksiyonu ile ekrana yazılır.
 
-Bu kodun outputu, `print([0, 1, 4, 9])` olarak alınır.",,0.039,3.064,102.483,64,310,0.005,0.019,3.025,stop,False,False,2.39,2.39,2026-12-06T14:53:17
+Bu kodun outputu, `print([0, 1, 4, 9])` olarak alınır.",,0.048,6.058,51.617,64,310,0.007,0.021,6.006,stop,False,False,2.39,2.39,2026-12-07T14:01:59
 llama3.2:3b,kod-03,kod,0,"Şu kod neden hata veriyor? a = [1, 2, 3]
 for i in range(len(a) + 1): print(a[i])",i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.,"Kodunuz, listeyi tamamlamadan son indexi de dahil olmak üzere her indexi yazmaya çalışıyor. Bu, listenin son indexi 2'dir ve listenin tamamlanmadığını gösterir. Bu nedenle kodunuz hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
 
@@ -226,7 +226,7 @@ Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kod
 
 Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor. Kodunuzun hatalı bir listeden bir diziye dönüştürülmeye çalışıyor.
 
-Kodunuzun",,0.047,5.114,101.039,77,512,0.006,0.021,5.067,length,False,True,2.39,2.39,2026-12-06T14:53:20
+Kodunuzun",,0.286,9.682,54.487,77,512,0.06,0.081,9.397,length,False,True,2.39,2.39,2026-12-07T14:02:05
 llama3.2:3b,kod-04,kod,0,Python'da liste ile tuple arasındaki temel fark nedir?,"Liste değiştirilebilir (mutable), tuple değiştirilemez (immutable).","Python'da liste ve tuple arasında temel fark, değişkenlik ve immutablelik olarak tanımlanabilir.
 
 **Liste (List):**
@@ -263,7 +263,7 @@ tup[0] = 10  # Hata: 'tuple' object does not support item assignment
 print(tup)  # (1, 2, 3)
 ```
 
-Bu nedenle, liste ve tuple arasında değişkenlik ve immutablelik gibi temel farklılıklar vardır. Liste elementsi değiştirilebilirken, tuple elementsi değiştirilemez.",,0.048,3.799,101.578,54,381,0.006,0.014,3.751,stop,False,False,2.39,2.39,2026-12-06T14:53:25
+Bu nedenle, liste ve tuple arasında değişkenlik ve immutablelik gibi temel farklılıklar vardır. Liste elementsi değiştirilebilirken, tuple elementsi değiştirilemez.",,0.046,7.084,54.2,54,381,0.004,0.016,7.03,stop,False,False,2.39,2.39,2026-12-07T14:02:15
 llama3.2:3b,kod-05,kod,0,Özyinelemeli (recursive) bir faktöriyel fonksiyonu yaz.,"n <= 1 için 1, aksi halde n * faktoriyel(n - 1).","Özyinelemeli bir faktöriyel fonksiyonu, bir sayının faktöriyelini itself olarak kullanır. Bu tür bir fonksiyon, bir dizi matematiksel operasyonla oluşturulabilir. İşte Python'da bir özyinelemeli faktöriyel fonksiyonu:
 
 ```python
@@ -293,7 +293,7 @@ Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir
 
 Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları sınırlayan sınırlamalar apply edilir.
 
-Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları",,0.046,5.075,101.814,62,512,0.006,0.016,5.029,length,False,True,2.39,2.39,2026-12-06T14:53:29
+Bu fonksiyon, `n` sayısının faktöriyeli `n` itself olarak kullanır. Bu, bir dizi matematiksel operasyonla oluşturulabilir, ancak Python'da bu tür bir fonksiyon oluşturulduğunda, Python'da recursive fonksiyonları",,0.441,10.135,52.796,62,512,0.077,0.193,9.698,length,False,True,2.39,2.39,2026-12-07T14:02:22
 llama3.2:3b,kod-06,kod,0,"'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını getiren SQL sorgusunu yaz. Sütunlar: ad, yas.",SELECT ad FROM ogrenciler WHERE yas > 20;,"Bu situation için SQL sorgusu aşağıdaki gibi oluşturulabilir:
 
 ```sql
@@ -302,15 +302,15 @@ FROM ogrenciler
 WHERE yas > 20;
 ```
 
-Bu sorgu, ""ogrenciler"" tablosundan, ""yas"" sütunu ile 20'den büyük olan ogrencilerin adlarını ve yaşlarını getirecek.",,0.061,0.797,103.284,80,76,0.005,0.021,0.736,stop,False,False,2.39,2.39,2026-12-06T14:53:34
+Bu sorgu, ""ogrenciler"" tablosundan, ""yas"" sütunu ile 20'den büyük olan ogrencilerin adlarını ve yaşlarını getirecek.",,0.053,1.749,44.966,80,76,0.003,0.024,1.69,stop,False,False,2.39,2.39,2026-12-07T14:02:32
 gemma2:2b,genel-01,genel,0,Türkiye Cumhuriyeti hangi tarihte ilan edildi?,29 Ekim 1923,"Türkiye Cumhuriyeti **29 Ekim 1923** tarihinde ilan edildi. 
-",,0.071,0.4,63.912,40,21,0.007,0.061,0.329,stop,False,False,1.79,1.79,2026-12-06T14:54:30
+",,0.046,0.257,99.682,40,21,0.008,0.032,0.211,stop,False,False,1.79,1.79,2026-12-07T14:02:39
 gemma2:2b,genel-02,genel,0,İstiklal Marşı'nın sözlerini kim yazdı?,Mehmet Akif Ersoy,"İstiklal Marşı'nın sözlerini **Mehmet Akif Ersoy** yazdı. 
-",,0.048,0.266,109.765,44,24,0.008,0.031,0.219,stop,False,False,1.79,1.79,2026-12-06T14:54:30
+",,0.044,0.285,99.472,44,24,0.002,0.032,0.241,stop,False,False,1.79,1.79,2026-12-07T14:02:40
 gemma2:2b,genel-03,genel,0,Güneş sistemindeki en büyük gezegen hangisidir?,Jüpiter,"Güneş sistemindeki en büyük gezegen **Jüpiter**'dir. 
-",,0.042,0.217,114.624,43,20,0.005,0.029,0.174,stop,False,False,1.79,1.79,2026-12-06T14:54:30
+",,0.044,0.243,100.504,43,20,0.006,0.031,0.199,stop,False,False,1.79,1.79,2026-12-07T14:02:40
 gemma2:2b,genel-04,genel,0,İstanbul Boğazı hangi iki denizi birbirine bağlar?,Karadeniz ve Marmara Denizi,"İstanbul Boğazı, **Marmara Denizi** ve **Ege Denizi**'ni birbirine bağlar. 
-",,0.044,0.3,112.959,44,29,0.006,0.029,0.257,stop,False,False,1.79,1.79,2026-12-06T14:54:30
+",,0.047,0.346,97.178,44,29,0.006,0.03,0.298,stop,False,False,1.79,1.79,2026-12-07T14:02:40
 gemma2:2b,genel-05,genel,0,Suyun kimyasal formülü nedir ve hangi atomlardan oluşur?,"H2O: iki hidrojen, bir oksijen atomu","Suyun kimyasal formülü **H₂O**'dur. 
 
 Bu formül, **H** (hidrojen) ve **O** (oksijen) atomlarından oluşur. 
@@ -319,9 +319,9 @@ Bu formül, **H** (hidrojen) ve **O** (oksijen) atomlarından oluşur.
 * **Oksijen (O)**: Bir proton ve iki elektron içeren bir atom. 
 
 Su, iki hidrojen atomun bir oksijen atomuna bağlanarak oluşturduğu bir molekül. 
-",,0.046,1.067,109.677,46,112,0.006,0.031,1.021,stop,False,False,1.79,1.79,2026-12-06T14:54:31
+",,0.046,1.21,96.261,46,112,0.007,0.032,1.164,stop,False,False,1.79,1.79,2026-12-07T14:02:41
 gemma2:2b,genel-06,genel,0,Fotosentez nedir? İki cümleyle açıkla.,Bitkilerin ışık enerjisiyle karbondioksit ve sudan besin (glikoz) üretmesi; oksijen açığa çıkar.,"Fotosentez, bitkiler ve bazı bakteriler tarafından güneş enerjisini kullanarak organik madde oluşturma süreci. Bu süreçte, bitkiler fotosentez yoluyla karbon dioksit ve sudan şeker üretiyor. 
-",,0.047,0.534,111.005,44,54,0.006,0.029,0.486,stop,False,False,1.79,1.79,2026-12-06T14:54:32
+",,0.048,0.608,96.486,44,54,0.006,0.031,0.56,stop,False,False,1.79,1.79,2026-12-07T14:02:42
 gemma2:2b,genel-07,genel,0,Büyük dil modeli (LLM) nedir? Kısaca açıkla.,"Çok büyük metin verisiyle eğitilen, sıradaki token'ı tahmin ederek metin üreten yapay sinir ağı.","Büyük dil modelleri (LLM), **geniş bir veri kümesinden öğrenerek insan dilini anlama ve üretme becerisine sahip** yapay zeka sistemleri. 
 
 **Özetle:**
@@ -338,13 +338,13 @@ gemma2:2b,genel-07,genel,0,Büyük dil modeli (LLM) nedir? Kısaca açıkla.,"Ç
 
 
 LLM'ler, dil işleme alanında büyük ilerlemeler sağlamış ve gelecekte daha fazla kullanım alanı bulmaya devam edecek. 
-",,0.05,2.836,108.384,46,302,0.005,0.029,2.786,stop,False,False,1.79,1.79,2026-12-06T14:54:32
+",,0.045,4.13,73.935,46,302,0.003,0.034,4.085,stop,False,False,1.79,1.79,2026-12-07T14:02:42
 gemma2:2b,turkce-01,turkce,0,Şu cümledeki yazım hatalarını düzelt: 'Herkez toplantıya geldi ama Ayşe de ki dosyalar yoktu.',Herkes toplantıya geldi ama Ayşe'deki dosyalar yoktu.,"""Herkese toplantıya geldi ama Ayşe de dosyalar yoktu."" 
-",,0.058,0.235,113.444,62,20,0.006,0.034,0.176,stop,False,False,1.79,1.79,2026-12-06T14:54:35
+",,0.056,0.256,99.446,62,20,0.004,0.036,0.201,stop,False,False,1.79,1.79,2026-12-07T14:02:47
 gemma2:2b,turkce-02,turkce,0,'Etekleri zil çalmak' deyimi ne anlama gelir? Bir cümlede kullan.,Çok sevinmek.,"""Etekleri zil çalmak"" deyimi, bir kişinin **sık sık veya sürekli olarak** bir şeyi yapması anlamına gelir. 
 
 Örneğin: ""Bu iş sürekli olarak beni zorluyor, **etekleri zil çalmak** gibi."" 
-",,0.045,0.59,110.102,52,60,0.007,0.03,0.545,stop,False,False,1.79,1.79,2026-12-06T14:54:35
+",,0.104,1.546,41.496,52,60,0.003,0.089,1.446,stop,False,False,1.79,1.79,2026-12-07T14:02:47
 gemma2:2b,turkce-03,turkce,0,'Küçük çocuk bahçede top oynuyor.' cümlesinin öznesi ve yüklemi nedir?,Özne: küçük çocuk. Yüklem: oynuyor ('top oynuyor' da kabul).,"**Öznesi:**  **toplayan** 
 **Yüklemi:** **küçük çocuk** 
 
@@ -355,13 +355,13 @@ gemma2:2b,turkce-03,turkce,0,'Küçük çocuk bahçede top oynuyor.' cümlesinin
 
 
  
-",,0.048,0.865,110.108,52,90,0.006,0.033,0.817,stop,False,False,1.79,1.79,2026-12-06T14:54:36
+",,0.043,1.796,51.333,52,90,0.003,0.032,1.753,stop,False,False,1.79,1.79,2026-12-07T14:02:48
 gemma2:2b,turkce-04,turkce,0,'Kitap' sözcüğüne '-ı' eki gelince nasıl yazılır ve bu ses olayının adı nedir?,Kitabı; ünsüz yumuşaması.,"'Kitap' sözcüğüne '-ı' eki gelince **""kitap-ı""** şeklinde yazılır. 
 
 Bu ses olayının adı **""ekleme""** veya **""ekleme eki""** olarak adlandırılır. 
 
 **Eklem** kelimesi, bir kelimeye eklenen ""-ı"" eki ile oluşturulan bir eki olarak kullanılır. 
-",,0.047,0.785,109.863,55,81,0.006,0.031,0.737,stop,False,False,1.79,1.79,2026-12-06T14:54:37
+",,0.056,0.903,95.674,55,81,0.008,0.035,0.847,stop,False,False,1.79,1.79,2026-12-07T14:02:50
 gemma2:2b,turkce-05,turkce,0,'Her şey' ve 'birçok' sözcükleri bitişik mi ayrı mı yazılır?,"'Her şey' ayrı, 'birçok' bitişik yazılır.","""Her şey"" ve ""birçok"" sözcükleri **bitişik** olarak yazılır. 
 
 **Örnek:**
@@ -378,7 +378,7 @@ gemma2:2b,turkce-05,turkce,0,'Her şey' ve 'birçok' sözcükleri bitişik mi ay
 
 
 
-",,0.044,1.201,109.796,51,127,0.006,0.03,1.157,stop,False,False,1.79,1.79,2026-12-06T14:54:38
+",,0.049,2.214,58.641,51,127,0.006,0.033,2.166,stop,False,False,1.79,1.79,2026-12-07T14:02:51
 gemma2:2b,turkce-06,turkce,0,"Şu cümleyi resmî bir e-posta diliyle yeniden yaz: 'Hocam ödevi yetiştiremedim, biraz daha süre verin.'","Örn. 'Sayın Hocam, ödevimi zamanında tamamlayamadım. Mümkünse ek süre vermenizi rica ederim.'","Sayın [Hoca Adı],
 
 Ödevi yetiştiremediğim için, biraz daha süre vermeniz rica ediyorum. 
@@ -396,11 +396,11 @@ Saygılarımla,
 
 
  
-",,0.053,1.405,110.206,64,149,0.006,0.032,1.352,stop,False,False,1.79,1.79,2026-12-06T14:54:39
+",,0.049,2.754,55.347,64,149,0.003,0.034,2.692,stop,False,False,1.79,1.79,2026-12-07T14:02:53
 gemma2:2b,turkce-07,turkce,0,Bir sonbahar sabahını üç cümleyle anlat.,"Serbest yanıt: üç cümlelik, tutarlı ve doğal Türkçe bir betimleme.","Sonbahar sabahı, hafif bir rüzgarla yapraklar yavaşça dökülüyor. Güneş, gökyüzünü altın bir ışıkla sarıyor ve her şey dingin bir huzur içinde.  Bu güzel zaman, sonbaharın tadını çıkarmanın en güzel zamanıdır. 
-",,0.05,0.616,111.312,42,63,0.006,0.029,0.566,stop,False,False,1.79,1.79,2026-12-06T14:54:40
+",,0.701,1.34,91.759,42,63,0.149,0.367,0.687,stop,False,False,1.79,1.79,2026-12-07T14:02:56
 gemma2:2b,mantik-01,mantik,0,240'ın yüzde 15'i kaçtır?,36,"240'ın yüzde 15'i, 240 * (15/100) = 36'dır. 
-",,0.045,0.357,112.074,44,35,0.007,0.029,0.312,stop,False,False,1.79,1.79,2026-12-06T14:54:41
+",,0.042,0.406,96.602,44,35,0.003,0.031,0.362,stop,False,False,1.79,1.79,2026-12-07T14:02:57
 gemma2:2b,mantik-02,mantik,0,"Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortalama hızı saatte kaç kilometredir?",72 km/sa,"Trenin ortalama hızı, 180 kilometreyi 2,5 saatte almasıyla hesaplanır:
 
 **Hız = mesafe / zaman**
@@ -410,7 +410,7 @@ gemma2:2b,mantik-02,mantik,0,"Bir tren 180 kilometreyi 2,5 saatte alıyor. Ortal
 **Hız = 72 kilometre/saat**
 
 **Ortalama hızı saatte 72 kilometredir.** 
-",,0.046,0.779,110.475,57,81,0.006,0.032,0.733,stop,False,False,1.79,1.79,2026-12-06T14:54:41
+",,0.261,1.78,50.627,57,81,0.012,0.16,1.6,stop,False,False,1.79,1.79,2026-12-07T14:02:58
 gemma2:2b,mantik-03,mantik,0,"2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtır? Kuralı açıkla.","42; farklar 4, 6, 8, 10, 12 diye artar (n×(n+1)).","Dizideki sıradaki sayı **42**'dir. 
 
 **Kural:** Bu dizideki sayılar, önceki sayıya 4 eklenerek bulunur. 
@@ -422,9 +422,9 @@ gemma2:2b,mantik-03,mantik,0,"2, 6, 12, 20, 30 dizisinde sıradaki sayı kaçtı
 * 30 + 12 = **42** 
  
 Umarım yardımcı olmuştur! 
-",,0.05,1.085,110.198,63,114,0.005,0.032,1.034,stop,False,False,1.79,1.79,2026-12-06T14:54:42
+",,0.049,2.132,54.733,63,114,0.003,0.034,2.083,stop,False,False,1.79,1.79,2026-12-07T14:03:00
 gemma2:2b,mantik-04,mantik,0,"Ali, Veli'den büyüktür. Veli, Can'dan büyüktür. En küçük kimdir?",Can,"En küçük **Can**'dır. 
-",,0.049,0.143,117.203,54,11,0.006,0.031,0.094,stop,False,False,1.79,1.79,2026-12-06T14:54:43
+",,0.047,0.153,103.653,54,11,0.004,0.033,0.106,stop,False,False,1.79,1.79,2026-12-07T14:03:02
 gemma2:2b,mantik-05,mantik,0,"200 TL'lik bir ürüne önce yüzde 25 zam, sonra yüzde 20 indirim yapılırsa son fiyat kaç TL olur?",200 TL (200 → 250 → 200),"İşte işlem:
 
 1. **Zam:** 200 TL x 0.25 = 50 TL zam
@@ -434,11 +434,11 @@ gemma2:2b,mantik-05,mantik,0,"200 TL'lik bir ürüne önce yüzde 25 zam, sonra 
    Son fiyat: 250 TL - 50 TL = 200 TL
 
 **Sonuç:** 200 TL'lik ürünü yüzde 25 zam ve yüzde 20 indirimle son fiyat **200 TL** olur. 
-",,0.048,1.275,109.953,62,135,0.006,0.032,1.228,stop,False,False,1.79,1.79,2026-12-06T14:54:43
+",,0.048,2.355,58.491,62,135,0.007,0.033,2.308,stop,False,False,1.79,1.79,2026-12-07T14:03:02
 gemma2:2b,mantik-06,mantik,0,Bir kalem ve bir silgi toplam 110 TL. Kalem silgiden 100 TL pahalı. Silgi kaç TL?,5 TL,"Silgi, kalemden 100 TL daha pahalıdır. 
 
 **Silgi'nin fiyatı:** 110 TL - 100 TL = **10 TL** 
-",,0.053,0.446,111.82,62,44,0.005,0.033,0.393,stop,False,False,1.79,1.79,2026-12-06T14:54:45
+",,0.051,1.389,39.921,62,44,0.003,0.034,1.102,stop,False,False,1.79,1.79,2026-12-07T14:03:04
 gemma2:2b,mantik-07,mantik,0,"5 makine 5 dakikada 5 parça üretiyorsa, 100 makine 100 parçayı kaç dakikada üretir?",5 dakika,"Bu sorunun cevabı **10 dakika**'dır. 
 
 **Açıklama:**
@@ -448,7 +448,7 @@ gemma2:2b,mantik-07,mantik,0,"5 makine 5 dakikada 5 parça üretiyorsa, 100 maki
 * 100 makine 100 parça üretebilir. 
 
 Bu nedenle, 100 makine 100 parça üretebilir. 
-",,0.048,0.857,109.982,65,89,0.007,0.032,0.809,stop,False,False,1.79,1.79,2026-12-06T14:54:45
+",,0.184,1.367,78.693,65,89,0.046,0.107,1.131,stop,False,False,1.79,1.79,2026-12-07T14:03:06
 gemma2:2b,kod-01,kod,0,Python'da bir listeyi tersine çeviren bir fonksiyon yaz.,Örn. def ters(liste): return liste[::-1] (reversed() de kabul).,"```python
 def ters_liste(liste):
   """"""
@@ -483,7 +483,7 @@ print(f""Tersine çevrilen liste: {ters_liste_yeni_liste}"")
 
 
 Bu fonksiyon, verilen listeyi tersine çevirerek, liste elemanlarının sırasını tersine çevirerek yeni bir liste oluşturur. 
-",,0.048,3.465,109.171,45,373,0.008,0.029,3.417,stop,False,False,1.79,1.79,2026-12-06T14:54:46
+",,0.461,6.885,57.822,45,373,0.113,0.168,6.451,stop,False,False,1.79,1.79,2026-12-07T14:03:07
 gemma2:2b,kod-02,kod,0,Şu Python kodu ne yazdırır? print([x * x for x in range(4)]),"[0, 1, 4, 9]","Bu Python kodu, **4 sayısının karelerini yazdırır.** 
 
 **Kodun açıklaması:**
@@ -503,7 +503,7 @@ Bu kod, 0, 1, 2, 3 sayılarının karelerini bir liste halinde yazdırır.
 ```
 [0, 1, 4, 9]
 ``` 
-",,0.055,1.884,109.902,52,201,0.006,0.03,1.829,stop,False,False,1.79,1.79,2026-12-06T14:54:49
+",,0.473,3.417,68.148,52,201,0.13,0.159,2.949,stop,False,False,1.79,1.79,2026-12-07T14:03:14
 gemma2:2b,kod-03,kod,0,"Şu kod neden hata veriyor? a = [1, 2, 3]
 for i in range(len(a) + 1): print(a[i])",i = 3 olunca IndexError; range(len(a)) ya da 'for x in a' kullanılmalı.,"Bu kod hata veriyor çünkü `range(len(a) + 1)`  ile  `a` dizisinin uzunluğuna göre bir sayı aralığı oluşturur.  `len(a)` dizinin uzunluğunu verir.  Bu nedenle, `for` döngüsü içinde `i` değişkeninin değerleri `a` dizisinin elemanlarını sırayla temsil edecek şekilde sıralanır. 
 
@@ -525,12 +525,12 @@ for i in range(len(a) + 1): print(a[i])",i = 3 olunca IndexError; range(len(a)) 
 **Not:**  `range` fonksiyonu, belirtilen sayı aralığı oluşturur.  `len` fonksiyonu ise, bir dizinin uzunluğunu verir. 
 
 
-",,0.055,3.738,108.886,69,401,0.006,0.035,3.683,stop,False,False,1.79,1.79,2026-12-06T14:54:51
+",,0.05,6.791,59.482,69,401,0.003,0.035,6.742,stop,False,False,1.79,1.79,2026-12-07T14:03:17
 gemma2:2b,kod-04,kod,0,Python'da liste ile tuple arasındaki temel fark nedir?,"Liste değiştirilebilir (mutable), tuple değiştirilemez (immutable).","Python'da liste ve tuple, verileri saklamak için kullanılan temel yapıdır. Fakat, bu yapıların temel farkı **değişkenliğidir**. 
 
 **Liste:**
 
-* **Değişkenlik:** Listeler, **değişken sayıda eleman** içeren ve **sadece** **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman iç",,0.059,4.785,108.35,41,512,0.005,0.029,4.725,length,False,True,1.79,1.79,2026-12-06T14:54:55
+* **Değişkenlik:** Listeler, **değişken sayıda eleman** içeren ve **sadece** **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman içeren **değişken sayıda** eleman iç",,0.062,8.83,58.396,41,512,0.006,0.03,8.768,length,False,True,1.79,1.79,2026-12-07T14:03:24
 gemma2:2b,kod-05,kod,0,Özyinelemeli (recursive) bir faktöriyel fonksiyonu yaz.,"n <= 1 için 1, aksi halde n * faktoriyel(n - 1).","```python
 def factorial(n):
   """"""
@@ -566,7 +566,7 @@ print(factorial(5))  # 120
 
 
 
-",,0.061,3.689,107.477,48,390,0.005,0.029,3.629,stop,False,False,1.79,1.79,2026-12-06T14:55:00
+",,0.059,6.839,57.567,48,390,0.005,0.031,6.775,stop,False,False,1.79,1.79,2026-12-07T14:03:33
 gemma2:2b,kod-06,kod,0,"'ogrenciler' tablosundan yaşı 20'den büyük olanların adlarını getiren SQL sorgusunu yaz. Sütunlar: ad, yas.",SELECT ad FROM ogrenciler WHERE yas > 20;,"```sql
 SELECT ad
 FROM ogrenciler
@@ -581,4 +581,4 @@ WHERE yas > 20;
 
 
 Bu sorgunun sonucu, ""ogrenciler"" tablosunda yaş 20'den büyük olan öğrencilerin adlarını içerecek bir liste halinde olacaktır. 
-",,0.06,1.507,107.771,67,156,0.006,0.033,1.448,stop,False,False,1.79,1.79,2026-12-06T14:55:03
+",,0.471,3.426,52.026,67,156,0.06,0.192,2.998,stop,False,False,1.79,1.79,2026-12-07T14:03:40
