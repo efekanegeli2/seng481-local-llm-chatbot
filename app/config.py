@@ -39,7 +39,9 @@ class ConfigError(Exception):
 
 @dataclass(frozen=True)
 class Settings:
-    ollama_host: str = "http://localhost:11434"
+    # "localhost" değil: Windows önce IPv6'yı (::1) dener, Ollama orada dinlemediği için her yeni
+    # bağlantı ~2 sn gecikir ve uygulamada ilk token 2+ sn sürer (#25).
+    ollama_host: str = "http://127.0.0.1:11434"
     model: str = "qwen2.5:3b"  # sohbet modeli (seçim: docs/model-secimi.md)
     embed_model: str = "nomic-embed-text"  # RAG embedding modeli
     temperature: float | None = None  # None: modelin kendi varsayılanı

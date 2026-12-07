@@ -17,6 +17,12 @@ def test_defaults_without_files_or_env(tmp_path):
     assert load_settings(tmp_path / NO_FILE, env={}) == Settings()
 
 
+def test_default_host_is_ipv4_loopback():
+    # "localhost" Windows'ta önce IPv6'yı (::1) dener; Ollama orada dinlemediği için her
+    # bağlantı ~2 sn gecikir (#25). Varsayılan adres bu yüzden 127.0.0.1 olmalı.
+    assert Settings().ollama_host == "http://127.0.0.1:11434"
+
+
 def test_yaml_overrides_defaults(tmp_path):
     path = write(tmp_path, "model: gemma2:2b\ntemperature: 0.3\nmax_tokens: 512\n")
     s = load_settings(path, env={})
