@@ -9,7 +9,7 @@ Bu notlar bölüm sahiplerinin kendi dosyalarında yapması önerilen düzeltmel
 
 | | Bölüm 1–2 | Bölüm 3 | Bölüm 4–5 (#29) başlangıç |
 |---|---|---|---|
-| Tablo | 1 | 2, 3 (dosyada 1, 2) | **Tablo 4** |
+| Tablo | 1 | 2, 3 | **Tablo 4** |
 | Şekil | — | 1, 2, 3 | **Şekil 4** |
 | Kaynak | [1]–[18] | [9], [18]–[23] (dosyada [1]–[7]) | yeni kaynaklar **[24]**'ten başlar |
 
@@ -37,22 +37,13 @@ script doğrudan okuyabilir. Tablo/şekil yazıları "**Tablo 4:** …" / "**Şe
 
 ## Bölüm 3 (@efekanegeli2)
 
-- [ ] **Kısaltmaları ikinci kez açma:** 3.1'de "Büyük dil modeli (LLM)" ve "Erişimle
-  Zenginleştirilmiş Üretim (RAG)" yeniden açılmış; ikisi de Bölüm 1'de açıldı → yalnızca "LLM", "RAG".
-- [ ] **Tablo numaraları:** Dosyada Tablo 1/2, raporda Tablo 2/3. Script düzeltiyor ama dosyada da
-  "Tablo 2'de" / "Tablo 3'te" yazmak karışıklığı önler.
+- [x] **Kısaltmaları ikinci kez açma:** 3.1'de yalnızca "LLM" ve "RAG" yazıyor.
+- [x] **Tablo numaraları:** Dosyada da Tablo 2 ve Tablo 3; scriptteki tablo eşlemesi kaldırıldı.
+- [x] **Terim birliği:** "embedding" yerine "gömme" kullanılıyor (ilk geçiş 2.3'te açıklanıyor).
+- [x] **3.7 dışa aktarma:** #64 birleşti, paragraf eklendi; `app/export.py` Tablo 2'ye girdi.
 - [ ] **3.4 ve 3.5 `[Güncellenecek, #9]`:** #9'u bekliyor.
-- [ ] **3.7 `[Güncellenecek, #15]`:** Dışa aktarma PR'ı açık ([#64](https://github.com/efekanegeli2/seng481-local-llm-chatbot/pull/64)).
-  Önerilen paragraf (birleşince yerine konabilir):
-
-  > **Dışa aktarma.** Açık sohbet, kenar çubuğundaki "Dışa aktar" bölümünden Markdown ya da JSON
-  > dosyası olarak indirilebilir. Dosyanın başında sohbet başlığı, model, persona, sohbet modu,
-  > başlangıç ve dışa aktarma zamanı bulunur; ardından mesajlar sırayla, cevapların performans
-  > ölçümleri ve dokümanla sohbette dayandıkları kaynaklarla birlikte yazılır. Sistem promptu dosyaya
-  > eklenmez. Markdown dosyası okunmak, JSON dosyası ise başka programlarla işlenmek içindir.
-
-- [ ] **3.8 test sayısı:** "259 test" yazıyor; teslimden hemen önce güncel sayı yazılmalı
-  (#64 ile 269).
+- [ ] **3.8 test sayısı:** 296 olarak güncellendi (`python-docx` kuruluyken); teslimden hemen önce
+  yeniden kontrol edilmeli.
 
 ## Genel
 

@@ -56,7 +56,7 @@ SECTIONS = [
         "03-sistem-mimarisi.md",
         # Bölüm 3'ün kendi listesi: [1] Ollama=[9], [4] Chroma=[18] (Bölüm 1–2'de var), diğerleri yeni.
         ref_map={1: 9, 2: 19, 3: 20, 4: 18, 5: 21, 6: 22, 7: 23},
-        table_map={1: 2, 2: 3},
+        # Tablo 2 ve 3 dosyada zaten ortak sırada.
     ),
     Section(
         None,
