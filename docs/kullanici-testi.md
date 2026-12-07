@@ -23,10 +23,34 @@ Form adı **Yerel LLM Chatbot — Kullanıcı testi**. Başlık ve sorular [form
 - Yanıt hızını nasıl değerlendirirsiniz? — 1 Çok yavaş, 5 Çok hızlı
 - Nerede takıldınız veya neyin değişmesini isterdiniz? — İsteğe bağlı metin
 
-## Rapor ve issue özeti
+## 4.5 Kullanıcı testi
 
-**Katılımcı yanıtı** · Henüz veri toplanmadı (0/5).
+7 Aralık 2026’da Google Forms yanıtları incelendi. Formda beş yanıt vardı. Ekip içi pilot olarak işaretlenen bir yanıt sayısal özete alınmadı. Aşağıdaki sonuçlar pilot dışındaki dört katılımcının kendi beyanlarına dayanır. Formda cihaz ve uygulama sürümü kaydedilmedi.
 
-Beş oturum tamamlandığında rapora kullanılan sürümü, cihazı ve modelleri yazın. Her görev için yardımsız, yardımla ve tamamlanamayan deneme sayılarını, her 1–5 sorusu için medyanı ve en sık geri bildirimi ekleyin. Özeti #24’e yazın.
+| Görev | Yardımsız | Yardımla | Tamamlanamadı |
+|---|---:|---:|---:|
+| Serbest sohbet | 3 | 1 | 0 |
+| Model değiştirme | 1 | 1 | 2 |
+| Belgeyle sohbet | 3 | 1 | 0 |
 
-Tekrarlanabilir her hata için ayrı issue açarken görevi, uygulama sürümünü, modeli, adımları, beklenen ve görülen sonucu ekleyin. Kişisel bilgi içeren mesaj veya ekran görüntülerini rapora taşımayın.
+| Ölçüt (1–5) | Medyan | Ortalama |
+|---|---:|---:|
+| Kullanım kolaylığı | 4 | 3,75 |
+| Yanıt kalitesi | 2,5 | 2,75 |
+| Algılanan yanıt hızı | 4 | 3,50 |
+
+Model değiştirme en çok zorluk yaşanan görevdi. İki kişi görevi tamamlayamadı ve geri bildirimde model seçicinin bulunamadığı belirtildi. Model seçimi [#9](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/9) kapsamında izleniyor.
+
+Açık uçlu geri bildirimlerde hatalı hesap, Türkçe yanıtlarda dil karışması, belgeyle sohbette kısa takip sorularının önceki turla ilişkilendirilmemesi ve kaynakta bulunan bilgiye yanlışlıkla “bulunamadı” denmesi bildirildi. Belgede bulunmayan bir bilgi için yanıt uydurulmaması olumlu bulundu. Belge sohbetindeki iki bulgu yeniden üretildi ve ayrı hata kayıtlarına alındı. [Takip sorusu #76](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/76) · [Gecikme ücreti #77](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/77)
+
+### İlk token süresi
+
+Bir katılımcı yanıtın başlaması için her mesajda yaklaşık 3 saniye beklediğini bildirdi. Bu gözlem, adres değişikliği öncesindeki kullanıcı testine aittir. Yanıt hızı puanı katılımcının algısını ölçer. Aşağıdaki ilk token süreleri ekip tarafından aynı Windows 10 / RTX 3060 bilgisayarında ölçüldü. [Teknik ölçüm ve düzeltme PR #70](https://github.com/efekanegeli2/seng481-local-llm-chatbot/pull/70)
+
+| Teknik ölçüm koşulu | İlk token |
+|---|---:|
+| Düzeltme öncesi, `localhost`, model bellekte | yaklaşık 2,3 sn |
+| PR dalında düzeltme sonrası, `127.0.0.1`, model bellekte | 0,24 sn |
+| Düzeltme sonrası, Streamlit yeniden başlatıldıktan sonraki ilk soru | 5,42 sn, bunun yaklaşık 5,2 sn’si model yükleme |
+
+7 Aralık kontrolünde düzeltme PR’ı incelemedeydi. Pilot dışı örneklem dört kişi olduğu için kullanıcı testinin beş ekip dışı katılımcı hedefi için bir ek yanıt gerekiyor.
