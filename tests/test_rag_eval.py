@@ -243,3 +243,59 @@ def test_rag_report_refuses_model_comparison_results(tmp_path, capsys):
         csv.DictWriter(f, fieldnames=run_eval.FIELDS).writeheader()
     assert analiz.main(["--rag", "--sonuclar", str(path), "rapor", "--puanlar", str(tmp_path)]) == 1
     assert "RAG sonucu değil" in capsys.readouterr().err
+
+
+# --------------------------------------------------------------------------- Google Forms
+def form_responses(pages, raters, score_of, halu_of):
+    """Google Forms'un "Yanıtları indir (.csv)" biçiminde sahte yanıtlar."""
+    rows = []
+    for rater in raters:
+        row = {"Zaman damgası": "2026/12/08 10:00:00", "Adınız": rater}
+        for page in pages:
+            for j, c in enumerate(page["cevaplar"], 1):
+                title = f"Cevap {j} · {c['kod']}"
+                for label in ("Doğruluk", "Akıcılık", "Türkçe"):
+                    row[f"{title} [{label}]"] = str(score_of(c["kod"]))
+                row[f"{title} — Uydurulmuş bilgi var mı?"] = "Evet" if halu_of(c["kod"]) else "Hayır"
+        row["Yorum (isteğe bağlı)"] = ""
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def test_form_script_is_blind_and_lists_every_answer(rag_csv, tmp_path):
+    out = tmp_path / "form.gs"
+    assert analiz.main(["--rag", "--sonuclar", str(rag_csv), "form", "--cikti", str(out)]) == 0
+    script = out.read_text(encoding="utf-8")
+    results = analiz.load_results(rag_csv)
+    assert all(kod in script for kod in results["kod"])
+    assert "RAG" not in script.split("const SAYFALAR")[1].split("function")[0]  # veride koşul yok
+    assert "qwen" not in script and "gemma" not in script
+    assert "function ragPuanlamaFormuOlustur()" in script
+
+
+def test_form_responses_become_rater_sheets_and_feed_the_report(rag_csv, tmp_path):
+    results = analiz.load_results(rag_csv)
+    pages = analiz.form_pages(results)
+    label = results.set_index("kod")["model"]
+    responses = form_responses(pages, ["Ali Yılmaz", "Ayşe"],
+                               lambda k: 5 if "açık" in label[k] else 2, lambda k: "kapalı" in label[k])
+    csv_path = tmp_path / "yanitlar.csv"
+    responses.to_csv(csv_path, index=False, encoding="utf-8")
+    scores = tmp_path / "puanlama_rag"
+    assert analiz.main(["--rag", "--sonuclar", str(rag_csv), "formdan", str(csv_path), "--puanlar", str(scores)]) == 0
+    assert sorted(p.name for p in scores.glob("*.csv")) == ["ali_yilmaz.csv", "ayse.csv"]
+    sheet = analiz.read_sheet(scores / "ali_yilmaz.csv")
+    assert len(sheet) == 12 and (sheet[["dogruluk", "akicilik", "turkce", "halusinasyon"]] != "").all().all()
+    assert analiz.main(["--rag", "--sonuclar", str(rag_csv), "rapor", "--puanlar", str(scores),
+                        "--sekiller", str(tmp_path / "fig")]) == 0
+    summary = pd.read_csv(rag_csv.parent / "rag_ozet.csv", index_col="model")
+    assert summary.loc["qwen2.5:3b · RAG açık", "dogru_cevap"] == 1
+    assert summary.loc["qwen2.5:3b · RAG kapalı", "halusinasyon"] == 1
+    assert summary.loc["qwen2.5:3b · RAG açık", "puanlayan"] == 2
+
+
+def test_formdan_rejects_other_csv(rag_csv, tmp_path, capsys):
+    other = tmp_path / "x.csv"
+    other.write_text("a,b\n1,2\n", encoding="utf-8")
+    assert analiz.main(["--rag", "--sonuclar", str(rag_csv), "formdan", str(other), "--puanlar", str(tmp_path)]) == 1
+    assert "Adınız" in capsys.readouterr().out

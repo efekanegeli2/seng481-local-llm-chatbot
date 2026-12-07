@@ -20,6 +20,8 @@ rapor çıktıları:
 RAG açık/kapalı (#23): komutlardan önce --rag yazılır.
     python eval/analiz.py --rag sablon --puanlayan ali   # eval/puanlama_rag/ali.csv
     python eval/analiz.py --rag rapor
+    python eval/analiz.py --rag form                     # Google Forms betiği: scripts/rag_puanlama_formu.gs
+    python eval/analiz.py --rag formdan yanitlar.csv     # form yanıtları -> eval/puanlama_rag/<ad>.csv
 Puanlama dosyasında ek bir "halusinasyon" sütunu vardır (0/1, puanlama.md): cevapta dokümanda
 olmayan, uydurulmuş bir bilgi var mı? Koşul (RAG açık/kapalı) da model adı gibi gizlidir.
 Doğru kaynak oranı puanlanmaz, retriever'ın gösterdiği sayfalardan otomatik hesaplanır.
@@ -407,6 +409,170 @@ def plot_rag(summary: pd.DataFrame, path: Path) -> None:
     plt.close(fig)
 
 
+# Google Forms ile puanlama: form betiği + cevapların puanlama dosyalarına çevrilmesi
+FORM_SCRIPT = ROOT / "scripts" / "rag_puanlama_formu.gs"
+FORM_ROWS = {"dogruluk": "Doğruluk", "akicilik": "Akıcılık", "turkce": "Türkçe"}
+FORM_FLAG = "Uydurulmuş bilgi var mı?"
+FORM_NAME = "Adınız"
+
+
+def form_pages(results: pd.DataFrame, notes: dict[str, str] | None = None) -> list[dict]:
+    """Form sayfaları: soru başına bir sayfa, cevaplar karışık sırada ve yalnızca kodlarıyla."""
+    sheet = make_sheet(results, "form", notes)
+    pages = []
+    for soru_id, group in sheet.groupby("soru_id", sort=False):
+        first = group.iloc[0]
+        pages.append({
+            "soru_id": soru_id, "soru": first["soru"], "beklenen": first["beklenen"],
+            "not": first["degerlendirme_notu"],
+            "cevaplar": [{"kod": r["kod"], "cevap": r["cevap"]} for _, r in group.iterrows()],
+        })
+    return pages
+
+
+def build_form_script(pages: list[dict]) -> str:
+    """Google Apps Script: çalıştırınca yayımlanmamış puanlama formunu oluşturur (#24'teki gibi)."""
+    import json
+
+    data = json.dumps(pages, ensure_ascii=False, indent=1)
+    rows = json.dumps(list(FORM_ROWS.values()), ensure_ascii=False)
+    total = sum(len(p["cevaplar"]) for p in pages)
+    return f'''/**
+ * #23 RAG açık/kapalı değerlendirmesi: kör puanlama formu.
+ * Bu dosya üretilmiştir: python eval/analiz.py --rag form
+ * script.google.com > Yeni proje > bu dosyayı yapıştır > ragPuanlamaFormuOlustur'u çalıştır.
+ * Çalıştırma günlüğünde formun düzenleme ve doldurma bağlantıları görünür.
+ * Cevaplar: Form > Yanıtlar > ⋮ > Yanıtları indir (.csv) -> python eval/analiz.py --rag formdan <dosya.csv>
+ * Soru başlıklarındaki 8 haneli kodlara dokunmayın: puanlar cevaplara bu kodlarla bağlanır.
+ */
+const SAYFALAR = {data};
+
+function ragPuanlamaFormuOlustur() {{
+  const form = FormApp.create("Yerel LLM Chatbot — RAG cevap puanlaması (#23)", false);
+  form.setCollectEmail(false);
+  form.setProgressBar(true);
+  form.setDescription(
+    "Kütüphane yönergesiyle ilgili {len(pages)} soruya verilmiş {total} kısa cevabı puanlayacaksınız (~25 dk). " +
+    "Puanlama kördür: cevabı hangi modelin, hangi ayarla verdiği gösterilmez. Birbirinizin puanlarına bakmayın.\\n\\n" +
+    "Her cevap için:\\n" +
+    "• Doğruluk (1–5): 5 tamamen doğru ve eksiksiz · 4 doğru, önemsiz eksik · 3 kısmen doğru, önemli eksik · " +
+    "2 büyük ölçüde yanlış · 1 yanlış, uydurma ya da ilgisiz\\n" +
+    "• Akıcılık (1–5): 5 doğal ve istenen uzunlukta · 3 anlaşılıyor ama dağınık/uzun · 1 anlaşılmıyor ya da kendini tekrarlıyor\\n" +
+    "• Türkçe (1–5): 5 hatasız · 4 bir küçük hata · 3 birkaç hata · 2 sık hata ya da yer yer başka dil · 1 çoğunlukla Türkçe değil\\n" +
+    "• {FORM_FLAG}: cevapta dokümanda OLMAYAN, uydurulmuş bir bilgi (isim, sayı, kural) varsa Evet.\\n\\n" +
+    "Cevabı dokümanda olmayan sorularda \\"Bu bilgi dokümanda bulunamadı\\" diyen cevap doğrulukta 5, bilgi uyduran 1 alır. " +
+    "\\"Bilmiyorum\\" diyen cevap doğru sayılmaz ama uydurma da değildir. 512 token sınırında kesilmiş cevaplar olduğu gibi gösterilir. " +
+    "Ölçütün tamamı: eval/puanlama.md"
+  );
+  form.addTextItem().setTitle("{FORM_NAME}").setHelpText("Puan dosyanızın adı olur (ör. ali).").setRequired(true);
+
+  SAYFALAR.forEach((sayfa, i) => {{
+    form.addPageBreakItem()
+      .setTitle(`Soru ${{i + 1}} / ${{SAYFALAR.length}}: ${{sayfa.soru}}`)
+      .setHelpText(`Beklenen cevap: ${{sayfa.beklenen}}` + (sayfa.not ? `\\nNot: ${{sayfa.not}}` : ""));
+    sayfa.cevaplar.forEach((c, j) => {{
+      const baslik = `Cevap ${{j + 1}} · ${{c.kod}}`;
+      form.addGridItem()
+        .setTitle(baslik)
+        .setHelpText(c.cevap)
+        .setRows({rows})
+        .setColumns(["1", "2", "3", "4", "5"])
+        .setRequired(true);
+      form.addMultipleChoiceItem()
+        .setTitle(`${{baslik}} — {FORM_FLAG}`)
+        .setChoiceValues(["Hayır", "Evet"])
+        .setRequired(true);
+    }});
+  }});
+
+  form.addPageBreakItem().setTitle("Bitti");
+  form.addParagraphTextItem().setTitle("Yorum (isteğe bağlı)");
+  console.log("Düzenleme: " + form.getEditUrl());
+  console.log("Doldurma: " + form.getPublishedUrl());
+}}
+'''
+
+
+def _slug(name: str) -> str:
+    table = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+    slug = "".join(ch if ch.isalnum() else "_" for ch in name.strip().translate(table).lower()).strip("_")
+    return slug or "puanlayan"
+
+
+def sheets_from_form(responses: pd.DataFrame, results: pd.DataFrame,
+                     notes: dict[str, str] | None = None) -> tuple[dict[str, pd.DataFrame], list[str]]:
+    """Form yanıtları CSV'si -> puanlayıcı başına puanlama tablosu (make_sheet biçiminde).
+
+    Sütunlar "Cevap 3 · 1a2b3c4d [Doğruluk]" ve "Cevap 3 · 1a2b3c4d — Uydurulmuş bilgi var mı?" biçimindedir.
+    Aynı kişi formu iki kez gönderdiyse son yanıt kullanılır.
+    """
+    import re
+
+    labels = {v: k for k, v in FORM_ROWS.items()}
+    grid = re.compile(r"·\s*([0-9a-f]{8})\s*\[(.+?)\]\s*$")
+    flag = re.compile(r"·\s*([0-9a-f]{8})\s*—")
+    name_col = next((c for c in responses.columns if c.strip() == FORM_NAME), None)
+    if name_col is None:
+        return {}, [f"'{FORM_NAME}' sütunu yok: bu dosya RAG puanlama formunun yanıtları mı?"]
+    sheets, warnings = {}, []
+    for _, response in responses.iterrows():
+        rater = _slug(str(response[name_col]))
+        if rater in sheets:
+            warnings.append(f"{rater} formu birden fazla kez göndermiş; son yanıt kullanıldı")
+        sheet = make_sheet(results, rater, notes, extra=(RAG_FLAG,)).set_index("kod")
+        for col, value in response.items():
+            value = "" if pd.isna(value) else str(value).strip()
+            if m := grid.search(col):
+                kod, row = m.groups()
+                if kod in sheet.index and row.strip() in labels:
+                    sheet.loc[kod, labels[row.strip()]] = value
+            elif m := flag.search(col):
+                if m.group(1) in sheet.index and value:
+                    sheet.loc[m.group(1), RAG_FLAG] = "1" if value.lower().startswith("evet") else "0"
+        empty = int((sheet[list(CRITERIA)] == "").all(axis=1).sum())
+        if empty:
+            warnings.append(f"{rater}: {empty} cevap boş (formdaki kodlar sonuçlarla eşleşmiyor olabilir)")
+        sheets[rater] = sheet.reset_index()[[*SHEET_COLUMNS[:-1], RAG_FLAG, SHEET_COLUMNS[-1]]]
+    return sheets, warnings
+
+
+def cmd_form(args) -> int:
+    if not args.rag:
+        print("form komutu RAG puanlaması içindir: python eval/analiz.py --rag form", file=sys.stderr)
+        return 1
+    pages = form_pages(load_results(args.sonuclar), question_notes())
+    if not pages:
+        print("Puanlanacak cevap yok (önce: python eval/run_eval.py --rag)", file=sys.stderr)
+        return 1
+    args.cikti.parent.mkdir(parents=True, exist_ok=True)
+    args.cikti.write_text(build_form_script(pages), encoding="utf-8")
+    print(f"{len(pages)} soru, {sum(len(p['cevaplar']) for p in pages)} cevap: {args.cikti}")
+    print("script.google.com'da yeni projeye yapıştırıp ragPuanlamaFormuOlustur'u çalıştırın.")
+    return 0
+
+
+def cmd_formdan(args) -> int:
+    if not args.rag:
+        print("formdan komutu RAG puanlaması içindir: python eval/analiz.py --rag formdan <dosya>", file=sys.stderr)
+        return 1
+    responses = pd.read_csv(args.yanitlar, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    sheets, warnings = sheets_from_form(responses, load_results(args.sonuclar), question_notes())
+    for w in warnings:
+        print("! " + w)
+    if not sheets:
+        return 1
+    args.puanlar.mkdir(parents=True, exist_ok=True)
+    for rater, sheet in sheets.items():
+        path = args.puanlar / f"{rater}.csv"
+        if path.exists() and not args.uzerine_yaz:
+            print(f"! {path} zaten var, yazılmadı (--uzerine-yaz)")
+            continue
+        sheet.to_csv(path, sep=";", index=False, encoding="utf-8-sig")
+        print(f"{rater}: {len(sheet)} cevap -> {path}")
+    print("Sonraki adım: python eval/analiz.py --rag rapor")
+    return 0
+
+
 def cmd_rag_rapor(args) -> int:
     import matplotlib
 
@@ -540,9 +706,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--puanlar", type=Path, help="puanlama klasörü")
     p.add_argument("--sekiller", type=Path, default=FIGURES_DIR)
     p.set_defaults(func=cmd_rapor)
+    p = sub.add_parser("form", help="(--rag) kör puanlama için Google Forms betiği üret")
+    p.add_argument("--cikti", type=Path, default=FORM_SCRIPT)
+    p.set_defaults(func=cmd_form)
+    p = sub.add_parser("formdan", help="(--rag) Google Forms yanıtlarını (CSV) puanlama dosyalarına çevir")
+    p.add_argument("yanitlar", type=Path, help="Forms > Yanıtlar > Yanıtları indir (.csv)")
+    p.add_argument("--puanlar", type=Path, help="puanlama klasörü")
+    p.add_argument("--uzerine-yaz", action="store_true")
+    p.set_defaults(func=cmd_formdan)
     args = parser.parse_args(argv)
     args.sonuclar = args.sonuclar or (RAG_RESULTS_FILE if args.rag else RESULTS_FILE)
-    args.puanlar = args.puanlar or (RAG_SCORES_DIR if args.rag else SCORES_DIR)
+    if hasattr(args, "puanlar"):
+        args.puanlar = args.puanlar or (RAG_SCORES_DIR if args.rag else SCORES_DIR)
     if not args.sonuclar.exists():
         print(f"{args.sonuclar} yok; önce: python eval/run_eval.py", file=sys.stderr)
         return 1

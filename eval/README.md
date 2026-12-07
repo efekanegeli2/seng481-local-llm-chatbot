@@ -50,8 +50,10 @@ Aynı araçlar `--rag` seçeneğiyle dokümana özgü (`rag`) soruları çalış
 # 1) Cevaplar: her model her soruyu RAG kapalı ve RAG açık olarak cevaplar
 python eval/run_eval.py --rag                          # -> eval/results/rag_results.csv, rag_donanim.json
 
-# 2) Kör puanlama (en az 2 kişi): koşul da model adı gibi gizlidir
-python eval/analiz.py --rag sablon --puanlayan ali     # -> eval/puanlama_rag/ali.csv
+# 2) Kör puanlama (en az 2 kişi): koşul da model adı gibi gizlidir. İki yol:
+python eval/analiz.py --rag sablon --puanlayan ali     # a) Excel: -> eval/puanlama_rag/ali.csv
+python eval/analiz.py --rag form                       # b) Google Forms betiği -> scripts/rag_puanlama_formu.gs
+python eval/analiz.py --rag formdan yanitlar.csv       #    form yanıtları (CSV) -> eval/puanlama_rag/<ad>.csv
 
 # 3) Tablolar ve grafik
 python eval/analiz.py --rag rapor                      # -> eval/results/rag_ozet.csv, rag_soru.csv,
@@ -72,3 +74,8 @@ python eval/analiz.py --rag rapor                      # -> eval/results/rag_oze
 - **Özet (`rag_ozet.csv`):** `dogru_cevap` = doğruluk puanı en az 4 olan cevapların oranı (puanlayıcı
   ortalaması), `halusinasyon` = puanlayıcıların çoğunun halüsinasyon işaretlediği cevapların oranı,
   `bulunamadi_dogru` / `bulunamadi_yanlis` = cevabı olmayan / olan sorularda "bulunamadı" deme oranı.
+- **Google Forms ile puanlama:** `scripts/rag_puanlama_formu.gs` betiği script.google.com'da yeni bir projeye
+  yapıştırılıp `ragPuanlamaFormuOlustur` çalıştırılır; günlükte formun bağlantıları çıkar. Her soru bir sayfadır, her
+  cevap için 1–5 tablosu ve "Uydurulmuş bilgi var mı?" sorusu vardır. Cevap sırası herkes için aynıdır (Excel
+  yolunda puanlayıcıya göre karışır). Yanıtlar Form > Yanıtlar > Yanıtları indir (.csv) ile alınıp `formdan`
+  ile çevrilir. Başlıklardaki 8 haneli kodlar puanları cevaplara bağlar; formda değiştirilmemelidir.
