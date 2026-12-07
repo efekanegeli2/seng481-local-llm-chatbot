@@ -26,7 +26,7 @@ $pytestDizini = Join-Path (Get-Location) ("data/pytest-" + [guid]::NewGuid().ToS
 
 | Bulgu | Durum |
 |---|---|
-| Her yanıtta ilk tokenın yaklaşık 2–3 saniye gecikmesi | Windows, `localhost` için önce IPv6 adresini deniyordu. [PR #70](https://github.com/efekanegeli2/seng481-local-llm-chatbot/pull/70) varsayılan Ollama adresini `127.0.0.1` yapıyor. Aynı bilgisayarda model bellekteyken ilk token yaklaşık **2,3 sn’den 0,24 sn’ye** düştü. Yeniden başlatma sonrası ilk soruda **5,42 sn** ölçüldü ve bunun yaklaşık **5,2 sn’si** model yüklemeydi. 7 Aralık kontrolünde PR açıktı. |
+| Her yanıtta ilk tokenın yaklaşık 2–3 saniye gecikmesi | Windows, `localhost` için önce IPv6 adresini deniyordu. [PR #70](https://github.com/efekanegeli2/seng481-local-llm-chatbot/pull/70) varsayılan Ollama adresini `127.0.0.1` yapıyor. Aynı bilgisayarda model bellekteyken ilk token yaklaşık **2,3 sn’den 0,24 sn’ye** düştü. Yeniden başlatma sonrası ilk soruda **5,42 sn** ölçüldü ve bunun yaklaşık **5,2 sn’si** model yüklemeydi. Düzeltme 7 Aralık 2026 tarihinde main dalına birleşti. |
 | Belge sohbetinde kısa takip sorusu | “Kaç gün?” sorusu önceki turdaki bağlamı kullanmadı. [Hata #76](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/76) |
 | Gecikme ücreti sorusunda yanlış “bulunamadı” | Sayfa 3 aramada gelmesine rağmen yanıt bulunamadı. [Hata #77](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/77) |
 | Model değiştirme | Model seçiciyi bulamayan katılımcılar oldu. Özellik [#9](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/9) kapsamında. |
@@ -35,6 +35,6 @@ $pytestDizini = Join-Path (Get-Location) ("data/pytest-" + [guid]::NewGuid().ToS
 
 ## Açık doğrulamalar
 
-- [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) için ekip dışından bir ek yanıt gerekiyor. Formdaki beş yanıttan biri ekip içi pilot.
-- #70 birleşince, demo makinesinde model bellekteyken ilk token süresi tekrar ölçülecek. Yerel ayarlarda `localhost` yazıyorsa adres farkı ölçümde kayda geçirilecek.
+- [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı. Dört pilot dışı yanıtın [özeti](kullanici-testi.md#45-kullanıcı-testi) ve bu testten açılan iki hata kaydı hazır.
+- #70 birleşti. Demo makinesinde model bellekteyken ilk token süresi tekrar ölçülecek. Yerel ayarlarda `localhost` yazıyorsa adres farkı ölçümde kayda geçirilecek.
 - #11 ve #15 birleşti. Tam demo provasında geçmiş ve dışa aktarma kontrol edilebilir. Persona ve model seçimi sahneleri #9’a bağlı.

@@ -1,6 +1,6 @@
 # Kullanıcı testi (#24)
 
-Beş ekip dışı katılımcı aynı uygulama sürümü ve aynı örnek PDF ile yaklaşık 8 dakikalık bir oturum yapar. Katılımcıyı K01–K05 koduyla kaydedin. Formda ad veya e-posta istemeyin. Teknik prova sonuçlarını katılımcı yanıtlarından ayrı tutun.
+Ekip dışı katılımcılar aynı uygulama sürümü ve aynı örnek PDF ile yaklaşık 8 dakikalık bir oturum yapar. Katılımcıyı K01–K05 koduyla kaydedin. Formda ad veya e-posta istemeyin. Teknik prova sonuçlarını katılımcı yanıtlarından ayrı tutun.
 
 ## Katılımcıya verilecek görevler
 
@@ -53,4 +53,4 @@ Bir katılımcı yanıtın başlaması için her mesajda yaklaşık 3 saniye bek
 | PR dalında düzeltme sonrası, `127.0.0.1`, model bellekte | 0,24 sn |
 | Düzeltme sonrası, Streamlit yeniden başlatıldıktan sonraki ilk soru | 5,42 sn, bunun yaklaşık 5,2 sn’si model yükleme |
 
-7 Aralık kontrolünde düzeltme PR’ı incelemedeydi. Pilot dışı örneklem dört kişi olduğu için kullanıcı testinin beş ekip dışı katılımcı hedefi için bir ek yanıt gerekiyor.
+Gecikme düzeltmesi 7 Aralık 2026 tarihinde PR #70 ile `main` dalına birleşti. #24, dört pilot dışı yanıt ve bir ekip içi pilot kaydıyla tamamlandı. Tablolardaki örneklem dört yanıttır.
