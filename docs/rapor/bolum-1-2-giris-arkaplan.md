@@ -35,7 +35,7 @@ Bu projenin amacı, açık kaynaklı bir LLM ile tamamen kullanıcının bilgisa
 - PDF ve TXT belgeleri yükleyip bu belgeler hakkında soru sorma (RAG) ve cevabın dayandığı kaynak sayfanın gösterilmesi,
 - İlk token süresi, saniye başına token ve toplam süre gibi performans göstergeleri.
 
-Proje, ders kapsamında ve kısıtlı bir sürede yapıldığı için şu konular bilinçli olarak **kapsam dışı** bırakılmıştır: bulut API'leri (OpenAI vb.), modellerin yeniden eğitilmesi veya ince ayarı (fine-tuning) ve çok kullanıcılı giriş sistemi. Hedef donanım, ayrı bir ekran kartı olmayan, 8–16 GB belleğe sahip dizüstü bilgisayarlardır.
+Proje, ders kapsamında ve kısıtlı bir sürede yapıldığı için şu konular bilinçli olarak **kapsam dışı** bırakılmıştır: bulut API'leri (OpenAI vb.), modellerin yeniden eğitilmesi veya ince ayarı (fine-tuning) ve çok kullanıcılı giriş sistemi. Hedef donanım, ayrı bir ekran kartı (GPU) olmayan, 8–16 GB belleğe sahip dizüstü bilgisayarlardır.
 
 ### 1.3 Raporun düzeni
 
@@ -62,11 +62,11 @@ Bu modellerin "açık" olması, ağırlıklarının indirilip yerel olarak çal�
 
 Bir modelin çalışması için ağırlıklarının belleğe yüklenmesi gerekir. Modeller genellikle parametre başına 16 bit (2 bayt) ile eğitilir. Bu durumda 3 milyar parametrelik bir model yaklaşık 6 GB, 7 milyar parametrelik bir model ise yaklaşık 14 GB bellek gerektirir. Bu da 8 GB belleğe sahip bir dizüstü bilgisayar için çok fazladır. **Kuantizasyon** (quantization), ağırlıkları daha az bitle (örneğin 4 bit) temsil ederek modelin boyutunu küçültür. Frantar ve arkadaşlarının GPTQ çalışması, büyük modellerin yeniden eğitilmeden 3–4 bite indirilebildiğini ve bu sırada doğrulukta yalnızca küçük bir kayıp oluştuğunu göstermiştir [8].
 
-Yerel çalıştırmada en yaygın kullanılan araçlardan biri, modelleri sıradan işlemciler ve Apple Silicon gibi tümleşik ekran kartları üzerinde verimli çalıştıran açık kaynaklı **llama.cpp** projesidir [15]. llama.cpp, kuantize edilmiş modelleri tek dosyalık **GGUF** biçiminde saklar. Q4_0 ve Q4_K_M gibi 4 bitlik biçimlerde ağırlık başına ortalama 4,5–5 bit kullanılır. Bu sayede 3B parametrelik bir model yaklaşık 2 GB'a, 7B parametrelik bir model ise yaklaşık 4,5 GB'a iner (bkz. Tablo 1).
+Yerel çalıştırmada en yaygın kullanılan araçlardan biri, modelleri sıradan işlemciler ve Apple Silicon gibi tümleşik GPU'lar üzerinde verimli çalıştıran açık kaynaklı **llama.cpp** projesidir [15]. llama.cpp, kuantize edilmiş modelleri tek dosyalık **GGUF** biçiminde saklar. Q4_0 ve Q4_K_M gibi 4 bitlik biçimlerde ağırlık başına ortalama 4,5–5 bit kullanılır. Bu sayede 3B parametrelik bir model yaklaşık 2 GB'a, 7B parametrelik bir model ise yaklaşık 4,5 GB'a iner (bkz. Tablo 1).
 
 **Ollama** [9], llama.cpp üzerine kurulu, modellerin indirilmesini, saklanmasını ve çalıştırılmasını kolaylaştıran açık kaynaklı bir araçtır. `ollama pull qwen2.5:3b` gibi tek bir komutla hazır kuantize edilmiş bir model indirilir. Ollama, yerel bilgisayarda (varsayılan olarak `localhost:11434` adresinde) bir REST API sunar. Uygulamamız modelle bu API üzerinden konuşur. Böylece modeli değiştirmek için uygulama kodunu değiştirmek gerekmez.
 
-Donanım açısından belirleyici olan, modelin ve bağlam için ayrılan önbelleğin (KV önbelleği) belleğe tamamen sığıp sığmadığıdır. Apple Silicon işlemcilerde işlemci ile ekran kartı aynı belleği paylaşır. Model bu belleğe sığdığında tüm hesaplama ekran kartında yapılır. Sığmadığında ise katmanların bir bölümü işlemciye kayar ve hız belirgin biçimde düşer. Bölüm 2.4'te bu etki ölçülmüştür.
+Donanım açısından belirleyici olan, modelin ve bağlam için ayrılan önbelleğin (KV önbelleği) belleğe tamamen sığıp sığmadığıdır. Apple Silicon işlemcilerde işlemci ile GPU aynı belleği paylaşır. Model bu belleğe sığdığında tüm hesaplama GPU'da yapılır. Sığmadığında ise katmanların bir bölümü işlemciye kayar ve hız belirgin biçimde düşer. Bölüm 2.4'te bu etki ölçülmüştür.
 
 ### 2.3 Erişimle zenginleştirilmiş üretim (RAG)
 
@@ -86,7 +86,7 @@ Varsayılan modeli seçmek için ekipteki 8 GB'lık bir dizüstü bilgisayarda (
 
 **Tablo 1:** Aday modellerin özellikleri ve 8 GB'lık dizüstü bilgisayarda ölçülen hızları
 
-| Model | Parametre | Dosya boyutu (4 bit) | Bağlam | Bellek / çalıştığı yer | Token/s | İlk token | Türkçe ön deneme |
+| Model | Parametre | Dosya boyutu (4 bit) | Bağlam | Bellek / çalıştığı yer | Token/sn | İlk token | Türkçe ön deneme |
 |---|---|---|---|---|---|---|---|
 | gemma2:2b | 2,6B | 1,6 GB | 8K | 1,9 GB · %100 GPU | 47,3 | 0,14 sn | İyi |
 | qwen2.5:3b | 3,1B | 1,9 GB | 32K | 2,2 GB · %100 GPU | 40,7 | 0,16 sn | İyi |
@@ -95,7 +95,7 @@ Varsayılan modeli seçmek için ekipteki 8 GB'lık bir dizüstü bilgisayarda (
 | qwen2.5:7b | 7,6B | 4,7 GB | 32K | 5,2 GB · %88 GPU | 7,9 | 1,32 sn | En iyi |
 | mistral:7b | 7,3B | 4,4 GB | 32K | 5,2 GB · %90 GPU | 7,8 | 1,16 sn | Orta |
 
-*Token/s: üç cevabın medyanı. Tek çalıştırma ve üç soruyla elde edilmiş ilk izlenim ölçümleridir. Tekrarlı ve kör puanlamalı karşılaştırma Bölüm 4'te verilmiştir.*
+*Token/sn: üç cevabın medyanı. Tek çalıştırma ve üç soruyla elde edilmiş ilk izlenim ölçümleridir. Tekrarlı ve kör puanlamalı karşılaştırma Bölüm 4'te verilmiştir.*
 
 Ön denemeden dört bulgu çıkmıştır:
 
@@ -104,7 +104,7 @@ Varsayılan modeli seçmek için ekipteki 8 GB'lık bir dizüstü bilgisayarda (
 - **Akıl yürütme:** Basit yüzde hesabını Phi-3-mini dışındaki bütün modeller doğru yapmıştır.
 - **Bilgi:** "Türkiye'nin en uzun nehri" sorusunu hiçbir model doğru cevaplayamamıştır. Yalnızca gemma2:2b nehrin adını (Kızılırmak) doğru vermiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış söylemiştir. qwen2.5:3b ve llama3.2:3b var olmayan nehir adları uydurmuş; qwen2.5:7b ve mistral:7b ise "Fırat" demiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış vermiştir. Phi-3-mini ise anlamlı bir cevap üretememiş, aynı ifadeyi tekrarlayan bir döngüye girmiştir. Bu sonuç, küçük modellerde bilgi sorularına güvenilemeyeceğini göstermektedir. Belgeye dayalı cevap verilmesi gereken durumlar için RAG kullanılmasının gerekçesi de budur (Bölüm 2.3).
 
-Bu sonuçlara göre **qwen2.5:3b varsayılan model** olarak seçilmiştir. Ön denemede bu modelin Türkçesi gemma2:2b ile benzer düzeydedir. Seçimde belirleyici olan üç özelliği vardır: 8 GB bellekte tamamen ekran kartında çalışması, 32K'lık bağlam penceresiyle (gemma2:2b'de 8K) RAG için yeterli alan sağlaması ve değerlendirilen aileler arasında en geniş çok dilli eğitime sahip olması [6]. Daha hafif ve daha hızlı bir seçenek olarak gemma2:2b, karşılaştırma modeli olarak da llama3.2:3b arayüzde seçilebilir. Phi-3-mini Türkçede kullanılamadığı için, Mistral 7B ise qwen2.5:7b ile aynı hızda çalışmasına rağmen Türkçesi daha zayıf olduğu için elenmiştir. qwen2.5:7b, 16 GB veya daha fazla belleğe sahip makinelerde "kalite modu" olarak kullanılabilir.
+Bu sonuçlara göre **qwen2.5:3b varsayılan model** olarak seçilmiştir. Ön denemede bu modelin Türkçesi gemma2:2b ile benzer düzeydedir. Seçimde belirleyici olan üç özelliği vardır: 8 GB bellekte tamamen GPU'da çalışması, 32K'lık bağlam penceresiyle (gemma2:2b'de 8K) RAG için yeterli alan sağlaması ve değerlendirilen aileler arasında en geniş çok dilli eğitime sahip olması [6]. Daha hafif ve daha hızlı bir seçenek olarak gemma2:2b, karşılaştırma modeli olarak da llama3.2:3b arayüzde seçilebilir. Phi-3-mini Türkçede kullanılamadığı için, Mistral 7B ise qwen2.5:7b ile aynı hızda çalışmasına rağmen Türkçesi daha zayıf olduğu için elenmiştir. qwen2.5:7b, 16 GB veya daha fazla belleğe sahip makinelerde "kalite modu" olarak kullanılabilir.
 
 ## Kaynakça (Bölüm 1–2)
 
