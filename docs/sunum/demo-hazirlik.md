@@ -37,12 +37,12 @@ Amaç: sunum günü hiçbir şeyin internete ya da şansa bağlı olmaması. Kon
 
 | Sahne | Ne yapılıyor | Beklenen | Sonuç |
 |---|---|---|---|
-| 1 | Serbest sohbet: "Bir Python projesi için iki kısa test önerisi ver." | Türkçe cevap akarak gelir | ☐ |
+| 1 | Serbest sohbet: "Bir Python projesi için iki kısa test önerisi ver." | Türkçe cevap akarak gelir | ✓ 7 Ara, çevrimdışı (3,1 sn) |
 | 2 | Kod Yardımcısı personası + takip sorusu | Önceki cevaba bağlı, kod bloğu | ☐ (#9 gerekli) |
 | 3 | Aynı soru `qwen2.5:3b` ve `gemma2:2b` ile | Cevap altında model, süre, tok/s | ☐ (#9 gerekli) |
-| 4 | PDF yükle → **Belgeleri indeksle** → "Lisans öğrencileri kaç kitabı kaç gün ödünç alabilir?" | **6 kitap, 21 gün** | ☐ |
-| 5 | **Kaynaklar** → s. 2; "Kütüphane müdürünün adı nedir?" | "Bu bilgi dokümanda bulunamadı." | ☐ |
-| 6 | Geçmişten sohbet aç, Markdown/JSON dışa aktar | Dosya iner, başlık ve mesajlar görünür | ☐ (#15 gerekli) |
+| 4 | PDF yükle → **Belgeleri indeksle** → "Lisans öğrencileri kaç kitabı kaç gün ödünç alabilir?" | **6 kitap, 21 gün** | ✓ 7 Ara, çevrimdışı (2,6 sn, kaynak s. 2) |
+| 5 | **Kaynaklar** → s. 2; "Kütüphane müdürünün adı nedir?" | "Bu bilgi dokümanda bulunamadı." | ✓ 7 Ara, çevrimdışı (2,6 sn) |
+| 6 | Geçmişten sohbet aç, Markdown/JSON dışa aktar | Dosya iner, başlık ve mesajlar görünür | ☐ (#15 merge edildi, denenecek) |
 
 ## Demo günü (başlamadan ~15 dk önce)
 
@@ -83,7 +83,8 @@ Canlı demoda bir şey ters giderse ilgili sahnenin videosuna geçilir.
 
 ## Bilinen riskler (kullanıcı testi ve deneylerden)
 
-- **#9 ve #15 merge edilmeden sahne 2, 3 ve 6 yapılamaz.** Kullanıcı testinde model seçimi arayüzde bulunamadı. Bunlar #25 ve tam provadan önce bitmeli.
+- **#9 merge edilmeden sahne 2 ve 3 yapılamaz.** Kullanıcı testinde model seçimi arayüzde bulunamadı; #25 ve tam provadan önce bitmeli. (#15 merge edildi, sahne 6 denenebilir.)
 - **Dokümanla sohbette takip sorusu çalışmıyor:** "Kaç gün?" gibi kısa sorular önceki mesajı görmediği için "bulunamadı" döner. Senaryodaki gibi **tam soruyu** sorun.
 - **Bazı belge sorularında yanlış "bulunamadı":** "Kitabı geç getirirsem ne kadar ceza öderim?" sorusunda bilgi s. 3'te olduğu hâlde model "bulunamadı" dedi. Senaryodaki kitap sınırı sorusu sorunsuz çalışıyor; soruyu değiştirmeyin.
+- **Her soruda ~2 sn gecikme (düzeltildi, #70):** Windows'ta `localhost` önce IPv6'yı denediği için her bağlantı ~2,2 sn bekliyordu; 7 Aralık provasındaki 2,6–3,1 sn'lik süreler bu yüzden. Varsayılan adres `127.0.0.1` yapıldı, ilk token 0,24 sn'ye indi. Demo makinesindeki `config.yaml` / `.env` içinde `localhost` kalmadığından emin olun.
 - **İlk istek yavaş:** model ve embedding modeli belleğe yüklenirken ilk soru 9 sn, ilk indeksleme 27 sn sürebilir → demo_kontrol.py ile ısıtın.
