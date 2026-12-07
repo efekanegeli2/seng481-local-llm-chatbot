@@ -51,4 +51,4 @@ Windows’ta gerçek Ollama ve Streamlit AppTest ile iki teknik prova tamamland�
 
 Bu düzeltme günlük ücretin bulunduğu belge sorusunu kapsıyor. Çok günlük veya çok kitaplı toplam ücret hesapları modelin çıkarımına bağlı ve [RAG değerlendirmesinde](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/23) ayrı ölçülüyor.
 
-Tüm pytest paketi **300 geçti, 1 atlandı**. Kullanıcı testi [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı.
+Rapor testlerinin bağımlılığı da kurularak tüm pytest paketi çalıştırıldı ve **323 test geçti**. Kullanıcı testi [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı.
