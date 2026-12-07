@@ -1,0 +1,7 @@
+model,temel_model,rag,cevap,dogru_getirme,dogru_kaynak,bulunamadi_dogru,bulunamadi_yanlis
+gemma2:2b · RAG açık,gemma2:2b,acik,9,1.0,0.714,1.0,0.286
+gemma2:2b · RAG kapalı,gemma2:2b,kapali,9,,,,
+llama3.2:3b · RAG açık,llama3.2:3b,acik,9,1.0,0.857,1.0,0.143
+llama3.2:3b · RAG kapalı,llama3.2:3b,kapali,9,,,,
+qwen2.5:3b · RAG açık,qwen2.5:3b,acik,9,1.0,0.714,1.0,0.143
+qwen2.5:3b · RAG kapalı,qwen2.5:3b,kapali,9,,,,
