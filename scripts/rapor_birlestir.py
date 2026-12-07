@@ -8,9 +8,9 @@ Bölüm dosyaları değiştikçe script yeniden çalıştırılır; bölüm sahi
 Birleştirirken yapılanlar:
   * Kapak ve stiller şablondan (SENG481_P02_Rapor_Sablonu.docx) alınır, Yazım Kuralları sayfası atılır.
   * Başlık seviyeleri birleştirilir ("1. Giriş" -> Başlık 1, "1.1 ..." -> Başlık 2).
-  * Her bölümün kendi kaynak ve tablo numaraları tek sıraya çevrilir (SECTIONS içindeki eşlemeler).
+  * Her bölümün kendi kaynak, tablo ve şekil numaraları tek sıraya çevrilir (SECTIONS içindeki eşlemeler).
   * Bölüm sonlarındaki kaynakça listeleri atılır; ortak Kaynakça sona tek liste olarak yazılır.
-  * Henüz yazılmamış bölümler, şablondaki yönerge metniyle yer tutucu olarak kalır.
+  * Henüz yazılmamış ya da dosyası repoya gelmemiş bölümler, yönerge metniyle yer tutucu olarak kalır.
 
 Desteklenen Markdown: başlık, paragraf, **kalın**, *italik*, `kod`, madde ve numaralı liste,
 tablo, resim (![..](yol)), "**Şekil N:** ..." / "**Tablo N:** ..." yazıları, "> " notları.
@@ -42,24 +42,29 @@ CODE_FONT = "Consolas"
 
 @dataclass
 class Section:
-    path: str | None  # None: henüz yazılmadı, yer tutucu basılır
+    path: str | None  # None ya da dosya yoksa yer tutucu basılır
     ref_map: dict[int, int] = field(default_factory=dict)  # bölümdeki [n] -> ortak numara
     table_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Tablo n -> ortak numara
+    figure_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Şekil n -> ortak numara
     placeholder: list[tuple[str, str]] = field(default_factory=list)  # (başlık, yönerge)
     owner: str = ""
 
 
 # Bölüm sırası. Yeni bir bölüm dosyası gelince burada path verilir ve eşlemeler doldurulur.
+# Ortak sıra: Tablo 1 (Bölüm 2), Tablo 2–3 ve Şekil 1–3 (Bölüm 3), Tablo 4–6 ve Şekil 4–6 (Bölüm 4).
 SECTIONS = [
     Section("bolum-1-2-giris-arkaplan.md"),  # [1]–[18] ve Tablo 1 zaten ortak sırada
     Section(
         "03-sistem-mimarisi.md",
-        # Bölüm 3'ün kendi listesi: [1] Ollama=[9], [4] Chroma=[18] (Bölüm 1–2'de var), diğerleri yeni.
+        # Tablo ve şekil numaraları dosyada zaten ortak sırada (#69). Kaynaklar bölüme özel:
+        # [1] Ollama=[9], [4] Chroma=[18] (Bölüm 1–2'de var), diğerleri yeni.
         ref_map={1: 9, 2: 19, 3: 20, 4: 18, 5: 21, 6: 22, 7: 23},
-        # Tablo 2 ve 3 dosyada zaten ortak sırada.
     ),
     Section(
-        None,
+        "04-05-deneyler-tartisma.md",  # #29; dosya main'e gelene kadar yer tutucu basılır
+        ref_map={1: 9},  # bölümün tek kaynağı Ollama
+        table_map={1: 4, 2: 5, 3: 6},
+        figure_map={1: 4, 2: 5, 3: 6},
         owner="Sorumlu: @VarnaToent0 · Issue #29",
         placeholder=[
             ("4. Deneyler ve Sonuçlar", ""),
@@ -73,15 +78,7 @@ SECTIONS = [
             ("5.2 Sınırlılıklar", "Donanım, model boyutu, Türkçe kalitesi, değerlendirme setinin büyüklüğü."),
         ],
     ),
-    Section(
-        None,
-        owner="Sorumlu: @eymenaslan-gh · Issue #32",
-        placeholder=[
-            ("6. Sonuç ve Gelecek Çalışmalar", ""),
-            ("6.1 Sonuç", "Bölüm 4 sonuçları geldikten sonra yazılacak."),
-            ("6.2 Gelecek çalışmalar", "Daha büyük modeller, persona/model seçimi, çok dilli RAG vb."),
-        ],
-    ),
+    Section("06-sonuc.md"),  # #32; kaynak numaraları doğrudan ortak sırada
 ]
 
 # Bölüm 1–2'nin listesinden sonra eklenen, Bölüm 3'te ilk kez geçen kaynaklar (yeni numaralarıyla).
@@ -108,11 +105,16 @@ ABSTRACT = (
     "cevabı kullanıcının yüklediği PDF ve TXT belgelerine dayandıran ve kaynak sayfayı gösteren bir "
     "erişimle zenginleştirilmiş üretim (RAG) hattı eklenmiştir. 8 GB belleğe sahip bir dizüstü "
     "bilgisayarda yapılan ön denemede altı açık model karşılaştırılmış ve hız ile Türkçe kalitesi "
-    "dengesi nedeniyle qwen2.5:3b varsayılan model olarak seçilmiştir."
+    "dengesi nedeniyle qwen2.5:3b varsayılan model olarak seçilmiştir. Ekran kartlı bir dizüstü "
+    "bilgisayarda 27 soruluk bir setle yapılan karşılaştırmada üç aday modelin (qwen2.5:3b, gemma2:2b, "
+    "llama3.2:3b) üretim hızı saniyede 100 token'ın üzerinde ve birbirine çok yakın çıkmış; bu donanımda "
+    "model seçimini hızdan çok cevap kalitesinin belirlediği görülmüştür. Kör puanlamada en yüksek "
+    "ortalama kalite puanını gemma2:2b almış, üç model için de en zayıf alan Türkçe dil bilgisi soruları "
+    "olmuştur."
 )
 ABSTRACT_TODO = (
-    "Bölüm 4 sonuçları gelince eklenecek: model karşılaştırmasının ana bulgusu (ör. en hızlı model ve "
-    "token/saniye), RAG'in doğruluğa etkisi ve kullanıcı testi sonucu, birer cümleyle."
+    "Teslimden önce güncellenecek: ikinci puanlayıcıdan sonra kalite sonucu ve varsayılan model kararı, "
+    "RAG değerlendirmesinin (#23) ve kullanıcı testinin (#24) ana bulgusu, birer cümleyle."
 )
 KEYWORDS = "büyük dil modeli, yerel LLM, Ollama, erişimle zenginleştirilmiş üretim (RAG), chatbot, Türkçe"
 
@@ -168,17 +170,21 @@ def suffix_for(number: int, suffix: str) -> str:
 def renumber(text: str, section: Section) -> str:
     if section.ref_map:
         text = re.sub(r"\[(\d+)\]", lambda m: f"[{section.ref_map.get(int(m.group(1)), int(m.group(1)))}]", text)
-    if section.table_map:
-        def table(m):
-            new = section.table_map.get(int(m.group(1)), int(m.group(1)))
-            return f"Tablo {new}" + (f"'{suffix_for(new, m.group(2))}" if m.group(2) else "")
-        text = re.sub(r"Tablo (\d+)(?:'([a-zçğıöşü]+))?", table, text)
+    for label, mapping in (("Tablo", section.table_map), ("Şekil", section.figure_map)):
+        if not mapping:
+            continue
+
+        def change(m, label=label, mapping=mapping):
+            new = mapping.get(int(m.group(1)), int(m.group(1)))
+            return f"{label} {new}" + (f"'{suffix_for(new, m.group(2))}" if m.group(2) else "")
+
+        text = re.sub(rf"{label} (\d+)(?:'([a-zçğıöşü]+))?", change, text)
     return text
 
 
 def read_references(path: Path) -> dict[int, str]:
     lines = path.read_text(encoding="utf-8").splitlines()
-    start = next(i for i, l in enumerate(lines) if REF_HEADING.match(l))
+    start = next((i for i, l in enumerate(lines) if REF_HEADING.match(l)), len(lines))
     refs = {}
     for line in lines[start:]:
         if m := re.match(r"^\[(\d+)\]\s+(.+)$", line.strip()):
@@ -383,7 +389,10 @@ def build(output: Path = OUTPUT) -> list[str]:
 
     references: dict[int, str] = {}
     for section in SECTIONS:
-        if section.path is None:
+        path = RAPOR / section.path if section.path else None
+        if path is None or not path.is_file():
+            if path is not None:
+                warnings.append(f"Bölüm dosyası henüz yok, yer tutucu basıldı: {section.path}")
             for heading, guide in section.placeholder:
                 level = 2 if SUB_HEADING.match(heading) else 1
                 doc.add_paragraph(heading, style=f"Heading {level}")
@@ -393,7 +402,6 @@ def build(output: Path = OUTPUT) -> list[str]:
                     doc.add_paragraph(f"[{guide}]", style="Yonerge")
             page_break(doc)
             continue
-        path = RAPOR / section.path
         if not section.ref_map:
             references.update(read_references(path))
         lines = [renumber(l, section) for l in section_lines(path)]
