@@ -50,8 +50,8 @@ Taslak, `feature/29-rapor-deneyler` dalındaki `04-05-deneyler-tartisma.md` dosy
 - [ ] **Terim birliği:** 4.4'te "gerçek embedding modeliyle" geçiyor; Bölüm 2–3'te "gömme modeli"
   kullanılıyor.
 - [ ] **`[BEKLİYOR: …]` yerleri:** ikinci puanlayıcı (4.1, 4.3, 5.1, 5.2), RAG değerlendirmesi (4.4,
-  5.1) ve kullanıcı testi (4.5). Bölüm 6 ve özet de bu sonuçlara göre güncellenecek.
-- [ ] **4.5 Kullanıcı testi:** [Kaynak metindeki](../kullanici-testi.md#45-kullanıcı-testi) dört pilot dışı yanıtın özeti ve ilk token ölçüm koşulları rapora aktarılabilir. Beşinci ekip dışı yanıt geldiğinde dağılımlar güncellenir.
+  5.1). Bölüm 6 ve özet de bu sonuçlara göre güncellenecek.
+- [ ] **4.5 Kullanıcı testi:** Tamamlanan #24 kapsamındaki dört pilot dışı yanıtın özetini ve ilk token ölçüm koşullarını rapora aktar. [Kaynak metin](../kullanici-testi.md#45-kullanıcı-testi)
 - [ ] **Varsayılan model:** 5.1'deki karar (gemma2:2b mi, qwen2.5:3b'nin gerekçesi mi) Bölüm 2.4,
   Bölüm 3, özet ve Bölüm 6 ile aynı olmalı; karar verilince hepsi birlikte güncellenmeli.
 

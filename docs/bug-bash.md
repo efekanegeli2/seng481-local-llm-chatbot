@@ -35,6 +35,6 @@ $pytestDizini = Join-Path (Get-Location) ("data/pytest-" + [guid]::NewGuid().ToS
 
 ## Açık doğrulamalar
 
-- [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) için ekip dışından bir ek yanıt gerekiyor. Formdaki beş yanıttan biri ekip içi pilot.
+- [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı. Dört pilot dışı yanıtın [özeti](kullanici-testi.md#45-kullanıcı-testi) ve bu testten açılan iki hata kaydı hazır.
 - #70 birleşti. Demo makinesinde model bellekteyken ilk token süresi tekrar ölçülecek. Yerel ayarlarda `localhost` yazıyorsa adres farkı ölçümde kayda geçirilecek.
 - #11 ve #15 birleşti. Tam demo provasında geçmiş ve dışa aktarma kontrol edilebilir. Persona ve model seçimi sahneleri #9’a bağlı.
