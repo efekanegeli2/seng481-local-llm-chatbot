@@ -3,7 +3,7 @@
 Slaytlar 3, 7, 10, 11 ve demo adım 5 ([`akis.md`](akis.md)). Her slayt için **slayta yazılacak** metin ve **konuşmacı notu** var.
 Bu dosya `.pptx`'e aktarılacak; `.pptx` birden fazla dalda değiştirilirse git birleştiremez, aktarmayı tek kişi yapmalı.
 
-> ⏳ işaretli yerler sonuç bekliyor: #22'nin ikinci puanlayıcısı, #23'ün kör puanlaması (Google Form) ve varsayılan model kararı.
+> #23 sonuçları eklendi (PR #84). ⏳ işaretli yerler bekliyor: varsayılan model kararı. Sunumun .pptx hâli PR #82'de (Burkay).
 
 ---
 
@@ -43,28 +43,32 @@ Bu dosya `.pptx`'e aktarılacak; `.pptx` birden fazla dalda değiştirilirse git
 
 ## Slayt 10 · Sonuçlar: kalite ve RAG etkisi (0:30)
 
-**Sol (model kalitesi):** [`docs/figures/kalite_kategori.png`](../figures/kalite_kategori.png) (#22).
-> ⏳ Şu an tek puanlayıcı var; ikinci puanlama gelince `analiz.py rapor` ile grafik yeniden üretilir.
+**Sol (model kalitesi, #22):** [`docs/figures/kalite_kategori.png`](../figures/kalite_kategori.png). Ortalama kalite (1–5): gemma2:2b 3,60 · qwen2.5:3b 3,28 · llama3.2:3b 2,94.
+> Repoda #22 için **tek puanlayıcı** var (`ozet.csv`: `puanlayan=1`). İkinci değerlendirmenin verisi commit'lenmedikçe slaytta "iki değerlendirme" denmemeli (PR #82'de Nisa'nın 1. maddesi).
 
-**Sağ tablo (doküman soruları, #23).** Şablondaki satırlar:
+**Sağ tablo (doküman soruları, #23).** Kaynak: `eval/results/rag_ozet.csv`, `docs/figures/rag.png` (PR #84). 3 model × 9 soru, 2 puanlayıcı (kör).
 
 | Ölçüt | RAG kapalı | RAG açık |
 |---|---|---|
-| Doğru cevap oranı | ⏳ | ⏳ |
+| Doğru cevap oranı | %0–11 | **%67–89** |
 | Doğru kaynak sayfa | — (doküman yok) | %71–86 |
-| Uydurma cevap sayısı | ⏳ | ⏳ |
+| Uydurma (halüsinasyon) oranı | %44–100 | **%0–11** |
 
-Puanlamasız, şimdiden kesin olanlar (`eval/results/rag_ozet.csv`, 3 model × 9 soru):
-- Doğru sayfalar **her soruda** getirilen 4 parçanın içinde (7/7, üç modelde de)
-- Cevabı olmayan 2 soruda üç model de **"bulunamadı"** dedi (2/2)
-- Ama cevabı olan sorularda da %14–29 "bulunamadı" (hesap ve iki sayfa gerektiren sorular)
+Şablondaki "Uydurma cevap sayısı" satırı orana çevrildi. İstenirse tablo yerine `docs/figures/rag.png` konabilir.
+
+Tablonun altına not olarak (küçük yazı):
+- RAG kapalıyken hiçbir model dokümana özgü bir soruyu doğru cevaplamadı (%11'ler "bilmiyorum" cevaplarından).
+- RAG açıkken doğru sayfa her soruda getirildi (7/7). Ana hata: cevap varken "bulunamadı" (%14–29).
 
 **DOLDURULACAK kutuları:**
-- Halüsinasyon örneği: ⏳ kör puanlama bitince `rag_halusinasyon.csv`'den seçilecek (puanlayanları etkilememek için şimdi seçilmedi).
-- Ana mesaj: ⏳ "RAG uydurmayı …'den …'e düşürdü; varsayılan model …" Sonuçlar ve model kararı gelince yazılır.
+- **Halüsinasyon örneği** (llama3.2:3b, `rag_halusinasyon.csv`):
+  - Soru: "Selvi Kütüphanesi'nin müdürü kimdir?" (dokümanda yok)
+  - RAG kapalı: "Selvi Kütüphanesi'nin müdürü, Selim I. Sultan'dan sonra Selanik'te bulunan…" ❌
+  - RAG açık: "Bu bilgi dokümanda bulunamadı." ✅
+- **Ana mesaj:** "RAG ile doğru cevap %0–11'den %67–89'a çıktı, uydurma neredeyse kayboldu."
 
-**Konuşmacı notu** (taslak, ~60 kelime):
-> "Önce modeller: Türkçe, kod, mantık ve genel sorularda … [⏳ #22]. Sonra RAG'ın etkisi: aynı dokuz doküman sorusunu RAG kapalı ve açık sorduk. Kapalıyken modeller … [⏳ #23]. Açıkken doğru sayfa her soruda bulundu ve dokümanda olmayan bilgide modeller uydurmak yerine 'bulunamadı' dedi. Zayıf nokta: hesap gerektiren ya da iki sayfayı birleştiren sorularda bazen cevap varken de 'bulunamadı' diyor."
+**Konuşmacı notu** (~70 kelime):
+> "Önce modeller: ilk puanlamada ortalama kalitede gemma2:2b 3,60 ile önde, qwen 3,28, llama 2,94. Sonra RAG'ın etkisi: aynı dokuz doküman sorusunu RAG kapalı ve açık sorduk, iki kişi kör puanladı. Kapalıyken modeller dokümanı bilmediği için çoğunlukla uydurdu; örneğin kütüphane müdürü için tarihi bir isim uydurdu. Açıkken doğru cevap yüzde 67 ile 89 arasına çıktı ve uydurma neredeyse sıfıra indi. Zayıf nokta: hesap ya da iki sayfa gerektiren sorularda cevap varken 'bulunamadı' diyebiliyor."
 
 ---
 
@@ -72,8 +76,7 @@ Puanlamasız, şimdiden kesin olanlar (`eval/results/rag_ozet.csv`, 3 model × 9
 
 **Sınırlılıklar** (şablondaki metnin yerine):
 - Küçük modeller hesapta ve Türkçede zayıf; dil karışıyor (#22, #24)
-- Hesap ya da iki sayfa gerektiren doküman sorularında yanlışlıkla "bulunamadı" (#23)
-- Belge sohbetinde takip soruları önceki soruya bağlanmıyor (#76)
+- Hesap ya da iki sayfa gerektiren doküman sorularında yanlışlıkla "bulunamadı" (%14–29, #23)
 - Hız donanıma bağlı; varsayılan modelin lisansı ticari kullanıma kapalı
 
 **Gelecek çalışma** (Bölüm 6.2 ile aynı):
