@@ -3,7 +3,7 @@
 Slaytlar 3, 7, 10, 11 ve demo adım 5 ([`akis.md`](akis.md)). Her slayt için **slayta yazılacak** metin ve **konuşmacı notu** var.
 Bu dosya `.pptx`'e aktarılacak; `.pptx` birden fazla dalda değiştirilirse git birleştiremez, aktarmayı tek kişi yapmalı.
 
-> #23 sonuçları eklendi (PR #84). ⏳ işaretli yerler bekliyor: varsayılan model kararı. Sunumun .pptx hâli PR #82'de (Burkay).
+> #23 sonuçları (PR #84) ve varsayılan model kararı (PR #85) eklendi. Sunumun .pptx hâli PR #82'de (Burkay).
 
 ---
 
@@ -23,7 +23,7 @@ Bu dosya `.pptx`'e aktarılacak; `.pptx` birden fazla dalda değiştirilirse git
 - 6 model denendi; 7B'ler 8 GB'ye sığmadı (~8 token/sn), Phi-3 Türkçede tekrar döngüsüne girdi
 - qwen2.5:3b: tamamen GPU'da, 32K bağlam, en geniş çok dilli eğitim
 
-> ⏳ #22'de tek puanlayıcıyla gemma2:2b kalitede önde (3,60 – qwen 3,28). Ekip varsayılanı değiştirirse "(varsayılan)" etiketi ve gerekçe güncellenir.
+> Varsayılan qwen2.5:3b olarak kaldı (PR #85): Türkçe dil, kod ve belgeye dayalı sorularda önde. gemma2:2b ortalama kalitede önde (3,60 – 3,28, tek puanlayıcı), mantık ve genel bilgide daha iyi.
 
 **Konuşmacı notu** (~60 kelime):
 > "Altı açık kaynak modeli 8 GB RAM'li bir dizüstünde denedik. 7 milyarlık modeller belleğe sığmadı ve saniyede 8 token'a düştü; Phi-3 Türkçede aynı cümleyi tekrarlayıp durdu. Elimizde üç küçük model kaldı. Varsayılan olarak qwen2.5:3b'yi seçtik: tamamen ekran kartında çalışıyor, 32 bin token bağlamı var ve çok dilli eğitimi en geniş olan model. Diğer ikisi uygulamadan seçilebiliyor."
