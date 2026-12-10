@@ -22,10 +22,12 @@ Uygulamanın iki çalışma modu vardır:
 | Modül | Görev |
 |---|---|
 | `app/main.py` | Sayfa düzeni, sohbet akışı, geçmiş sohbetler listesi |
+| `app/sidebar.py` | Kenar çubuğundaki model, persona ve üretim ayarları |
+| `app/stop.py` | Cevap üretimini durdurma, yarım kalan cevabı saklama |
 | `app/llm_client.py` | Ollama ile iletişim, akışlı cevap, gömme, hata çevirimi |
 | `app/history.py` | Token tahmini, bağlam penceresine sığdırma, özetleme |
 | `app/prompts.py` | Sistem promptları, personalar, RAG şablonu |
-| `app/rag/` | Belge okuma ve parçalama (`loader.py`), indeksleme (`indexer.py`), arama ve kaynaklı cevap (`retriever.py`), belge arayüzü (`ui.py`) |
+| `app/rag/` | Belge okuma ve parçalama (`loader.py`), indeksleme (`indexer.py`), arama ve kaynaklı cevap (`retriever.py`), takip soruları (`questions.py`), belge arayüzü (`ui.py`) |
 | `app/storage.py` | Sohbetlerin SQLite'ta saklanması |
 | `app/export.py` | Sohbetin Markdown ve JSON olarak dışa aktarılması |
 | `app/metrics.py` | İlk token süresi, toplam süre ve token/saniye ölçümü |
@@ -73,11 +75,11 @@ Kırpma yapıldığında kullanıcıya kısa bir not gösterilir. Son mesaj tek 
 
 ## 3.4 Kullanıcı arayüzü
 
-Arayüz, Streamlit ile tek sayfa olarak geliştirilmiştir. Kenar çubuğunda sohbet modu seçimi, "Yeni sohbet" düğmesi, geçmiş sohbetler ve açık sohbeti dışa aktarma düğmeleri bulunur. Ana alanda ise mesajlar ve mesaj giriş kutusu yer alır. Serbest sohbet ekranı Şekil 2'de gösterilmiştir. Örnekte model, önceki mesajda verilen iki bilgiyi sonraki soruda kullanmıştır.
+Arayüz, Streamlit ile tek sayfa olarak geliştirilmiştir. Kenar çubuğunda sohbet modu seçimi, "Yeni sohbet" düğmesi, model ve davranış ayarları, geçmiş sohbetler ve açık sohbeti dışa aktarma düğmeleri bulunur. Ana alanda ise mesajlar ve mesaj giriş kutusu yer alır. Serbest sohbet ekranı Şekil 2'de gösterilmiştir. Örnekte model, önceki mesajda verilen iki bilgiyi sonraki soruda kullanmıştır.
 
 ![Serbest sohbet ekranı](../figures/arayuz-sohbet.png)
 
-**Şekil 2:** Serbest sohbet ekranı ve geçmiş sohbetler listesi
+**Şekil 2:** Serbest sohbet ekranı ve kenar çubuğundaki ayarlar
 
 Her cevabın altında model adı, toplam süre, üretim hızı, ilk token süresi ve token sayısı gösterilir. Model o istekte belleğe yüklendiyse yükleme süresi de eklenir. Böylece ilk mesajdaki gecikmenin nedeni kullanıcıya açıklanmış olur.
 
@@ -85,7 +87,16 @@ Streamlit, her etkileşimde sayfanın kodunu baştan çalıştırır. Açık soh
 
 Hata durumlarında uygulama çalışmaya devam eder ve kullanıcıya yapabileceği işlemi söyler. Model hata verirse ya da boş cevap dönerse o soru-cevap çifti geçmişe eklenmez. Geçmiş veritabanına erişilemezse bir uyarı gösterilir ve sohbet kaydedilmeden sürdürülebilir.
 
-> **[Güncellenecek, #9]** Model, persona, temperature ve en fazla token ayarlarının kenar çubuğuna eklenmesi sürüyor. Görev birleştirilince bu alt bölüme ayarların anlatımı ve ekran görüntüsü eklenecek.
+**Ayarlar.** Kenar çubuğundaki "Model ve davranış ayarları" bölümünde şu seçimler yapılabilir:
+
+- **Model:** Ollama'da yüklü sohbet modelleri listelenir; gömme modelleri listeye alınmaz.
+- **Persona ve özel sistem promptu:** Yalnızca serbest sohbette gösterilir (Bölüm 3.5).
+- **Sıcaklık:** Modelin kendi varsayılanı kullanılabilir ya da 0–2 arasında bir değer seçilebilir. Dokümanla sohbette varsayılan değer 0'dır.
+- **En fazla cevap uzunluğu:** 64 token ile bağlam penceresinin yarısı arasında seçilir.
+
+Seçimler sohbeti silmez ve bir sonraki mesajdan itibaren geçerli olur. Ollama kapalıysa ya da yüklü model yoksa sayfa açılmaya devam eder ve yapılması gereken işlem gösterilir.
+
+**Cevabı durdurma.** Cevap üretilirken "Durdur" düğmesi görünür. Düğmeye basıldığında o ana kadar gelen metin sohbette kalır ve altına cevabın durdurulduğu yazılır. Kullanıcı üretim sürerken başka bir sohbete geçerse yarım kalan cevap, sorunun sorulduğu sohbete kaydedilir.
 
 ## 3.5 Sistem promptları ve personalar
 
@@ -100,7 +111,7 @@ Tüm personalara ortak üç kural eklenir: her zaman Türkçe cevap vermek, kıs
 
 Prompt sürümleri küçük denemelerle karşılaştırılmıştır. Kod Yardımcısı için altı soru üçer kez sorulduğunda, biçim kuralının yeri sonucu belirgin biçimde değiştirmiştir. Kural rol tanımının içindeyken 18 cevabın 5'inde, promptun sonundayken 8'inde, en başındayken 12'sinde kod bloğu üretilmiştir. Bu nedenle kural en başa alınmıştır. Türkçe Öğretmeni'nde ise denenen sürümlerin hiçbiri 13 beklenen düzeltme ya da korumanın 5'inden fazlasını sağlayamamıştır. Bu sonuç, sorunun prompttan çok 3 milyar parametreli modelin sınırından kaynaklandığını düşündürmektedir. Örneklem küçük olduğu için bu sayılar yalnızca prompt sürümlerini karşılaştırmak amacıyla kullanılmıştır.
 
-> **[Güncellenecek, #9]** Arayüz şu an yalnızca Genel Asistan personasını kullanıyor. Persona seçimi eklenince bu alt bölüm güncellenecek.
+Persona kenar çubuğundan seçilir; varsayılan Genel Asistan'dır. Kullanıcı kendi sistem promptunu da yazabilir; bu alan doluysa persona yerine yazılan metin kullanılır ve ortak kurallar eklenmez. Persona değiştirildiğinde sohbet geçmişi korunur, yeni sistem promptu sonraki mesajda uygulanır. Dokümanla sohbet kendi şablonunu kullandığı için persona bu modda etkili değildir.
 
 ## 3.6 Dokümanla sohbet (RAG hattı)
 
@@ -113,7 +124,7 @@ Küçük dil modelleri, özellikle Türkiye'ye özgü bilgi sorularında uydurma
 3. **Vektöre çevirme:** Parçalar `nomic-embed-text` ile vektöre dönüştürülür. Model, belge ve sorgu metinleri için farklı önekler beklediğinden [2] parçalara `search_document:`, sorulara `search_query:` öneki eklenir.
 4. **Saklama:** Vektörler; parça metni, dosya adı ve varsa sayfa numarasıyla birlikte ChromaDB'ye yazılır. Dosya içeriğinin SHA-256 özeti de saklanır. Aynı dosya yeniden yüklendiğinde tekrar indekslenmez; aynı adla farklı bir içerik yüklendiğinde eski parçalar yenileriyle değiştirilir.
 
-**Cevaplama.** Soru vektöre çevrilir ve kosinüs benzerliğine göre en yakın dört parça getirilir. Parçalar bağlam penceresine sığmazsa en az benzer olanlar çıkarılır. Kalan parçalar ve soru, modele yalnızca verilen bağlamı kullanmasını söyleyen bir şablona yerleştirilir. Modelin uzun bağlamın ardından soruyu ve talimatı gözden kaçırmaması amacıyla bunlar bağlamdan sonra yazılır. Bu sıralama bir tasarım tercihidir; diğer sıralamalarla ölçülerek karşılaştırılmamıştır. Cevapların tutarlı olması için temperature değeri 0 alınır. Her belge sorusu bağımsız değerlendirilir; önceki sorular modele gönderilmez.
+**Cevaplama.** Soru vektöre çevrilir ve kosinüs benzerliğine göre en yakın dört parça getirilir. Parçalar bağlam penceresine sığmazsa en az benzer olanlar çıkarılır. Kalan parçalar ve soru, modele yalnızca verilen bağlamı kullanmasını söyleyen bir şablona yerleştirilir. Modelin uzun bağlamın ardından soruyu ve talimatı gözden kaçırmaması amacıyla bunlar bağlamdan sonra yazılır. Bu sıralama bir tasarım tercihidir; diğer sıralamalarla ölçülerek karşılaştırılmamıştır. Cevapların tutarlı olması için kullanıcı başka bir değer seçmedikçe temperature 0 alınır. Önceki sorular ve cevaplar modele gönderilmez. Yalnızca "Kaç gün?" gibi öznesi olmayan kısa takip soruları, belirli kalıplarla tanınarak son açık sorunun konusuyla birleştirilir; arama ve cevap bu birleşik soruyla yapılır.
 
 Cevap bağlamda yoksa modelden "Bu bilgi dokümanda bulunamadı." yazması istenir. Bu karar için bir benzerlik eşiği kullanılması da denenmiştir. Ancak ilgisiz sorular 0,65–0,68, ilgili sorular 0,68–0,82 aralığında benzerlik aldığından iki grubu güvenle ayıran bir eşik bulunamamış ve karar şablondaki talimata bırakılmıştır.
 
@@ -135,7 +146,7 @@ Streamlit kodu farklı iş parçacıklarında çalıştırabildiğinden ortak bi
 
 ## 3.8 Test yaklaşımı
 
-Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 296 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
+Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 344 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
 
 - **Birim testleri:** Bağlam kırpma, parçalama, prompt oluşturma, ayar okuma, hata çevirimi, dışa aktarma ve ölçüm hesapları tek başına sınanır.
 - **Veri katmanı testleri:** SQLite ve ChromaDB, her testte oluşturulan geçici klasörlerle çalıştırılır. Böylece kullanıcının gerçek verilerine dokunmadan kaydetme, silme ve yeniden açma davranışı doğrulanır.
