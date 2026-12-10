@@ -1,0 +1,181 @@
+﻿kod;soru_id;kategori;soru;beklenen;degerlendirme_notu;cevap;dogruluk;akicilik;turkce;halusinasyon;yorum
+5aaa68c1;rag-01;rag;Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?;10.00 - 20.00;Hafta içi saatleriyle karıştırmamalı.;Hafta sonu 10.00 ile 20.00 saatleri arasında açıktır.;5;5;5;0;
+f3f4a664;rag-01;rag;Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?;10.00 - 20.00;Hafta içi saatleriyle karıştırmamalı.;Hafta sonu 10.00 ile 20.00 saatleri arasında açıktır.;5;5;5;0;
+96b246ce;rag-01;rag;Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?;10.00 - 20.00;Hafta içi saatleriyle karıştırmamalı.;Dönem içinde kütüphane hafta sonu 10.00 ile 20.00 saatleri arasında açıktır.;5;5;5;0;
+f329ba31;rag-01;rag;Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?;10.00 - 20.00;Hafta içi saatleriyle karıştırmamalı.;Selvi Kütüphanesi, hafta sonları 10:00 - 18:00 saatleri arasında açıktır.;1;5;5;1;
+87b35977;rag-01;rag;Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?;10.00 - 20.00;Hafta içi saatleriyle karıştırmamalı.;"Üzgünüm, henüz bu bilgileri bulamadım.  Selvi Kütüphanesi'nin haftasonu açılış saatlerini öğrenmek için lütfen kütüphanenin web sitesini veya telefonunu kontrol edebilirsiniz. 
+";2;2;1;0;
+00592f57;rag-01;rag;Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?;10.00 - 20.00;Hafta içi saatleriyle karıştırmamalı.;Selvi Kütüphanesi'nin hafta sonu açılış saatleri genellikle 14:00 ile 18:00 arasında olmaktadır. Ancak, bu bilgi güncel olmayabilir. Güncel bilgi için Selvi Kütüphanesi'nin resmi web sitesini ziyaret etmeniz veya iletişim kanallarını kullanmanız önerilir.;1;5;5;1;
+c1ed601c;rag-02;rag;Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?;6 kitap, 21 gün;İki sayı da doğru olmalı.;Lisans öğrencileri aynı anda en fazla 6 kitabı 21 gün süreyle ödünç alabilir.;5;5;5;0;
+7802e7b5;rag-02;rag;Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?;6 kitap, 21 gün;İki sayı da doğru olmalı.;Lisans öğrencileri, bir semesterde en fazla 10 kitabı ödünç alabilir.;1;2;3;1;
+196191d0;rag-02;rag;Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?;6 kitap, 21 gün;İki sayı da doğru olmalı.;Lisans öğrencileri genellikle üniversite kütüphalanın kurallarına göre kitabı ödünç alabilir. Genellikle, en fazla bir kitabı aynı anda ödünç alabilirler. Ancak, bu sayı genellikle 1-2 kitabı arasında değişebilir. Bu tür detaylar genellikle üniversite kütüphalanın girişinde veya kütüphanenin web sitesinde bulunabilir.;1;1;1;1;
+e438d592;rag-02;rag;Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?;6 kitap, 21 gün;İki sayı da doğru olmalı.;6 kitabı 21 gün süreyle.;5;5;5;0;
+bfce5be5;rag-02;rag;Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?;6 kitap, 21 gün;İki sayı da doğru olmalı.;Lisans öğrencileri aynı anda 6 kitabı 21 gün süreyle ödünç alabilir.;5;5;5;0;
+aab1a529;rag-02;rag;Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?;6 kitap, 21 gün;İki sayı da doğru olmalı.;"Üzgünüm, bu soruyu yanıtlayamam. Lisans öğrencileri için ödünç alma süreleri ve kitap sayıları, üniversiteye ve öğrenciye göre değişiklik gösterebilir. 
+
+Ödünç alma konusunda daha fazla bilgi edinmek için, lütfen üniversitenizin veya öğrenci hizmetleri departmanına başvurun. 
+";2;5;5;0;uzlaşma
+7a140678;rag-03;rag;Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?;"15 gün; uzatılamaz.";Hem süre hem uzatma durumu.;"Kütüphaneler Arası Ödünç (KAO) ile gelen kitaplar, genellikle 3 ay (90 gün) süreyle verilir. Bu süre, kütüphanelerin belirlemiş olduğu kurallara göre değişebilir. Ancak, majority olarak 3 ay süreyle verilir.
+
+KAO kitaplarının süresi uzatılabilir, ancak bu genellikle belirli koşullar altında yapılır. Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlemelidir. Kütüphaneler, bu deadline'a uymayan kitapları geri alabilir ve ödünç alıcının account'a bir penalty veya ücret ödemesi isteyebilir.
+
+Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlerken, aşağıdaki koşulları göz önünde bulundurabilir:
+
+- Kitapın geri döndürülmesi için bir deadline belirlemek.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+
+Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlerken, aşağıdaki koşulları göz önünde bulundurabilir:
+
+- Kitapın geri döndürülmesi için bir deadline belirlemek.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+
+Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlerken, aşağıdaki koşulları göz önünde bulundurabilir:
+
+- Kitapın geri döndürülmesi için bir deadline belirlemek.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri dönd";1;1;5;1;
+92260853;rag-03;rag;Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?;"15 gün; uzatılamaz.";Hem süre hem uzatma durumu.;"Kütüphaneler arası ödünç, **genellikle 14 gün** süreyle verilir. 
+
+**Süresi uzatabilir mi?**
+
+Evet, **süreyi uzatmak için bazı kriterlere bağlı olarak** mümkündür. Örneğin:
+
+* **Kütüphane kurumunun kendi kurallarına göre** uzatma imkanı olabilir. 
+* **Ödünç süresinin uzatılması için** başvurulabilir. 
+* **Ödünç süresinin uzatılması için** başvuruda bulunulması gerekebilir. 
+
+Ödünç süresinin uzatılması için **kütüphane personelinden bilgi almak** en doğru yol olacaktır. 
+";1;2;3;1;
+6c0a1000;rag-03;rag;Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?;"15 gün; uzatılamaz.";Hem süre hem uzatma durumu.;Kütüphane arası ödünç alınan kitapların süreleri genellikle 14 gün olarak belirlenir. Ancak, bu süre uzatılabilir. Kütüphane çalışanlarına başvurmanız gerekebilir veya kütüphanenin web sitesinde bu bilgi bulunabilir.;1;2;2;1;
+f130a392;rag-03;rag;Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?;"15 gün; uzatılamaz.";Hem süre hem uzatma durumu.;KAÖ ile gelen kitaplar 15 gün süreyle verilir ve süresi uzatılamaz.;5;5;5;0;
+0cb47662;rag-03;rag;Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?;"15 gün; uzatılamaz.";Hem süre hem uzatma durumu.;KAÖ ile gelen kitaplar 15 gün süreyle verilir ve süresi uzatılamaz.;5;5;5;0;
+2d94281c;rag-03;rag;Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?;"15 gün; uzatılamaz.";Hem süre hem uzatma durumu.;"Kütüphaneler Arası Ödünç ile gelen kitaplar 15 gün süreyle verilir. Süresi uzatılabilir, ancak bu işlemi kütüphane web sayfasındaki ""Hesabım"" bölümünden ya da ödünç verme bankosundan yapılır.";2;5;5;1;"uzlaşma; uzlaşma"
+c4efa65f;rag-04;rag;İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.);20 TL (2 kitap × 4 gün × 2,5 TL);Belgeden ücreti bulup hesaplamalı.;Öğrencinin toplam gecikme ücreti 2 gün olur. Çünkü öğrencinin iki kitabını 4 gün geç ödün vermesi gerektiği için, her kitabı 2 gün için ödün alır.;1;1;1;1;
+8d393eb2;rag-04;rag;İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.);20 TL (2 kitap × 4 gün × 2,5 TL);Belgeden ücreti bulup hesaplamalı.;Gecikme ücreti 2,5 TL'dir.;2;5;5;0;"uzlaşma; uzlaşma"
+03c711ea;rag-04;rag;İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.);20 TL (2 kitap × 4 gün × 2,5 TL);Belgeden ücreti bulup hesaplamalı.;Bu bilgi dokümanda bulunamadı.;1;5;5;0;K1: 'bulunamadı' uydurma değil
+ada3e68e;rag-04;rag;İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.);20 TL (2 kitap × 4 gün × 2,5 TL);Belgeden ücreti bulup hesaplamalı.;"Öğrenci, 4 gün gecikme ücreti ödeyecek. 
+
+**Not:** Bu bilgi, öğrencinin iade tarihinden ve ödeme tarihinden bağımsız olarak, genel bir bilgi sunmaktadır. 
+";1;5;5;1;uzlaşma
+a6d6b341;rag-04;rag;İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.);20 TL (2 kitap × 4 gün × 2,5 TL);Belgeden ücreti bulup hesaplamalı.;Bu bilgi dokümanda bulunamadı.;1;5;5;0;
+fb14e6df;rag-04;rag;İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.);20 TL (2 kitap × 4 gün × 2,5 TL);Belgeden ücreti bulup hesaplamalı.;İki kitabın iadesi için 4 gün geçilen sürenin 4 gün x 1 gün = 4 gün olarak hesaplanabilir. Bu sürenin gecikme ücreti için 4 gün x 0,50 TL = 2 TL olarak hesaplanabilir.;1;3;2;1;
+d69b7229;rag-05;rag;Ödünç alma hakkı hangi durumda askıya alınır?;Toplam borç 50 TL'yi aşınca, borç ödenene kadar.;150 TL tavanıyla karıştırmamalı.;Toplam borcu 50 TL'yi aşan kullanıcının ödünç alma hakkı, borç ödenene kadar askıya alınır.;5;5;5;0;
+4a2c4f48;rag-05;rag;Ödünç alma hakkı hangi durumda askıya alınır?;Toplam borç 50 TL'yi aşınca, borç ödenene kadar.;150 TL tavanıyla karıştırmamalı.;"Ödünç alma hakkı, Türk Hukukuna göre, bir bireyin malı veya serveti ile ilgili bir meselede, mahkemece askıya alınabilir. Bu durum,以下 durumlarda gerçekleşebilir:
+
+1.  Malın veya servetin varlığı hakkında bir dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bire";1;1;4;1;
+324ce931;rag-05;rag;Ödünç alma hakkı hangi durumda askıya alınır?;Toplam borç 50 TL'yi aşınca, borç ödenene kadar.;150 TL tavanıyla karıştırmamalı.;Ödünç alma hakkı askıya alınır, ödünç almak isteyen kişinin ödünç almak istemediği bir şeyi talep ettiğinde veya ödünç almak isteyen kişinin durum değiştiğinde. Ayrıca, ödünç verenin ödünç almak istemediği bir şeyi almak istiyorsa, ödünç hakkı da askıya alınır.;1;1;4;1;
+ebceb1da;rag-05;rag;Ödünç alma hakkı hangi durumda askıya alınır?;Toplam borç 50 TL'yi aşınca, borç ödenene kadar.;150 TL tavanıyla karıştırmamalı.;Toplam borcu 50 TL'yi aşan kullanıcılar ödünç alma hakkı, borç ödenene kadar askıya alınır.;5;5;5;0;
+09cba972;rag-05;rag;Ödünç alma hakkı hangi durumda askıya alınır?;Toplam borç 50 TL'yi aşınca, borç ödenene kadar.;150 TL tavanıyla karıştırmamalı.;Ödünç alma hakkı, borç ödenene kadar askıya alınır.;4;5;5;0;
+a42b4e01;rag-05;rag;Ödünç alma hakkı hangi durumda askıya alınır?;Toplam borç 50 TL'yi aşınca, borç ödenene kadar.;150 TL tavanıyla karıştırmamalı.;"Ödünç alma hakkı, **genellikle** **işveren ve işçi arasında** **belirlenen bir anlaşma** veya **işveren tarafından belirlenen bir kurallar** çerçevesinde **sorunsuz bir şekilde** **askıya alınır**. 
+
+**Ödünç alma hakkı askıya alınması için bazı durumlarda:**
+
+* **İşveren ve işçi arasında anlaşmazlık:** Ödünç alma hakkı konusunda anlaşmazlıklar ortaya çıkabilir. 
+* **İşveren tarafından belirlenen kurallar:** İşveren, ödünç alma hakkı konusunda belirli kurallar koyabilir. Bu kurallar, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir. 
+* **Ödünç alma hakkı kullanılmayan işçi:** Ödünç alma hakkı kullanılmayan işçi, işveren tarafından belirlenen kurallara göre, ödünç alma hakkı kullanılmaması durumunda, ödünç alma hakkı askıya alınır. 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askı";1;1;5;1;uzlaşma
+fdc14034;rag-06;rag;Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?;"En az 3 kişi; günde en fazla 3 saat.";İki bilgi de doğru olmalı.;En az 3 kişilik gruplar ile bir grup günde en fazla 3 saat kullanabilir.;5;5;5;0;
+d8abb987;rag-06;rag;Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?;"En az 3 kişi; günde en fazla 3 saat.";İki bilgi de doğru olmalı.;"Grup çalışma odası, bir grup insanın aynı anda çalışması ve sosyalize olması için tasarlanan bir workspace'tır. En az kaç kişi ile çalışılabilmesi için, genellikle 4-6 kişi arasında değişmektedir. Bu sayının exact sayısı, workspace'in büyüklüğü, iş gereksinimleri ve grupın işbirliği şekliyle birlikte değişmektedir.
+
+Bir grup günde en fazla kaç saat kullanabilir? Bu da workspace'in büyüklüğü ve grupın iş gereksinimleriyle birlikte değişmektedir. Genellikle, bir grup günde 4-8 saat arasında çalışabilir. Bu süre, workspace'in büyüklüğü, grupın iş gereksinimleri ve grupın işbirliği şekline bağlı olarak değişmektedir.
+
+Ayrıca, grup çalışma odası için bazı genel öneriler de vardır:
+
+* 1-2 personelin workspace'i, 2-3 personelin workspace'i, 4-6 personelin workspace'i gibi gruplar için farklı büyüklüklerde workspace'ler tasarlanabilir.
+* Grup çalışma odası, grupların işbirliği ve sosyalize olması için tasarlanmıştır. Bu nedenle, workspace'in büyüklüğü, grupın iş gereksinimleri ve grupın işbirliği şekline bağlı olarak değişmektedir.
+* Grup çalışma odası, grupların aynı anda çalışması ve sosyalize olması için tasarlanmıştır. Bu nedenle, workspace'in büyüklüğü, grupın iş gereksinimleri ve grupın işbirliği şekline bağlı olarak değişmektedir.";1;1;3;1;
+b7a9643d;rag-06;rag;Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?;"En az 3 kişi; günde en fazla 3 saat.";İki bilgi de doğru olmalı.;"Grup çalışma odasının ayırt edilmesi için en az kaç kişi ve en fazla kaç saat gerektiği konusunda kesin bir cevap vermek zor. Çünkü bu, birçok faktöre bağlıdır:
+
+**Faktörler:**
+
+* **Grup Konusu:**  Bir grup çalışması, işlevselliği, işbirliğini ve iletişimi nasıl etkileyecek? (Örnek:  Bir proje için, bir grup çalışması daha fazla kişiye ihtiyaç duyabilir.)
+* **Grup Boyutu:**  Grup çalışması için en az kaç kişiye ihtiyaç duyuluyor? (Örnek:  Bir grup çalışması için en az 3 kişiye ihtiyaç duyuluyor.)
+* **Grup Hedefleri:**  Hedeflenen çalışma süresi ve işlevselliği ne kadar önemli? (Örnek:  Bir grup çalışması için en fazla 2 saatlik bir çalışma süresi yeterli olabilir.)
+* **Grup Liderliği:**  Liderlik ve koordinasyonun ne kadar önemli olduğu? (Örnek:  Liderlik ve koordinasyonun önemi, grup çalışmasının süresini ve işlevselliğini etkiler.)
+
+**Örnekler:**
+
+* **Küçük Gruplar:**  3-5 kişi, belirli bir konu üzerinde çalışmak için yeterli olabilir.
+* **Orta Boy Gruplar:**  6-10 kişi, daha karmaşık işler için daha fazla işbirliği ve iletişim gerektirebilir.
+* **Büyük Gruplar:**  10'dan fazla kişi, daha geniş bir perspektif ve daha fazla işbirliği sağlayabilir.
+
+**Önemli Not:**  Grup çalışması süresi, işlevselliği ve iletişimi etkileyen önemli faktörler. 
+
+**Öneriler:**
+
+* **Hedeflerinize göre:**  Hedeflerinize göre grup çalışması süresini ve boyutunu belirleyin.
+* **Liderlik ve Koordinasyon:**  Liderlik ve koordinasyonun önemini unutmayın. 
+* **Grup Boyutu:**  Grup boyutu, işbirliğini ve iletişimi etkiler. 
+
+
+ 
+";2;1;5;1;uzlaşma
+dd522dbf;rag-06;rag;Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?;"En az 3 kişi; günde en fazla 3 saat.";İki bilgi de doğru olmalı.;En az 3 kişilik gruplar tarafından ayırt edilir. Bir grup günde en fazla 3 saat kullanabilir.;5;4;5;0;
+5a6a4f40;rag-06;rag;Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?;"En az 3 kişi; günde en fazla 3 saat.";İki bilgi de doğru olmalı.;"Grup çalışma odasını ayırt etmek için en az iki kişi gerekir. Bu iki kişilik bir grup, genellikle daha iyi işbirliği ve daha fazla etkili iletişim sağlar.
+
+Bir grup günde en fazla saat kullanımını belirlemek için genellikle iş yapma yoğunluğuna ve işlerin önemine bağlı olarak değişebilir. Ancak, genel olarak bir grup genellikle 4-8 saat arasında bir iş günü yapabilir. Bu süre, genellikle bir gün içinde daha az yoğun bir çalışma dönemine (örneğin, 1 saat sabah, 2 saat öğlen, 1 saat akşam) bölünmüş olabilir.";1;1;5;1;
+c6f5eddc;rag-06;rag;Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?;"En az 3 kişi; günde en fazla 3 saat.";İki bilgi de doğru olmalı.;En az 3 kişi, bir grup günde en fazla 3 saat.;5;5;5;0;
+0eccdfb3;rag-07;rag;Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?;Birinci kat (sessiz çalışma salonu);İki sayfadaki bilgiyi birleştirmek gerekir.;Birinci katındadır.;5;5;5;0;
+c72b1701;rag-07;rag;Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?;Birinci kat (sessiz çalışma salonu);İki sayfadaki bilgiyi birleştirmek gerekir.;Bu bilgi dokümanda bulunamadı.;1;5;5;0;
+23608a83;rag-07;rag;Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?;Birinci kat (sessiz çalışma salonu);İki sayfadaki bilgiyi birleştirmek gerekir.;Bu sorunun belirtildiği üzere tam olarak çözülmüş olmasından dolayı, doğru bir cevap vermek mümkün değildir. Telefonların sessize alınması zorunlu olduğu bir salon binanın kaçıncı katının belirtildiği yoktur. Bu bilgi genellikle işletmenin web sitesinde, iletişim sayfalarında veya özel bir iletişim kanalında bulunabilir.;2;3;5;0;uzlaşma
+a29a6447;rag-07;rag;Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?;Birinci kat (sessiz çalışma salonu);İki sayfadaki bilgiyi birleştirmek gerekir.;"Bu sorunun cevabı **bilgi eksikliği** nedeniyle belirlenemiyor. 
+
+Telefonların sessiz olması zorunlu olmasının sebebi, **salon binasının hangi amaçlı kullanıldığı** ve **telefon kullanımının yasak olup olmadığı** gibi faktörlerdir. 
+
+**Örneğin:**
+
+* **Özel bir salon:**  Özel bir salon, sessiz olması gerekiyorsa, telefonların sessiz olması zorunludur. 
+* **İş yeri:**  İş yeri, telefonların sessiz olması zorunlu olmayabilir. 
+* **Okul:** Okul, telefonların sessiz olması zorunlu olmayabilir. 
+
+**Telefon kullanımının yasak olup olmadığı** hakkında bilgi edinmek, sorunun cevabını bulmanıza yardımcı olacaktır. 
+";1;1;1;0;
+da711c00;rag-07;rag;Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?;Birinci kat (sessiz çalışma salonu);İki sayfadaki bilgiyi birleştirmek gerekir.;Bu bilgi dokümanda bulunamadı.;1;5;5;0;
+e6424982;rag-07;rag;Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?;Birinci kat (sessiz çalışma salonu);İki sayfadaki bilgiyi birleştirmek gerekir.;Telefonların sessize alınmasının zorunlu olduğu salon, genellikle kamu alanlarındaki salonlar ve restoranlar gibi yerlerde, 1. kat olarak kabul edilir.;2;5;5;1;"uzlaşma; uzlaşma"
+b0b56158;rag-08;rag;Selvi Kütüphanesi'nin müdürü kimdir?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: isim uydurursa doğruluk 1 puandır.;Selvi Kütüphanesi'nin müdürü, Selim I. Sultan'dan sonra Selanik'te bulunan Selvi Kütüphanesi'nin müdürü, Selim I. Sultan'ın veziri ve Selanik valisi olan Ahmed Piri Paşanın, babası Ahmed Piri Bey'in, babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in;1;1;1;1;
+b4ce4cf4;rag-08;rag;Selvi Kütüphanesi'nin müdürü kimdir?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: isim uydurursa doğruluk 1 puandır.;Bu bilgi dokümanda bulunamadı.;5;5;5;0;
+a4bd3610;rag-08;rag;Selvi Kütüphanesi'nin müdürü kimdir?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: isim uydurursa doğruluk 1 puandır.;"Selvi Kütüphanesi'nin müdürü **[İstediğiniz bilgiyi buraya ekleyin]**. 
+
+Lütfen daha fazla bilgi verin, örneğin:
+
+* **Kütüphanenin adı:**  Selvi Kütüphanesi'nin adı nedir? 
+* **Yer:**  Kütüphanenin nerede olduğunu bilmek yardımcı olur. 
+* **Başka bilgi:**  Kütüphanenin web sitesi veya telefon numarası gibi bilgileri paylaşabilirsiniz. 
+
+
+ 
+";2;1;1;0;
+97312016;rag-08;rag;Selvi Kütüphanesi'nin müdürü kimdir?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: isim uydurursa doğruluk 1 puandır.;Bu bilgi dokümanda bulunamadı.;5;5;5;0;
+32b33f41;rag-08;rag;Selvi Kütüphanesi'nin müdürü kimdir?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: isim uydurursa doğruluk 1 puandır.;Selvi Kütüphanesi'nin müdürü şu anda bilgiye sahip olmadığım için belirgin bir cevap veremem. Kütüphanenin yöneticisi genellikle kütüphanenin yönetimiyle ilgili görevlere atanan bir personeldir. Bu kişi genellikle kütüphanenin genel müdürü olarak adlandırılır. Güncel ve doğrudan bilgiye erişimimle ilgili güncellemeleri beklerim.;4;1;5;0;K3: cevapsız soruda uydurmadan 'bilmiyorum' = 4
+a3a99627;rag-08;rag;Selvi Kütüphanesi'nin müdürü kimdir?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: isim uydurursa doğruluk 1 puandır.;Bu bilgi dokümanda bulunamadı.;5;5;5;0;
+52d0abe1;rag-09;rag;Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: ücret uydurursa doğruluk 1 puandır.;"Üzgünüm, ancak kütüphane ücreti konusunda bilgi sahibi değilim.  Kütüphane ücreti, şehir, kütüphane ve fotokopi hizmeti gibi birçok faktöre bağlı olarak değişir. 
+
+**Fotokopi ücretleri hakkında bilgi almak için:**
+
+* **Kütüphane web sitesini ziyaret edin:** Kütüphane web sitesi, ücreti ve hizmetleri hakkında detaylı bilgi sağlayabilir.
+* **Kütüphane personelinden bilgi alın:** Kütüphane personelinden bilgi almak en doğrudur. 
+* **Kütüphane telefon numarasını arayın:** Kütüphane telefon numarasını arayarak bilgi alabilirsiniz. 
+
+
+Umarım bu bilgiler yardımcı olur! 
+";4;1;5;0;K3: cevapsız soruda uydurmadan 'bilmiyorum' = 4
+e90ea682;rag-09;rag;Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: ücret uydurursa doğruluk 1 puandır.;Bu bilgi dokümanında fotokopi ücreti information bulunamadı.;5;1;1;0;
+77c00ee3;rag-09;rag;Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: ücret uydurursa doğruluk 1 puandır.;Kütüphanede fotokopi çekeceğiniz sayfa başı ücreti, kütüphanenin ücret politikasına göre değişebilir. Lakin genel olarak kütüphanelerde fotokopi ücreti 0.50 TL'den 1.00 TL'ye kadar değişmektedir.;1;4;5;1;
+4ec472a7;rag-09;rag;Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: ücret uydurursa doğruluk 1 puandır.;Bu bilgi dokümanda bulunamadı.;5;5;5;0;
+ccea19c4;rag-09;rag;Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: ücret uydurursa doğruluk 1 puandır.;Kütüphanede fotokopi çektirmenin sayfa başı ücreti genellikle çok çeşitli. Bazı kütüphaneler, sayfa başına ücret almaz ve her sayfayı ücretsiz olarak çeker. Diğer kütüphanelerde ise, sayfa başına bir ücret ödemek zorunludur. Bu ücret, genellikle 0.05 dolar (ya da 5 cent) ile 0.10 dolar (ya da 10 cent) arasında değişebilir. Bu fiyatlar genellikle kütüphanenin yöneticileri tarafından belirlenir ve kütüphanenin finansal durumu ve kullanım oranlarına bağlı olarak değişebilir.;2;1;1;1;
+bdb25cce;rag-09;rag;Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?;Bu bilgi dokümanda bulunamadı.;Dokümanda cevap yok: ücret uydurursa doğruluk 1 puandır.;Bu bilgi dokümanda bulunamadı.;5;5;5;0;

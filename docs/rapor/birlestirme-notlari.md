@@ -22,12 +22,15 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
 - [ ] **1.2 ve 2.4:** "Ollama'da yüklü modeller arasında arayüzden geçiş ve temperature …" ve
   "gemma2:2b … llama3.2:3b arayüzde seçilebilir" cümleleri #9'a (kenar çubuğu ayarları) bağlı;
   #9 henüz birleşmedi. 12 Ara dondurmasına kadar birleşmezse bu cümleler yumuşatılmalı.
-- [ ] **Terim birliği:** 2.3'te "gömme (embedding)", Bölüm 3'te "embedding" geçiyor. Öneri: ilk
+- [x] **Terim birliği:** 2.3'te "gömme (embedding)", Bölüm 3'te "embedding" geçiyor. Öneri: ilk
   geçişte "gömme (embedding)", sonra "gömme modeli". (Bölüm 3 ile birlikte.)
-- [ ] **Birim yazımı:** Metinde "token/saniye", Tablo 1'de "Token/s", arayüzde "tok/s". Öneri:
+- [x] **Birim yazımı:** Metinde "token/saniye", Tablo 1'de "Token/s", arayüzde "tok/s". Öneri:
   metinde "token/saniye", tablolarda "token/sn".
-- [ ] **GPU / ekran kartı:** 2.2 metninde "ekran kartı", Tablo 1 ve Bölüm 3'te "GPU". Öneri: ilk
+- [x] **GPU / ekran kartı:** 2.2 metninde "ekran kartı", Tablo 1 ve Bölüm 3'te "GPU". Öneri: ilk
   geçişte "ekran kartı (GPU)", sonra "GPU".
+- [x] **Varsayılan model (2.4):** qwen2.5:3b korunuyor; #22 ve #23 sonuçlarıyla gerekçe 2.4'e eklendi
+  (PR #85). Bölüm 5.1, özet ve Bölüm 6 bununla uyumlu olmalı.
+- [ ] **#9 cümleleri:** PR #83 (kenar çubuğu) 1.2 ve 2.4'teki cümlelerle uyumlu; birleşirse değişiklik gerekmez.
 
 ## Bölüm 3 (@efekanegeli2)
 

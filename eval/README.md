@@ -71,8 +71,10 @@ python eval/analiz.py --rag rapor                      # -> eval/results/rag_oze
 - **Otomatik ölçülenler** (puanlama gerekmez, sadece RAG açık): `dogru_getirme` (beklenen sayfalar getirilen
   4 parçanın içinde mi), `dogru_kaynak` (kullanıcıya gösterilen asıl kaynak sayfası beklenen sayfaları
   kapsıyor mu, `puanlama.md` "doğru kaynak"), `bulunamadi` (model "dokümanda bulunamadı" dedi mi).
+- **Raporlanan ölçütler:** doğruluk ve halüsinasyon. Akıcılık ve Türkçe formda sorulur ama #23'te raporlanmaz
+  (puanlayıcılar arası uyum çok düşüktü). Puanlama kaydı, düzeltmeler ve uzlaşma kararları: `puanlama_rag/README.md`.
 - **Özet (`rag_ozet.csv`):** `dogru_cevap` = doğruluk puanı en az 4 olan cevapların oranı (puanlayıcı
-  ortalaması), `halusinasyon` = puanlayıcıların çoğunun halüsinasyon işaretlediği cevapların oranı,
+  ortalaması), `halusinasyon` = puanlayıcıların en az yarısının halüsinasyon işaretlediği cevapların oranı,
   `bulunamadi_dogru` / `bulunamadi_yanlis` = cevabı olmayan / olan sorularda "bulunamadı" deme oranı.
 - **Google Forms ile puanlama:** `scripts/rag_puanlama_formu.gs` betiği script.google.com'da yeni bir projeye
   yapıştırılıp `ragPuanlamaFormuOlustur` çalıştırılır; günlükte formun bağlantıları çıkar. Her soru bir sayfadır, her
