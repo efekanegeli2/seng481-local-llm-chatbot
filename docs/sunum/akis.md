@@ -36,10 +36,10 @@
 
 | Adım | Ne yapılacak | Konuşmacı | Süre |
 |---|---|---|---|
-| 1 | Wi-Fi'yi kapat, Türkçe bir soru sor | Efekan Egeli | 1:15 |
+| 1 | Wi-Fi'yi kapat, Türkçe bir soru sor | Burkay Çakar | 1:15 |
 | 2 | Persona değiştir | Nisa Atım | 1:25 |
 | 3 | Model değiştir, hız farkını göster | Efekan Coşkun | 1:20 |
-| 4 | PDF yükle ve dokümana soru sor | Burkay Çakar | 2:05 |
+| 4 | PDF yükle ve dokümana soru sor | Efekan Egeli | 2:05 |
 | 5 | Kaynağı ve 'bulunamadı' cevabını göster | Ceren Yüksel | 0:20 |
 | 6 | Eski sohbeti aç ve dışa aktar | Eymen Aslan | 1:35 |
 
@@ -49,10 +49,10 @@
 |---|---|---|---|---|
 | Nisa Atım | 1, 2 | 0:40 | 1:25 | 2:05 |
 | Ceren Yüksel | 3, 7, 10, 11 | 1:45 | 0:20 | 2:05 |
-| Efekan Egeli | 4, 5 | 0:50 | 1:15 | 2:05 |
+| Efekan Egeli | 4, 5 | 0:50 | 2:05 | 2:55 |
 | Eymen Aslan | 6, 13 | 0:30 | 1:35 | 2:05 |
 | Efekan Coşkun | 8, 9 | 0:45 | 1:20 | 2:05 |
-| Burkay Çakar | — | 0:00 | 2:05 | 2:05 |
+| Burkay Çakar | — | 0:00 | 1:15 | 1:15 |
 
 ## Şablonu doldururken (#30)
 

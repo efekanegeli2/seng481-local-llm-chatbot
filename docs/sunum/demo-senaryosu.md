@@ -13,10 +13,10 @@ Slayt 12 için **8:00**. Konuşmacılar ve süreler [sunum akışındaki](akis.m
 
 | Zaman | Konuşmacı | Söylenecek ve gösterilecek |
 |---|---|---|
-| 0:00–1:15 | Efekan Egeli | “Modelleri önceden indirdik. Wi-Fi’yi kapatıp aynı uygulamadan Türkçe bir soru soracağım.” Serbest sohbeti açın. “Bir Python projesi için iki kısa test önerisi ver.” diye sorun ve yanıtın akmasını bekleyin. |
+| 0:00–1:15 | Burkay Çakar | “Modelleri önceden indirdik. Wi-Fi’yi kapatıp aynı uygulamadan Türkçe bir soru soracağım.” Serbest sohbeti açın. “Bir Python projesi için iki kısa test önerisi ver.” diye sorun ve yanıtın akmasını bekleyin. |
 | 1:15–2:40 | Nisa Atım | “Persona, modelin yanıt biçimini değiştiriyor.” Kod Yardımcısı personasına geçin. “İkinci öneriyi küçük bir Python örneğiyle açıkla.” diye sorun. Önceki yanıtla bağlantıyı ve kod biçimini gösterin. |
 | 2:40–4:00 | Efekan Coşkun | “Aynı soruyu farklı iki yerel modele sorup süre ve üretim hızını ekrandan okuyalım.” `qwen2.5:3b` ve `gemma2:2b` için ayrı yeni sohbetlerde “Bir Python projesi için iki kısa test önerisi ver.” sorusunu kullanın. Her yanıtın altındaki model adını, süreyi ve token/s değerini işaret edin. |
-| 4:00–6:05 | Burkay Çakar | “Şimdi yanıtı bir belgeye dayandıracağız.” Dokümanla sohbet modunu seçin. `ornek_kutuphane_yonergesi.pdf` dosyasını ekleyip **Belgeleri indeksle** butonuna basın. “Lisans öğrencileri kaç kitabı kaç gün ödünç alabilir?” diye sorun. Beklenen yanıt **6 kitap, 21 gün**. “Ceren, cevabın dayandığı sayfayı gösterelim.” |
+| 4:00–6:05 | Efekan Egeli | “Şimdi yanıtı bir belgeye dayandıracağız.” Dokümanla sohbet modunu seçin. `ornek_kutuphane_yonergesi.pdf` dosyasını ekleyip **Belgeleri indeksle** butonuna basın. “Lisans öğrencileri kaç kitabı kaç gün ödünç alabilir?” diye sorun. Beklenen yanıt **6 kitap, 21 gün**. “Ceren, cevabın dayandığı sayfayı gösterelim.” |
 | 6:05–6:25 | Ceren Yüksel | **Kaynaklar** kutusunu açın, **s. 2** etiketini ve alıntıyı gösterin. “Kütüphane müdürünün adı nedir?” diye sorun. Beklenen yanıt “Bu bilgi dokümanda bulunamadı.” |
 | 6:25–8:00 | Eymen Aslan | “Kayıtlı bir sohbeti açıp kaldığımız yerden devam edebiliyoruz.” Hazır sohbeti geçmişten açın. Markdown ve JSON dışa aktarma seçeneklerini gösterin, Markdown dosyasını açıp başlık ve mesajları işaret edin. |
 
