@@ -279,9 +279,31 @@ def recover_stopped_turn(store):
     stopped = take_stopped_turn()
     if stopped is None:
         return
-    messages = st.session_state.setdefault(stopped.history_key, [])
-    messages.extend((stopped.user, stopped.answer))
-    save_turn(store, stopped.history_key, stopped.mode, messages, [stopped.user, stopped.answer])
+    turn = [stopped.user, stopped.answer]
+    messages = st.session_state.get(stopped.history_key)
+    active_id = st.session_state.get(conversation_key(stopped.history_key))
+    # Üretimi "Yeni sohbet", geçmişten başka bir sohbet ya da silme de kesebilir; o zaman ekrandaki sohbet değişmiştir.
+    # Kaydedilmemiş sohbetin numarası olmadığı için listenin kendisi de karşılaştırılır (bu işlemler yeni liste atar).
+    if messages is stopped.messages or (active_id is not None and active_id == stopped.conversation_id):
+        messages.extend(turn)
+        save_turn(store, stopped.history_key, stopped.mode, messages, turn)
+    else:
+        save_to_previous_chat(store, stopped, turn)
+
+
+def save_to_previous_chat(store, stopped, turn):
+    """Artık ekranda olmayan sohbetin yarım kalan turunu kaydeder; ekrandaki sohbete dokunmaz."""
+    if store is None:
+        return
+    try:
+        conversation_id = stopped.conversation_id
+        if conversation_id is None:
+            conversation_id = store.create_conversation(stopped.user["content"], mode=stopped.mode)
+        store.add_messages(conversation_id, turn)
+    except storage.ConversationNotFoundError:
+        pass  # sohbet silinmiş: geri getirme
+    except storage.StorageError as exc:
+        st.warning(f"{exc} Durdurulan cevap geçmişe eklenmedi.")
 
 
 def welcome_text(document_mode, index):
@@ -306,7 +328,8 @@ def chat_turn(client, store, history_key, store_mode, messages, document_mode, i
     render_message(user_message)
     # Durdur'a basılırsa betik burada kesilir; gelen kısmi cevap bir sonraki çalıştırmada
     # recover_stopped_turn ile sohbete eklenir (kesinti anında st çağrıları güvenilmez, bkz. app/stop.py).
-    begin_turn(history_key, store_mode, user_message)
+    conversation_id = st.session_state.get(conversation_key(history_key))
+    begin_turn(history_key, store_mode, user_message, messages, conversation_id)
     with st.chat_message("assistant"):
         stop_slot = st.empty()
         stop_button(stop_slot)  # #18: üretim sürerken görünür, bitince silinir

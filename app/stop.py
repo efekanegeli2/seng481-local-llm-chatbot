@@ -8,12 +8,12 @@ StopException fırlatır. Bu yüzden kesinti anında hiçbir `st` çağrısına 
 bir sözlükte biriktirilir ve kesilen tur bir SONRAKİ çalıştırmanın başında sohbete işlenir.
 
 Akış (app/main.py):
-    begin_turn(history_key, mode, user_message)      # tur başında
+    begin_turn(history_key, mode, user_message, messages, conversation_id)   # tur başında
     st.write_stream(record_chunks(stream))           # parçalar sözlüğe yazılır
     close_turn()                                     # cevap tamamlandı ya da hata verdi: kurtarma gerekmez
     ...
     # bir sonraki çalıştırmanın başında:
-    if stopped := take_stopped_turn(): messages.extend((stopped.user, stopped.answer))
+    if stopped := take_stopped_turn(): ...   # sorunun sorulduğu sohbete ekle (kullanıcı başka sohbete geçmiş olabilir)
 """
 
 from __future__ import annotations
@@ -35,6 +35,8 @@ class StoppedTurn:
     mode: str
     user: dict
     answer: dict
+    messages: list  # sorunun sorulduğu sohbetin mesaj listesi (ekrandaki sohbetle karşılaştırmak için)
+    conversation_id: int | None  # o sohbetin veritabanındaki numarası (None: henüz kaydedilmemişti)
 
 
 def stop_button(slot):
@@ -42,8 +44,13 @@ def stop_button(slot):
     slot.button("⏹ Durdur", key="stop-generation", help="Cevabı burada kes; o ana kadarki metin sohbette kalır.")
 
 
-def begin_turn(history_key: str, mode: str, user_message: dict) -> None:
-    pending = {"history_key": history_key, "mode": mode, "user": user_message, "chunks": [], "closed": False}
+def begin_turn(
+    history_key: str, mode: str, user_message: dict, messages: list, conversation_id: int | None = None
+) -> None:
+    pending = {
+        "history_key": history_key, "mode": mode, "user": user_message, "messages": messages,
+        "conversation_id": conversation_id, "chunks": [], "closed": False,
+    }
     st.session_state[PENDING_KEY] = pending
     _active.pending = pending
 
@@ -79,4 +86,6 @@ def take_stopped_turn() -> StoppedTurn | None:
     answer = stopped_answer("".join(pending["chunks"]))
     if answer is None:
         return None
-    return StoppedTurn(pending["history_key"], pending["mode"], pending["user"], answer)
+    return StoppedTurn(
+        pending["history_key"], pending["mode"], pending["user"], answer, pending["messages"], pending["conversation_id"]
+    )

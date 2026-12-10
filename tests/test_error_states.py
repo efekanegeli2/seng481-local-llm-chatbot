@@ -7,7 +7,7 @@ import ollama
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from app import stop
+from app import stop, storage
 from app.config import settings
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app" / "main.py"
@@ -141,6 +141,95 @@ def test_stopping_keeps_the_partial_answer_and_the_question(monkeypatch):
     assert [m.name for m in app.chat_message] == ["user", "assistant"]
     app.run()
     assert len(app.session_state.messages) == 2  # tek seferlik: tekrar eklenmez
+
+
+class _Interrupted(BaseException):
+    pass
+
+
+def _interruptible_app(monkeypatch):
+    """"DUR" ile başlayan sorularda cevap yarıda kesilir."""
+
+    def chat(*, messages, **_):
+        stops = messages[-1]["content"].startswith("DUR")
+        yield SimpleNamespace(message=SimpleNamespace(content="Yarım" if stops else "Tamam"), eval_count=1, eval_duration=1)
+        if stops:
+            raise _Interrupted()
+
+    install(monkeypatch, chat=chat, list_models=lambda: SimpleNamespace(models=[SimpleNamespace(model=settings.model)]))
+    return open_app()
+
+
+def _click(app, label):
+    next(b for b in app.sidebar.button if b.label == label).click().run()
+
+
+def _contents(messages):
+    return [m["content"] for m in messages]
+
+
+def _stored():
+    """Veritabanındaki sohbetler: başlık -> mesajlar."""
+    store = storage.ChatStore()
+    return {c.title: _contents(store.load_messages(c.id)) for c in store.list_conversations()}
+
+
+interrupts = pytest.mark.filterwarnings("ignore::pytest.PytestUnhandledThreadExceptionWarning")
+
+
+@interrupts
+def test_new_chat_during_the_first_answer_keeps_it_out_of_the_new_chat(monkeypatch):
+    app = _interruptible_app(monkeypatch)
+    app.chat_input[0].set_value("DUR ilk").run()
+    _click(app, "Yeni sohbet")
+
+    assert not app.exception
+    assert app.session_state.messages == []
+    assert _stored() == {"DUR ilk": ["DUR ilk", "Yarım"]}
+
+    app.chat_input[0].set_value("Başka").run()
+    assert _stored() == {"DUR ilk": ["DUR ilk", "Yarım"], "Başka": ["Başka", "Tamam"]}
+
+
+@interrupts
+def test_opening_another_chat_during_an_answer_saves_it_to_the_original_chat(monkeypatch):
+    app = _interruptible_app(monkeypatch)
+    app.chat_input[0].set_value("A sohbeti").run()
+    _click(app, "Yeni sohbet")
+    app.chat_input[0].set_value("B sohbeti").run()
+    app.chat_input[0].set_value("DUR B için").run()
+    _click(app, "A sohbeti")
+
+    assert not app.exception
+    assert _contents(app.session_state.messages) == ["A sohbeti", "Tamam"]
+    assert _stored() == {
+        "A sohbeti": ["A sohbeti", "Tamam"],
+        "B sohbeti": ["B sohbeti", "Tamam", "DUR B için", "Yarım"],
+    }
+
+
+@interrupts
+def test_reopening_the_same_chat_during_an_answer_shows_the_partial_answer(monkeypatch):
+    app = _interruptible_app(monkeypatch)
+    app.chat_input[0].set_value("A sohbeti").run()
+    app.chat_input[0].set_value("DUR devam").run()
+    _click(app, "A sohbeti")
+
+    expected = ["A sohbeti", "Tamam", "DUR devam", "Yarım"]
+    assert _contents(app.session_state.messages) == expected
+    assert _stored() == {"A sohbeti": expected}
+
+
+@interrupts
+def test_deleting_the_chat_during_an_answer_does_not_bring_it_back(monkeypatch):
+    app = _interruptible_app(monkeypatch)
+    app.chat_input[0].set_value("A sohbeti").run()
+    app.chat_input[0].set_value("DUR devam").run()
+    _click(app, "Sohbeti sil")
+
+    assert not app.exception
+    assert app.session_state.messages == []
+    assert _stored() == {}
 
 
 def test_a_failed_answer_is_not_recovered_as_stopped(monkeypatch):
