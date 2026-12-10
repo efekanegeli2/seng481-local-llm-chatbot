@@ -9,8 +9,8 @@ Bu notlar bölüm sahiplerinin kendi dosyalarında yapması önerilen düzeltmel
 
 | | Bölüm 1–2 | Bölüm 3 | Bölüm 4–5 | Bölüm 6 |
 |---|---|---|---|---|
-| Tablo | 1 | 2, 3 | 4, 5, 6 (dosyada 1, 2, 3) | — |
-| Şekil | — | 1, 2, 3 | 4, 5, 6 (dosyada 1, 2, 3) | — |
+| Tablo | 1 | 2, 3 | 4–8 (dosyada 1–5) | — |
+| Şekil | — | 1, 2, 3 | 4–7 (dosyada 1–4) | — |
 | Kaynak | [1]–[18] | [9], [18]–[23] (dosyada [1]–[7]) | [9] (dosyada [1]) | — |
 
 Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model kartı → [19],
@@ -44,19 +44,15 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
 
 ## Bölüm 4–5 (@VarnaToent0)
 
-Taslak, `feature/29-rapor-deneyler` dalındaki `04-05-deneyler-tartisma.md` dosyasından üretildi
-(dal henüz main'de değil). Dosya main'e gelene kadar script bu bölüm için yer tutucu basar.
+Bölüm tamamlandı: [`04-05-deneyler-tartisma.md`](04-05-deneyler-tartisma.md) (PR #67).
 
-- [ ] **Şekiller:** `kalite_kategori.png` ve `hiz_kalite.png` yalnızca `feature/22-sonuclar` dalında;
-  main'de yalnızca `hiz.png` var. Bu iki resim #29 ya da #22 ile birlikte main'e gelmeli, yoksa
-  taslakta "Resim bulunamadı" yazar.
-- [ ] **Terim birliği:** 4.4'te "gerçek embedding modeliyle" geçiyor; Bölüm 2–3'te "gömme modeli"
+- [x] **Şekiller:** Bölümün dört resmi de main'de.
+- [x] **Terim birliği:** 4.4'te "gerçek embedding modeliyle" geçiyor; Bölüm 2–3'te "gömme modeli"
   kullanılıyor.
-- [ ] **`[BEKLİYOR: …]` yerleri:** ikinci puanlayıcı (4.1, 4.3, 5.1, 5.2), RAG değerlendirmesi (4.4,
-  5.1). Bölüm 6 ve özet de bu sonuçlara göre güncellenecek.
-- [ ] **4.5 Kullanıcı testi:** Tamamlanan #24 kapsamındaki dört pilot dışı yanıtın özetini ve ilk token ölçüm koşullarını rapora aktar. [Kaynak metin](../kullanici-testi.md#45-kullanıcı-testi)
-- [ ] **Varsayılan model:** 5.1'deki karar (gemma2:2b mi, qwen2.5:3b'nin gerekçesi mi) Bölüm 2.4,
-  Bölüm 3, özet ve Bölüm 6 ile aynı olmalı; karar verilince hepsi birlikte güncellenmeli.
+- [x] **`[BEKLİYOR: …]` yerleri:** Bölüm 4–5'te kalmadı. #22'nin ikinci puanlaması repoda olmadığı için
+  model karşılaştırması tek puanlayıcı olarak yazıldı. Bölüm 6 ve özet henüz güncellenmedi.
+- [x] **4.5 Kullanıcı testi:** #24 kapsamındaki dört pilot dışı yanıtın özeti rapora aktarıldı. [Kaynak metin](../kullanici-testi.md#45-kullanıcı-testi)
+- [x] **Varsayılan model:** 5.1, Bölüm 2.4 ile aynı: qwen2.5:3b korunuyor.
 
 ## Bölüm 6 ve özet (@eymenaslan-gh)
 
