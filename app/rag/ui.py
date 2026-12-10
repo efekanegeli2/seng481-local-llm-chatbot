@@ -13,6 +13,7 @@ from app.rag.indexer import DocumentIndex, IndexerError
 from app.rag.loader import CHUNK_SIZE, DocumentError
 from app.rag.questions import include_question_context
 from app.rag.retriever import Retriever, source_label
+from app.stop import record_chunks
 
 
 @st.cache_resource
@@ -66,21 +67,23 @@ def document_sidebar(client):
         return index
 
 
-def stream_document_answer(index, client, question, model, *, history=()):
+def stream_document_answer(index, client, question, model, *, history=(), options=None):
+    """`options`: kenar çubuğundan gelen max_tokens / temperature (#9); verilmezse varsayılanlar."""
     question = include_question_context(question, history)
+    options = {"max_tokens": DEFAULT_REPLY_RESERVE, **(options or {})}
     # Bir belge parçası ve kaynak başlığı için yer ayır.
     document_tokens = math.ceil(2 * CHUNK_SIZE / CHARS_PER_TOKEN)
     prompt_tokens = count_tokens(build_rag_messages(question, ""))
-    if prompt_tokens + document_tokens > DEFAULT_CONTEXT_LENGTH - DEFAULT_REPLY_RESERVE:
+    if prompt_tokens + document_tokens > DEFAULT_CONTEXT_LENGTH - options["max_tokens"]:
         st.error("Soru belge bağlam penceresine sığmıyor. Daha kısa bir soru yazın.")
         return None
     with st.spinner("Belgeler aranıyor ve yanıt hazırlanıyor…"):
         stream = Retriever(index, client).stream_answer(
             question,
             model=model,
-            options={"max_tokens": DEFAULT_REPLY_RESERVE},
+            options=options,
         )
-        content = st.write_stream(stream)
+        content = st.write_stream(record_chunks(stream))
 
     if not content.strip():
         st.error("Model boş bir yanıt verdi. Soruyu yeniden gönderebilirsiniz.")

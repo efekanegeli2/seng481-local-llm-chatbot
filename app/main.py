@@ -12,12 +12,15 @@ if project_root not in sys.path:
 from datetime import datetime  # noqa: E402
 
 from app import storage  # noqa: E402
-from app.config import settings  # noqa: E402
 from app.export import ExportInfo, export_filename, to_json, to_markdown  # noqa: E402
-from app.history import DEFAULT_CONTEXT_LENGTH, DEFAULT_REPLY_RESERVE, fit_to_context  # noqa: E402
-from app.llm_client import DEFAULT_MODEL, LLMClient, LLMError  # noqa: E402
+from app.history import DEFAULT_CONTEXT_LENGTH, fit_to_context  # noqa: E402
+from app.llm_client import LLMClient, LLMError, OllamaConnectionError  # noqa: E402
 from app.metrics import Metrics, format_metrics  # noqa: E402
-from app.prompts import DEFAULT_PERSONA, build_messages, get_persona  # noqa: E402
+from app.prompts import build_messages, get_persona  # noqa: E402
+from app.sidebar import settings_sidebar  # noqa: E402
+from app.stop import begin_turn, close_turn, record_chunks, stop_button, take_stopped_turn  # noqa: E402
+
+HEALTH_TIMEOUT_S = 3.0
 
 
 def render_answer_details(message):
@@ -36,23 +39,23 @@ def render_message(message):
         render_answer_details(message)
 
 
-def answer_chat(client, messages, model):
+def answer_chat(client, messages, cfg):
+    """`cfg`: kenar çubuğundaki ChatSettings (model, persona, özel prompt, sıcaklık, cevap uzunluğu)."""
     history = [{"role": m["role"], "content": m["content"]} for m in messages]
-    context = fit_to_context(build_messages(history))
+    context = fit_to_context(
+        build_messages(history, cfg.persona, cfg.custom_prompt),
+        reserve_for_reply=cfg.max_tokens,
+    )
     if context.tokens > context.budget:
         st.error("Mesaj bağlam penceresine sığmıyor. Daha kısa bir mesaj yazın.")
         return None
     if context.was_trimmed:
         st.caption("Önceki bazı mesajlar modelin bağlam penceresine sığmadı.")
 
-    options = {
-        "context_length": DEFAULT_CONTEXT_LENGTH,
-        "max_tokens": DEFAULT_REPLY_RESERVE,
-        "temperature": settings.temperature,  # None ise gönderilmez (modelin varsayılanı)
-    }
+    options = {"context_length": DEFAULT_CONTEXT_LENGTH, **cfg.options}  # sıcaklık None ise gönderilmez
     with st.spinner("Düşünüyor…"):
-        stream = client.stream_chat(context.messages, model=model, options=options)
-        content = st.write_stream(stream)
+        stream = client.stream_chat(context.messages, model=cfg.model, options=options)
+        content = st.write_stream(record_chunks(stream))
 
     if not content.strip():
         st.error("Model boş bir yanıt verdi. Soruyu yeniden gönderebilirsiniz.")
@@ -172,7 +175,7 @@ def history_sidebar(store, history_key, mode):
 
 
 # --------------------------------------------------------------------------- dışa aktarma (#15)
-def export_info(store, history_key, mode, messages):
+def export_info(store, history_key, mode, messages, cfg):
     """Dosya başlığı ve üst bilgisi: kayıtlı sohbetse veritabanındaki başlık ve başlangıç zamanı."""
     title, created_at = None, None
     conversation_id = st.session_state.get(conversation_key(history_key))
@@ -186,15 +189,20 @@ def export_info(store, history_key, mode, messages):
     if title is None:
         first_user = next((m["content"] for m in messages if m["role"] == "user"), "")
         title = storage.make_title(first_user)
-    # Persona: sohbet modu şu an varsayılan personayı kullanıyor (build_messages); RAG'de persona yok.
-    persona = None if mode == "document" else get_persona(DEFAULT_PERSONA).label
-    return ExportInfo(title=title, model=DEFAULT_MODEL, persona=persona, mode=mode, created_at=created_at)
+    # Persona: RAG'de yok; özel prompt doluysa persona yerine o geçerli.
+    if mode == "document":
+        persona = None
+    elif cfg.custom_prompt:
+        persona = "Özel sistem promptu"
+    else:
+        persona = get_persona(cfg.persona).label
+    return ExportInfo(title=title, model=cfg.model, persona=persona, mode=mode, created_at=created_at)
 
 
-def export_section(container, store, history_key, mode, messages):
+def export_section(container, store, history_key, mode, messages, cfg):
     if not messages:
         return
-    info = export_info(store, history_key, mode, messages)
+    info = export_info(store, history_key, mode, messages, cfg)
     with container:
         st.subheader("Dışa aktar")
         left, right = st.columns(2)
@@ -217,21 +225,29 @@ def export_section(container, store, history_key, mode, messages):
 # --------------------------------------------------------------------------- sayfa
 def main():
     st.set_page_config(page_title="Yerel LLM Chatbot", page_icon="💬")
-    st.title("Yerel LLM Chatbot")
+    st.title("💬 Yerel LLM Chatbot")
+    st.markdown("Bilgisayarında çalışan yerel modellerle sohbet et; internet ya da API anahtarı gerekmez.")
     st.sidebar.header("Sohbet")
     mode = st.sidebar.radio("Sohbet modu", ("Serbest sohbet", "Dokümanla sohbet"))
     document_mode = mode == "Dokümanla sohbet"
     history_key = "document_messages" if document_mode else "messages"
     store_mode = "document" if document_mode else "chat"
     st.sidebar.button("Yeni sohbet", on_click=clear_chat, args=(history_key,))
+    client = LLMClient()
+    # Her sayfa açılışında çalışan kontroller kısa zaman aşımıyla yapılır: Ollama takılırsa sayfa dakikalarca beklemesin.
+    probe = LLMClient(timeout=HEALTH_TIMEOUT_S)
+    if not probe.is_alive():
+        # Hata ekranı yerine ne yapılacağını söyle (#18). Uyarı olarak çizilir: cevap hataları st.error ile gösterilir.
+        st.warning(str(OllamaConnectionError(client.host)))
+    cfg = settings_sidebar(probe, document_mode)  # #9: seçimler bir sonraki mesajdan itibaren geçerli
 
     if history_key not in st.session_state:
         st.session_state[history_key] = []
     store = open_store()
+    recover_stopped_turn(store)  # önceki çalıştırma Durdur ile kesildiyse gelen kısmi cevabı ekle
     history_sidebar(store, history_key, store_mode)
     export_slot = st.sidebar.container()
     messages = st.session_state[history_key]
-    client = LLMClient()
 
     index = None
     if document_mode:
@@ -246,17 +262,59 @@ def main():
     else:
         generation_errors = (LLMError,)
 
+    welcome = st.empty()
+    if not messages:
+        welcome.info(welcome_text(document_mode, index))
     for message in messages:
         render_message(message)
 
     try:
-        chat_turn(client, store, history_key, store_mode, messages, document_mode, index, generation_errors)
+        chat_turn(client, store, history_key, store_mode, messages, document_mode, index, generation_errors, cfg, welcome)
     finally:
         # Tur bittikten sonra doldurulur ki yeni cevap da dosyaya girsin.
-        export_section(export_slot, store, history_key, store_mode, messages)
+        export_section(export_slot, store, history_key, store_mode, messages, cfg)
 
 
-def chat_turn(client, store, history_key, store_mode, messages, document_mode, index, generation_errors):
+def recover_stopped_turn(store):
+    stopped = take_stopped_turn()
+    if stopped is None:
+        return
+    turn = [stopped.user, stopped.answer]
+    messages = st.session_state.get(stopped.history_key)
+    active_id = st.session_state.get(conversation_key(stopped.history_key))
+    # Üretimi "Yeni sohbet", geçmişten başka bir sohbet ya da silme de kesebilir; o zaman ekrandaki sohbet değişmiştir.
+    # Kaydedilmemiş sohbetin numarası olmadığı için listenin kendisi de karşılaştırılır (bu işlemler yeni liste atar).
+    if messages is stopped.messages or (active_id is not None and active_id == stopped.conversation_id):
+        messages.extend(turn)
+        save_turn(store, stopped.history_key, stopped.mode, messages, turn)
+    else:
+        save_to_previous_chat(store, stopped, turn)
+
+
+def save_to_previous_chat(store, stopped, turn):
+    """Artık ekranda olmayan sohbetin yarım kalan turunu kaydeder; ekrandaki sohbete dokunmaz."""
+    if store is None:
+        return
+    try:
+        conversation_id = stopped.conversation_id
+        if conversation_id is None:
+            conversation_id = store.create_conversation(stopped.user["content"], mode=stopped.mode)
+        store.add_messages(conversation_id, turn)
+    except storage.ConversationNotFoundError:
+        pass  # sohbet silinmiş: geri getirme
+    except storage.StorageError as exc:
+        st.warning(f"{exc} Durdurulan cevap geçmişe eklenmedi.")
+
+
+def welcome_text(document_mode, index):
+    if not document_mode:
+        return "👋 Merhaba! Aşağıya bir mesaj yazarak başla. Kenar çubuğundan model, persona ve sıcaklığı değiştirebilirsin."
+    if index is None:
+        return "👋 Önce kenar çubuğundan bir PDF ya da TXT yükleyip indeksle, sonra sorularını sor."
+    return "👋 Belgelerin hazır. Aşağıya bir soru yazarak başla."
+
+
+def chat_turn(client, store, history_key, store_mode, messages, document_mode, index, generation_errors, cfg, welcome):
     """Kullanıcıdan bir mesaj alır, cevabı akışla gösterir ve başarılıysa kaydeder."""
     placeholder = "Belgeye bir soru sorun" if document_mode else "Mesajınızı yazın"
     prompt = (
@@ -264,20 +322,33 @@ def chat_turn(client, store, history_key, store_mode, messages, document_mode, i
     ).strip()
     if not prompt:
         return
+    welcome.empty()
 
     user_message = {"role": "user", "content": prompt}
     render_message(user_message)
+    # Durdur'a basılırsa betik burada kesilir; gelen kısmi cevap bir sonraki çalıştırmada
+    # recover_stopped_turn ile sohbete eklenir (kesinti anında st çağrıları güvenilmez, bkz. app/stop.py).
+    conversation_id = st.session_state.get(conversation_key(history_key))
+    begin_turn(history_key, store_mode, user_message, messages, conversation_id)
     with st.chat_message("assistant"):
+        stop_slot = st.empty()
+        stop_button(stop_slot)  # #18: üretim sürerken görünür, bitince silinir
         try:
             if document_mode:
                 from app.rag.ui import stream_document_answer
 
-                answer = stream_document_answer(index, client, prompt, DEFAULT_MODEL, history=messages)
+                answer = stream_document_answer(
+                    index, client, prompt, cfg.model, history=messages, options=cfg.options
+                )
             else:
-                answer = answer_chat(client, [*messages, user_message], DEFAULT_MODEL)
+                answer = answer_chat(client, [*messages, user_message], cfg)
         except generation_errors as exc:
+            close_turn()
             st.error(str(exc))
             return
+        finally:
+            stop_slot.empty()
+        close_turn()
         if answer is not None:
             messages.extend((user_message, answer))
             render_answer_details(answer)
