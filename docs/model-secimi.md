@@ -10,6 +10,12 @@ Görev: #3 · Bu belge raporun "Model seçimi" bölümüne (#27) ve slayt 3'e (#
 - **7B modeller (`qwen2.5:7b`, `mistral:7b`) varsayılan olamaz:** 8 GB'de belleğe sığmıyor (%10–12'si CPU'da), ~8 token/s, ilk yükleme 16–40 sn. qwen2.5:7b'nin Türkçesi en iyisiydi; 16 GB+ RAM'li bir demo makinesinde "kalite modu" olarak düşünülebilir.
 - **Önemli bulgu:** Altı modelin **hiçbiri** "Türkiye'nin en uzun nehri" sorusunu doğru cevaplamadı (uydurma nehir adları, yanlış kaynak/döküldüğü yer). Küçük modellerin bilgi sorularında halüsinasyon yaptığını gösteriyor; RAG'ın (#12–#16) ve #7'deki "bilmediğin şeyi uydurma" kuralının gerekçesi.
 
+> **Son karar (8 Aralık 2026, #22 ve #23 sonrası): varsayılan `qwen2.5:3b` olarak kalıyor.**
+> - #22 (27 soru, 3 tur, tek puanlayıcı): ortalama kalite gemma2:2b 3,60 · qwen2.5:3b 3,28 · llama3.2:3b 2,94. gemma mantık (4,24 – 3,05) ve genel bilgide (3,71 – 3,43) önde; qwen Türkçe dil (2,81 – 2,62) ve kod (3,94 – 3,89) sorularında önde. Hızlar birbirine yakın (~102 token/sn, RTX 3060).
+> - #23 (belgeye dayalı 9 soru, 2 puanlayıcı): RAG açıkken doğru cevap qwen %89 · gemma %78 · llama %67; halüsinasyon qwen ve gemma %0, llama %11.
+> - Uygulamanın temel işlevleri Türkçe sohbet ve belgeyle sohbet olduğu için qwen korundu; ayrıca değişiklik 12 Aralık özellik dondurmasından önce kodu, kurulumu, raporu ve sunumu etkilerdi. gemma2:2b daha hafif, genel bilgi ve mantıkta daha iyi bir seçenek olarak arayüzde kalıyor.
+> - Sınırlılık: Qwen 2.5 3B'nin lisansı ticari kullanımı kısıtlıyor (bkz. Notlar); gemma2:2b bu açıdan daha esnek.
+
 > Bu bir **ilk izlenim** denemesidir: model başına 3 soru, tek çalıştırma. Kapsamlı hız ve kalite karşılaştırması #22'de (soru seti #20) yapılacak; o sonuçlar bu öneriyi değiştirebilir.
 
 ## 1. Adaylar ve teknik özellikler

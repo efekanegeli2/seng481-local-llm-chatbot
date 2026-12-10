@@ -29,7 +29,7 @@ Doğru kaynak oranı puanlanmaz, retriever'ın gösterdiği sayfalardan otomatik
     eval/results/rag_ozet.csv          model × koşul: doğru cevap, halüsinasyon, doğru kaynak oranları
     eval/results/rag_soru.csv          soru × model × koşul: doğruluk ve halüsinasyon
     eval/results/rag_halusinasyon.csv  halüsinasyon işaretlenen cevaplar (rapor örnekleri için)
-    eval/results/rag_uzlasma.csv       aynı ölçütte 2+ puan fark olan cevaplar
+    eval/results/rag_uzlasma.csv       doğrulukta 2+ puan fark olan cevaplar
     docs/figures/rag.png
 """
 
@@ -59,6 +59,9 @@ from eval.run_eval import (  # noqa: E402
 SCORES_DIR = ROOT / "eval" / "puanlama"
 RAG_SCORES_DIR = ROOT / "eval" / "puanlama_rag"
 RAG_FLAG = "halusinasyon"
+# #23 doğruluk ve halüsinasyonu raporlar. Akıcılık/Türkçe formda sorulur ama raporlanmaz: puanlayıcılar arası
+# uyum çok düşük çıktı (eval/puanlama_rag/README.md); Türkçe kalitesi #22'de ölçülür.
+RAG_CRITERIA = ("dogruluk",)
 CORRECT_MIN = 4  # doğruluk puanı en az 4 ise "doğru cevap" (puanlama.md: 4 = doğru, önemsiz eksik)
 FIGURES_DIR = ROOT / "docs" / "figures"
 CRITERIA = ("dogruluk", "akicilik", "turkce")
@@ -210,7 +213,8 @@ def rater_agreement(scores: pd.DataFrame) -> dict[str, float | int]:
             "bir_puan_icinde": round(float((s <= 1).mean()), 2)}
 
 
-def disagreements(scores: pd.DataFrame, results: pd.DataFrame, threshold: int = 2) -> pd.DataFrame:
+def disagreements(scores: pd.DataFrame, results: pd.DataFrame, threshold: int = 2,
+                  criteria: tuple[str, ...] = CRITERIA) -> pd.DataFrame:
     """Aynı cevaba aynı ölçütte en az `threshold` puan farkla bakan puanlayıcı çiftleri.
 
     puanlama.md'ye göre bu cevaplar iki kişi konuşarak uzlaştırılır. Model adı yazılmaz (kör kalsın).
@@ -220,7 +224,7 @@ def disagreements(scores: pd.DataFrame, results: pd.DataFrame, threshold: int = 
     for kod, group in scores.groupby("kod"):
         records = group.to_dict("records")
         for a, b in combinations(records, 2):
-            for c in CRITERIA:
+            for c in criteria:
                 if abs(a[c] - b[c]) >= threshold:
                     rows.append({"kod": kod, "soru_id": questions.get(kod, ""), "olcut": c,
                                  a["puanlayan"]: a[c], b["puanlayan"]: b[c], "fark": abs(a[c] - b[c])})
@@ -340,13 +344,13 @@ def load_rag_results(path: Path = RAG_RESULTS_FILE) -> pd.DataFrame:
 
 
 def rag_answers(results: pd.DataFrame, scores: pd.DataFrame, flags: pd.DataFrame) -> pd.DataFrame:
-    """Cevap başına bir satır: otomatik alanlar + puanlayıcı ortalamaları (doğruluk, kalite, halüsinasyon)."""
+    """Cevap başına bir satır: otomatik alanlar + puanlayıcı ortalamaları (doğruluk, halüsinasyon)."""
     cols = ["kod", "model", "temel_model", "rag", "soru_id", "soru", "beklenen", "cevap",
             "beklenen_sayfalar", "kaynak_sayfalar", "dogru_getirme", "dogru_kaynak", "bulunamadi"]
     out = results[(results["hata"] == "") & (results["tekrar"] == 0)][cols].drop_duplicates("kod").copy()
     out["cevapli"] = out["beklenen_sayfalar"].str.strip().ne("")
     if not scores.empty:
-        per = scores.groupby("kod")[["dogruluk", "puan"]].mean()
+        per = scores.groupby("kod")[["dogruluk"]].mean()
         per["puanlayan"] = scores.groupby("kod")["puanlayan"].nunique()
         out = out.join(per, on="kod")
     if not flags.empty:
@@ -363,7 +367,7 @@ def rag_summary(answers: pd.DataFrame) -> pd.DataFrame:
         if "dogruluk" in g and g["dogruluk"].notna().any():
             scored = g[g["dogruluk"].notna()]
             row.update(dogru_cevap=(scored["dogruluk"] >= CORRECT_MIN).mean(),
-                       dogruluk=scored["dogruluk"].mean(), kalite=scored["puan"].mean(),
+                       dogruluk=scored["dogruluk"].mean(),
                        puanlanan=len(scored), puanlayan=int(scored["puanlayan"].max()))
         if RAG_FLAG in g and g[RAG_FLAG].notna().any():
             row["halusinasyon"] = (g[RAG_FLAG].dropna() >= 0.5).mean()
@@ -606,7 +610,7 @@ def cmd_rag_rapor(args) -> int:
             halu = answers[answers[RAG_FLAG] >= 0.5]
             halu[["soru_id", "model", "soru", "beklenen", "cevap", RAG_FLAG]].to_csv(
                 out_dir / "rag_halusinasyon.csv", index=False, encoding="utf-8")
-        conflicts = disagreements(scores, results)
+        conflicts = disagreements(scores, results, criteria=RAG_CRITERIA)
         conflicts.to_csv(out_dir / "rag_uzlasma.csv", index=False, encoding="utf-8")
         if len(conflicts):
             print(f"! {len(conflicts)} ölçütte 2+ puan fark var, konuşup uzlaşın: {out_dir / 'rag_uzlasma.csv'}")
