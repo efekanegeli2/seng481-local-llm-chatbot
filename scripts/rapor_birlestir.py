@@ -52,7 +52,7 @@ class Section:
 
 
 # Bölüm sırası. Yeni bir bölüm dosyası gelince burada path verilir ve eşlemeler doldurulur.
-# Ortak sıra: Tablo 1 (Bölüm 2), Tablo 2–3 ve Şekil 1–3 (Bölüm 3), Tablo 4–6 ve Şekil 4–6 (Bölüm 4).
+# Ortak sıra: Tablo 1 (Bölüm 2), Tablo 2–3 ve Şekil 1–3 (Bölüm 3), Tablo 4–8 ve Şekil 4–7 (Bölüm 4).
 SECTIONS = [
     Section("bolum-1-2-giris-arkaplan.md"),  # [1]–[18] ve Tablo 1 zaten ortak sırada
     Section(
@@ -62,10 +62,10 @@ SECTIONS = [
         ref_map={1: 9, 2: 19, 3: 20, 4: 18, 5: 21, 6: 22, 7: 23},
     ),
     Section(
-        "04-05-deneyler-tartisma.md",  # #29; dosya main'e gelene kadar yer tutucu basılır
+        "04-05-deneyler-tartisma.md",  # #29
         ref_map={1: 9},  # bölümün tek kaynağı Ollama
-        table_map={1: 4, 2: 5, 3: 6},
-        figure_map={1: 4, 2: 5, 3: 6},
+        table_map={1: 4, 2: 5, 3: 6, 4: 7, 5: 8},
+        figure_map={1: 4, 2: 5, 3: 6, 4: 7},
         owner="Sorumlu: @VarnaToent0 · Issue #29",
         placeholder=[
             ("4. Deneyler ve Sonuçlar", ""),

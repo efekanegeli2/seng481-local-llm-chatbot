@@ -1,7 +1,5 @@
 # 4. Deneyler ve Sonuçlar
 
-> **[Taslak notu — teslimden önce silinecek]** Bu bölüm #29 kapsamında yazılmaktadır. `[BEKLİYOR: …]` ile işaretli yerler kalite puanlaması (#22), RAG değerlendirmesi (#23) ve kullanıcı testi (#24) tamamlanınca doldurulacaktır. Hız değerleri 7 Aralık'ta, bilgisayar şarja takılıyken güncel ölçüm yöntemiyle alınmış tam ölçümdür (#66).
-
 Bu bölümde, uygulamada kullanılabilecek üç açık kaynak modelin hız ve cevap kalitesi bakımından karşılaştırıldığı deney, belgeyle sohbet (RAG) modunun değerlendirmesi ve kullanıcı testinin sonuçları sunulmaktadır.
 
 ## 4.1 Deney kurulumu
@@ -28,7 +26,7 @@ Modelin belleğe yüklenmesi ilk isteği yavaşlattığı için her model ölç�
 - **Akıcılık:** cevabın anlaşılır, düzenli ve istenen uzunlukta olması,
 - **Türkçe:** yazım ve dil bilgisi hatalarının bulunmaması, araya başka dil karışmaması.
 
-Bir cevabın kalite puanı bu üç puanın ortalamasıdır. Puanlama kör yapılmıştır: puanlayıcılar model adlarını görmemiş, aynı sorunun cevaplarını her puanlayıcı farklı sırayla değerlendirmiştir. Yöntem, her cevabın en az iki kişi tarafından birbirinden bağımsız puanlanmasını ve aynı ölçütte iki veya daha fazla puan fark olan cevaplarda puanlayıcıların konuşarak uzlaşmasını öngörmektedir. Bu taslaktaki sonuçlar, proje ekibinden bir puanlayıcının 81 cevabın tamamını kör olarak puanlamasına dayanmaktadır. `[BEKLİYOR: ikinci puanlayıcı — puanlayıcı sayısı, uyum ve uzlaşma sayısı]`
+Bir cevabın kalite puanı bu üç puanın ortalamasıdır. Puanlama kör yapılmıştır: model adları gizlenmiş, aynı sorunun cevapları karışık sırayla değerlendirilmiştir. Başlangıçta her cevabın en az iki kişi tarafından puanlanması planlanmış, ancak model karşılaştırmasında 81 cevabın tamamını proje ekibinden tek bir puanlayıcı değerlendirmiştir. Bu nedenle model karşılaştırması için puanlayıcılar arası uyum hesaplanamamıştır (Bölüm 5.2). RAG değerlendirmesinde (Bölüm 4.4) ise iki puanlayıcı yer almıştır.
 
 ## 4.2 Hız sonuçları
 
@@ -62,7 +60,7 @@ Modellerin üç ölçütteki ortalama puanları Tablo 2'de, kategorilere göre k
 | qwen2.5:3b | 2,81 | 3,63 | 3,41 | 3,28 |
 | llama3.2:3b | 2,85 | 2,96 | 3,00 | 2,94 |
 
-*27 soru × 3 model = 81 cevap, bir puanlayıcı (taslak).*
+*27 soru × 3 model = 81 cevap, bir puanlayıcı.*
 
 ![Kategoriye göre cevap kalitesi](../figures/kalite_kategori.png)
 
@@ -78,16 +76,12 @@ Kategoriler arasında en zayıf alan, üç model için de Türkçe dil bilgisi s
 
 İki hata türü öne çıkmaktadır:
 
-- **Tekrar döngüsü:** 81 cevabın 7'sinde model aynı cümleyi defalarca tekrarlayıp 512 token sınırına kadar sürdürmüştür; bunların dördü `llama3.2:3b`'ye aittir. Örneğin tek satırlık yazım sorusunda (`turkce-05`) model, "sözcüklerinin before'inde (önce) kullanıldıklarında" ifadesini cevap kesilene kadar tekrarlamıştır.
+- **Tekrar döngüsü:** 81 cevabın 5'inde model aynı ifadeyi defalarca tekrarlayıp 512 token sınırına kadar sürdürmüştür (Tablo 1); bunların dördü `llama3.2:3b`'ye, biri `gemma2:2b`'ye aittir. Örneğin tek satırlık yazım sorusunda (`turkce-05`) model, "sözcüklerinin before'inde (önce) kullanıldıklarında" ifadesini cevap kesilene kadar tekrarlamıştır.
 - **Araya İngilizce karışması:** "calculated edilir", "themselves'inde", "list comprehension within" gibi İngilizce sözcük ve eklerin cümleye karıştığı cevapların neredeyse tamamı `llama3.2:3b`'ye aittir (15 cevap); diğer iki modelde yalnızca tek tük teknik terim (ör. "slicing") görülmüştür. Bu durum modelin Türkçe puanının en düşük çıkmasının başlıca nedenidir.
-
-`[BEKLİYOR: ikinci puanlayıcı tamamlanınca puanlayıcılar arası uyum (ortalama puan farkı, en fazla 1 puan fark oranı) ve uzlaşma sayısı.]`
 
 ## 4.4 RAG değerlendirmesi
 
-`[BEKLİYOR: @cerenyuksels (#23) — RAG açık ve kapalı cevapların karşılaştırması, doğru cevap oranı, doğru kaynak (sayfa) oranı, sonuç tablosu ve grafiği, 1–2 halüsinasyon örneği.]`
-
-Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulmadığı gerçek embedding modeliyle (`nomic-embed-text`) sınanmıştır. Kurgusal kütüphane yönergesi (`eval/docs/ornek_kutuphane_yonergesi.pdf`, 4 sayfa) 8 parçaya bölünerek indekslenmiş ve iki soru sorulmuştur (Tablo 3).
+**Arama testi.** Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulmadığı uygulamada kullanılan gömme modeliyle (`nomic-embed-text`) sınanmıştır. Kurgusal kütüphane yönergesi (`eval/docs/ornek_kutuphane_yonergesi.pdf`, 4 sayfa) 8 parçaya bölünerek indekslenmiş ve iki soru sorulmuştur (Tablo 3).
 
 **Tablo 3:** Belge indeksinin kabul testi
 
@@ -98,9 +92,50 @@ Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulm
 
 İki soruda da cevabı içeren parça ilk sırada gelmiştir. Ancak ilgisiz parçaların benzerlik puanları da 0,68–0,69 aralığındadır; doğru parça ile diğerleri arasındaki fark küçüktür. Bu nedenle uygulamada sabit bir benzerlik eşiği kullanılmamış, en benzer dört parça modele verilmiştir (Bölüm 3).
 
+**RAG açık ve kapalı karşılaştırması.** Soru setindeki dokümana özgü dokuz soru, üç modele bir kez belge verilmeden (RAG kapalı), bir kez de belgeyle sohbet modunda (RAG açık) sorulmuş, böylece 54 cevap elde edilmiştir. Soruların yedisinin cevabı belgede bulunmakta, ikisininki bulunmamaktadır; bu iki soruda beklenen davranış, bilginin bulunamadığını söylemektir. Cevapları iki ekip üyesi, model adını ve RAG koşulunu görmeden, doğruluk (1–5) ve halüsinasyon (var/yok) bakımından puanlamıştır. İki puanlayıcının doğruluk ortalaması en az 4 olan cevaplar doğru sayılmıştır.
+
+Ham puanlarda iki puanlayıcının doğruluk korelasyonu 0,64'tür ve cevapların %70'inde fark en fazla 1 puandır; halüsinasyonda cevapların %87'sinde aynı karar verilmiştir (Cohen kappa 0,74). Puanlayıcılardan biri en yüksek puan olarak 4'ü kullandığını belirttiği için bu puanlar 5'e çevrilmiş (korelasyon 0,67), ardından ortak kurallar uygulanmış ve kalan farklar uzlaşmayla giderilmiştir. Sonuçlar uzlaşma sonrası puanlara dayanır; yapılan bütün değişiklikler `eval/puanlama_rag/README.md` dosyasında kayıtlıdır. Formda sorulan akıcılık ve Türkçe ölçütlerinde uyum çok düşük olduğundan bu ölçütler raporlanmamıştır.
+
+**Tablo 4:** RAG açık ve kapalıyken doğru cevap ve halüsinasyon oranları (model ve koşul başına 9 soru)
+
+| Model | Doğru cevap, RAG kapalı | Doğru cevap, RAG açık | Halüsinasyon, RAG kapalı | Halüsinasyon, RAG açık | Doğru kaynak sayfası | Yanlış "bulunamadı" |
+|---|---|---|---|---|---|---|
+| qwen2.5:3b | %11 | **%89** | %78 | %0 | %71 | %14 |
+| gemma2:2b | %11 | %78 | %44 | %0 | %71 | %29 |
+| llama3.2:3b | %0 | %67 | %100 | %11 | %86 | %14 |
+
+*Son iki sütun yalnızca RAG açıkken, cevabı belgede bulunan 7 soru üzerinden hesaplanmıştır.*
+
+![RAG açık ve kapalıyken doğru cevap ve halüsinasyon oranları](../figures/rag.png)
+
+**Şekil 4:** RAG açık ve kapalıyken doğru cevap ve halüsinasyon oranları
+
+RAG, üç modelde de doğru cevap oranını belirgin biçimde artırmış, halüsinasyonu ise neredeyse ortadan kaldırmıştır (Tablo 4, Şekil 4). RAG kapalıyken hiçbir model cevabı belgede bulunan bir soruyu doğru cevaplayamamıştır; `qwen2.5:3b` ve `gemma2:2b`'deki %11'lik oran, cevabı belgede de bulunmayan birer soruda uydurmadan "bilmiyorum" demelerinden gelmektedir. Örneğin "Selvi Kütüphanesi'nin müdürü kimdir?" sorusuna `llama3.2:3b` RAG kapalıyken "Selim I. Sultan'dan sonra Selanik'te bulunan Selvi Kütüphanesi'nin müdürü…" diye başlayan uydurma bir cevap vermiş, RAG açıkken "Bu bilgi dokümanda bulunamadı." demiştir. RAG açıkken üç model de cevabı belgede olmayan iki sorunun ikisinde de bilgi uydurmamıştır.
+
+Arama adımı, cevabı belgede bulunan yedi sorunun tamamında gerekli sayfaları getirmiştir. RAG açıkken kalan hatalar bu nedenle aramadan değil, modelin getirilen metni kullanmasından kaynaklanmaktadır. En sık hata, bilgi belgede bulunduğu hâlde "bulunamadı" denmesidir (%14–29); bu durum hesap yapmayı (`rag-04`) ya da iki sayfadaki bilgiyi birleştirmeyi (`rag-07`) gerektiren sorularda görülmüştür. RAG açıkken işaretlenen tek halüsinasyonda `llama3.2:3b`, belgede uzatılamayacağı yazan bir ödünç süresinin uzatılabileceğini söylemiştir (`rag-03`).
+
 ## 4.5 Kullanıcı testi
 
-`[BEKLİYOR: @cakarburkayy (#24) — docs/kullanici-testi.md: katılımcı sayısı, görevler (serbest sohbet, model değiştirme, dokümanla sohbet), tamamlanma oranları, kullanım kolaylığı / kalite / hız puanları, öne çıkan bulgular ve #25'te yapılan düzeltmeler.]`
+Uygulama ekip dışından dört katılımcıyla denenmiştir. Katılımcılar serbest sohbet, model değiştirme ve belgeyle sohbet görevlerini yapmış, ardından bir Google Forms anketini doldurmuştur. Formdaki beşinci yanıt ekip içi pilot olduğu için sonuçlara katılmamıştır. Sonuçlar katılımcıların kendi beyanlarına dayanır; formda cihaz ve uygulama sürümü kaydedilmemiştir.
+
+**Tablo 5:** Kullanıcı testinde görevlerin tamamlanma durumu (4 katılımcı)
+
+| Görev | Yardımsız | Yardımla | Tamamlanamadı |
+|---|---|---|---|
+| Serbest sohbet | 3 | 1 | 0 |
+| Model değiştirme | 1 | 1 | 2 |
+| Belgeyle sohbet | 3 | 1 | 0 |
+
+Serbest sohbet ve belgeyle sohbet görevlerini bütün katılımcılar tamamlamış, model değiştirmeyi ise iki kişi tamamlayamamıştır (Tablo 5). 1–5 ölçeğinde kullanım kolaylığı 3,75 (medyan 4), algılanan yanıt hızı 3,50 (medyan 4), yanıt kalitesi 2,75 (medyan 2,5) ortalama puan almıştır. En düşük puanın yanıt kalitesinde çıkması, Bölüm 4.3'teki bulgularla uyumludur.
+
+Açık uçlu yanıtlarda bildirilen sorunlar ve yapılanlar şöyledir:
+
+- **Model seçici bulunamadı:** Test sırasında arayüzde model seçimi yoktu. Sonradan kenar çubuğuna model, persona, sıcaklık ve cevap uzunluğu ayarları eklenmiştir.
+- **Kısa takip soruları önceki soruya bağlanmıyordu:** Belgeyle sohbette "Kaç gün?" gibi sorular artık önceki sorunun konusuyla birlikte aranmaktadır.
+- **Her cevaptan önce yaklaşık 3 saniye bekleniyordu:** Gecikmenin Windows'ta `localhost` adresinin çözümlenmesinden kaynaklandığı bulunmuştur. Adres `127.0.0.1` yapılınca ekibin ölçtüğü ilk token süresi, model bellekteyken yaklaşık 2,3 saniyeden 0,24 saniyeye inmiştir.
+- **Belgede bulunan bilgiye "bulunamadı" denmesi, hatalı hesap ve dil karışması:** Bunlar küçük modellerin sınırlılığı olarak değerlendirilmiş ve giderilmemiştir (Bölüm 4.3 ve 4.4).
+
+Belgede bulunmayan bir bilgi için cevap uydurulmaması ise olumlu bulunmuştur. Düzeltmelerden sonra kullanıcı testi tekrarlanmamıştır.
 
 # 5. Tartışma ve Sınırlılıklar
 
@@ -110,17 +145,19 @@ Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulm
 
 **Cevap uzunluğu ve talimata uyum.** Kesilen cevaplar ve cevap uzunluğu farkları, küçük modellerin "kısa ve net cevap ver" talimatına farklı ölçüde uyduğunu göstermektedir. `qwen2.5:3b` en kısa cevapları vermiş ve hiçbir cevabı sınıra ulaşmamıştır; `llama3.2:3b` ise basit bir soruda bile tekrar döngüsüne girebilmiştir.
 
-**Varsayılan model.** Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir. Kalite sonuçlarında ise `gemma2:2b` öndedir (3,60'a karşı 3,28) ve fark özellikle doğruluk ölçütündedir. Hızlar arasındaki fark %2'nin altında olduğu için bu bulgu varsayılan model seçiminin yeniden değerlendirilmesini gerektirmektedir. `[BEKLİYOR: ikinci puanlayıcı sonucu ve ekip kararı — varsayılan modelin gemma2:2b yapılması ya da qwen2.5:3b'nin gerekçesinin (ör. lisans, kod başarımı) yazılması]`
+**Varsayılan model.** Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir. Kalite sonuçlarında ise `gemma2:2b` öndedir (3,60'a karşı 3,28) ve fark özellikle doğruluk ölçütündedir. Buna karşılık `qwen2.5:3b` Türkçe dil (2,81'e karşı 2,62) ve kod (3,94'e karşı 3,89) kategorilerinde küçük farklarla, belgeye dayalı sorularda ise daha belirgin biçimde (doğru cevapta %89'a karşı %78) öndedir. Uygulamanın temel işlevleri Türkçe sohbet ve belgeyle sohbet olduğundan `qwen2.5:3b` varsayılan model olarak korunmuştur. Farklar küçük, örneklem dar ve kalite puanları tek puanlayıcıya dayalı olduğu için bu karar kesin bir üstünlük anlamına gelmez; `gemma2:2b` genel bilgi ve mantık sorularında daha iyi sonuç veren bir seçenek olarak arayüzden seçilebilir.
 
-**RAG'ın katkısı.** `[BEKLİYOR: #23 sonuçları]` Bölüm 2.4'teki ön denemede altı modelin hiçbiri "Türkiye'nin en uzun nehri" sorusuna doğru cevap verememiş, var olmayan nehir adları üretmiştir. Küçük modellerin bilgi sorularındaki bu halüsinasyon eğilimi, cevabın belgeye dayandırıldığı RAG modunun temel gerekçesidir.
+**RAG'ın katkısı.** Bölüm 2.4'teki ön denemede altı modelin hiçbiri "Türkiye'nin en uzun nehri" sorusuna doğru cevap verememiş, var olmayan nehir adları üretmiştir. Küçük modellerin bilgi sorularındaki bu halüsinasyon eğilimi, cevabın belgeye dayandırıldığı RAG modunun temel gerekçesidir. Bölüm 4.4'teki sonuçlar bu gerekçeyi desteklemektedir: RAG ile doğru cevap oranı %0–11'den %67–89'a çıkmış, halüsinasyon oranı %44–100'den %0–11'e inmiştir. Bunun karşılığında modeller zaman zaman aşırı temkinli davranmakta, belgede bulunan bilgiye de "bulunamadı" diyebilmektedir. Bir bilgi kaynağında eksik cevap, kaynağı olmayan yanlış bir cevaptan daha az zararlı olduğu için bu kabul edilebilir bir dengedir.
 
 ## 5.2 Sınırlılıklar
 
 - **Tek bilgisayar.** Hız ölçümleri tek bir ekran kartlı bilgisayarda yapılmıştır; sonuçlar ekran kartı olmayan ya da daha az belleğe sahip bilgisayarlara doğrudan genellenemez.
 - **Ölçüm koşullarına duyarlılık.** Aynı deney, bilgisayar pille çalışırken ve arka planda uygulama açıkken tekrarlandığında üretim hızları %17–47 oranında düşmüştür. Raporlanan değerler şarja takılı ve arka planda başka model yüklü değilken yapılan ölçümdür; günlük kullanımda hız daha düşük olabilir.
 - **Küçük soru seti.** Karşılaştırma 27 soruyla yapılmıştır; kategori başına 6–7 soru, kategoriler arası farkların güvenilir biçimde ayırt edilmesi için azdır.
-- **Puanlayıcı sayısı.** Bu taslaktaki kalite sonuçları tek puanlayıcıya dayanmaktadır; puanlayıcılar arası uyum henüz ölçülmemiştir.
-- **Öznel puanlama.** Kalite puanları insan değerlendirmesine dayanır. Kör puanlama, ortak ölçüt ve uzlaşma adımı öznelliği azaltır ancak ortadan kaldırmaz.
+- **Puanlayıcı sayısı.** Model karşılaştırmasındaki kalite puanları tek puanlayıcıya dayanmaktadır; bu nedenle puanlayıcılar arası uyum ölçülememiştir.
+- **RAG değerlendirmesinin kapsamı.** RAG değerlendirmesi dokuz soru, tek bir kurgusal belge ve tek çalıştırmayla yapılmıştır; bir cevabın değişmesi oranı 11 puan değiştirir. Bazı puanlar ortak kurallar ve uzlaşmayla sonradan değiştirilmiştir.
+- **Kullanıcı testinin kapsamı.** Kullanıcı testine dört kişi katılmıştır ve sonuçlar kendi beyanlarına dayanır; düzeltmelerden sonra test tekrarlanmamıştır.
+- **Öznel puanlama.** Kalite puanları insan değerlendirmesine dayanır. Kör puanlama ve ortak ölçüt öznelliği azaltır ancak ortadan kaldırmaz.
 - **Tek çalıştırma.** `temperature=0` ile her soru bir kez sorulmuştur; modellerin farklı sıcaklıklardaki davranışı ve cevapların çeşitliliği ölçülmemiştir.
 - **Model boyutu.** Yalnızca 2–3 milyar parametreli modeller karşılaştırılmıştır. Daha büyük modeller Türkçede daha iyi sonuç verebilir ancak hedeflenen donanımda pratik değildir.
 - **Lisans.** Varsayılan model `qwen2.5:3b` Qwen Research License ile dağıtılmaktadır ve ticari kullanımı kısıtlar. Ders projesi için sorun oluşturmaz; ürünleştirmede farklı lisanslı bir model gerekir.
