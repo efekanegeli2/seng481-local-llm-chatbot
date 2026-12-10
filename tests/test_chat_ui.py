@@ -154,3 +154,57 @@ def test_document_mode_rejects_an_overlong_question_before_retrieval(monkeypatch
     assert not app.exception
     assert "bağlam penceresine sığmıyor" in app.error[0].value
     assert not app.session_state.document_messages
+
+
+def test_document_follow_up_uses_its_own_conversation(monkeypatch):
+    from app.prompts import RAG_NOT_FOUND
+    from app.rag.indexer import SearchHit
+
+    class DocumentIndexStub:
+        def __init__(self):
+            self.queries = []
+
+        def search(self, query, k, source):
+            self.queries.append(query)
+            return [SearchHit(
+                "Lisans öğrencileri en fazla 6 kitabı 21 gün süreyle ödünç alabilir.",
+                "ornek.pdf", 2, 0, 0.9,
+            )]
+
+    index = DocumentIndexStub()
+
+    def chat(*, model, messages, options, stream):
+        question = messages[-1]["content"].split("</baglam>", 1)[1]
+        reply = "En fazla 6 kitap."
+        if "Kaç gün?" in question or "kaç gün?" in question:
+            reply = "Ödünç süresi 21 gün." if "Lisans öğrencileri" in question else RAG_NOT_FOUND
+        elif "müdür" in question:
+            reply = RAG_NOT_FOUND
+        yield SimpleNamespace(message=SimpleNamespace(content=reply))
+
+    monkeypatch.setattr("app.rag.ui.document_sidebar", lambda _: index)
+    monkeypatch.setattr("app.llm_client.ollama.Client", lambda **_: SimpleNamespace(chat=chat))
+    app = open_app()
+    app.radio[0].set_value("Dokümanla sohbet").run()
+
+    topic = "Lisans öğrencileri kaç kitap ödünç alabilir?"
+    app.chat_input[0].set_value(topic).run()
+    app.chat_input[0].set_value("Kaç gün?").run()
+    assert index.queries[-1] == f"{topic} Peki kaç gün?"
+    assert app.session_state.document_messages[-2]["content"] == "Kaç gün?"
+    assert "21 gün" in app.session_state.document_messages[-1]["content"]
+    assert app.session_state.document_messages[-1]["sources"][0][0] == "ornek.pdf · s.2"
+
+    app.chat_input[0].set_value("Peki kaç gün?").run()
+    assert index.queries[-1] == f"{topic} Peki kaç gün?"
+
+    independent = "Kütüphane müdürünün adı nedir?"
+    app.chat_input[0].set_value(independent).run()
+    assert index.queries[-1] == independent
+    assert app.session_state.document_messages[-1]["sources"] == []
+
+    sidebar_button(app, "Yeni sohbet").click().run()
+    app.chat_input[0].set_value("Kaç gün?").run()
+    assert not app.exception
+    assert index.queries[-1] == "Kaç gün?"
+    assert app.session_state.document_messages[-1]["content"] == RAG_NOT_FOUND
