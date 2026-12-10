@@ -1,5 +1,6 @@
 """Kenar çubuğu ayarları (#9): model, persona, özel prompt, sıcaklık, cevap uzunluğu. Ollama gerekmez."""
 
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -171,3 +172,23 @@ def test_chat_models_and_available_models_helpers():
 def test_chat_settings_options_omit_nothing_but_the_client_drops_none_values():
     cfg = ChatSettings(model="m", temperature=None, max_tokens=200)
     assert cfg.options == {"max_tokens": 200, "temperature": None}
+
+
+def test_document_mode_keeps_rag_temperature_zero_unless_the_user_sets_one(monkeypatch):
+    from app.rag.indexer import SearchHit
+
+    calls = fake_ollama(monkeypatch)
+    hit = SearchHit("Lisans öğrencileri 6 kitap alabilir.", "ornek.pdf", 2, 0, 0.9)
+    index = SimpleNamespace(search=lambda query, k, source: [hit])
+    monkeypatch.setattr("app.rag.ui.document_sidebar", lambda _: index)
+    monkeypatch.setattr("app.sidebar.settings", replace(settings, temperature=None))
+    app = open_app()
+    app.radio[0].set_value("Dokümanla sohbet").run()
+    app.chat_input[0].set_value("Kaç kitap alabilirim?").run()
+    assert not app.exception
+    assert calls[-1].options["temperature"] == 0.0
+
+    app.checkbox(key="setting_default_temperature").uncheck().run()
+    app.slider(key="setting_temperature").set_value(0.5).run()
+    app.chat_input[0].set_value("Kaç kitap alabilirim?").run()
+    assert calls[-1].options["temperature"] == 0.5

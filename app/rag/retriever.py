@@ -291,7 +291,8 @@ class Retriever:
         return fit_hits(question, hits, self.context_length, self.reserve_for_reply)
 
     def _options(self, options: Mapping[str, Any] | None) -> dict[str, Any]:
-        return {**DEFAULT_OPTIONS, "context_length": self.context_length, **(options or {})}
+        given = {k: v for k, v in (options or {}).items() if v is not None}  # None: RAG varsayılanı geçerli kalsın
+        return {**DEFAULT_OPTIONS, "context_length": self.context_length, **given}
 
     @staticmethod
     def _result(question, result: ChatResult, hits, used, elapsed) -> RagAnswer:

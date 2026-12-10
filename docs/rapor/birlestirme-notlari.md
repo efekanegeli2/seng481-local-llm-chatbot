@@ -7,9 +7,9 @@ Bu notlar bölüm sahiplerinin kendi dosyalarında yapması önerilen düzeltmel
 
 ## Ortak numaralar (script otomatik yapıyor, bilgi için)
 
-| | Bölüm 1–2 | Bölüm 3 | Bölüm 4–5 | Bölüm 6 |
+| | Bölüm 1–2 | Bölüm 3 | Bölüm 4–5 | Bölüm 6, ekler |
 |---|---|---|---|---|
-| Tablo | 1 | 2, 3 | 4–8 (dosyada 1–5) | — |
+| Tablo | 1 | 2, 3 | 4–8 (dosyada 1–5) | 9–11 (Ek B, Ek C) |
 | Şekil | — | 1, 2, 3 | 4–7 (dosyada 1–4) | — |
 | Kaynak | [1]–[18] | [9], [18]–[23] (dosyada [1]–[7]) | [9] (dosyada [1]) | — |
 
@@ -19,7 +19,7 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
 
 ## Bölüm 1–2 (@cerenyuksels)
 
-- [ ] **1.2 ve 2.4:** "Ollama'da yüklü modeller arasında arayüzden geçiş ve temperature …" ve
+- [x] **1.2 ve 2.4 (#9 birleşti, değişiklik gerekmedi):** "Ollama'da yüklü modeller arasında arayüzden geçiş ve temperature …" ve
   "gemma2:2b … llama3.2:3b arayüzde seçilebilir" cümleleri #9'a (kenar çubuğu ayarları) bağlı;
   #9 henüz birleşmedi. 12 Ara dondurmasına kadar birleşmezse bu cümleler yumuşatılmalı.
 - [x] **Terim birliği:** 2.3'te "gömme (embedding)", Bölüm 3'te "embedding" geçiyor. Öneri: ilk
@@ -30,7 +30,7 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
   geçişte "ekran kartı (GPU)", sonra "GPU".
 - [x] **Varsayılan model (2.4):** qwen2.5:3b korunuyor; #22 ve #23 sonuçlarıyla gerekçe 2.4'e eklendi
   (PR #85). Bölüm 5.1, özet ve Bölüm 6 bununla uyumlu olmalı.
-- [ ] **#9 cümleleri:** PR #83 (kenar çubuğu) 1.2 ve 2.4'teki cümlelerle uyumlu; birleşirse değişiklik gerekmez.
+- [x] **#9 cümleleri:** PR #83 birleşti; 1.2 ve 2.4 ile uyumlu.
 
 ## Bölüm 3 (@efekanegeli2)
 
@@ -38,8 +38,8 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
 - [x] **Tablo numaraları:** Dosyada da Tablo 2 ve Tablo 3; scriptteki tablo eşlemesi kaldırıldı.
 - [x] **Terim birliği:** "embedding" yerine "gömme" kullanılıyor (ilk geçiş 2.3'te açıklanıyor).
 - [x] **3.7 dışa aktarma:** #64 birleşti, paragraf eklendi; `app/export.py` Tablo 2'ye girdi.
-- [ ] **3.4 ve 3.5 `[Güncellenecek, #9]`:** #9'u bekliyor.
-- [ ] **3.8 test sayısı:** 296 olarak güncellendi (`python-docx` kuruluyken); teslimden hemen önce
+- [x] **3.4 ve 3.5:** Ayarlar, persona seçimi ve durdurma yazıldı; Şekil 2 yenilendi.
+- [ ] **3.8 test sayısı:** 344 olarak güncellendi (`python-docx` kuruluyken); teslimden hemen önce
   yeniden kontrol edilmeli.
 
 ## Bölüm 4–5 (@VarnaToent0)
@@ -50,7 +50,7 @@ Bölüm tamamlandı: [`04-05-deneyler-tartisma.md`](04-05-deneyler-tartisma.md) 
 - [x] **Terim birliği:** 4.4'te "gerçek embedding modeliyle" geçiyor; Bölüm 2–3'te "gömme modeli"
   kullanılıyor.
 - [x] **`[BEKLİYOR: …]` yerleri:** Bölüm 4–5'te kalmadı. #22'nin ikinci puanlaması repoda olmadığı için
-  model karşılaştırması tek puanlayıcı olarak yazıldı. Bölüm 6 ve özet henüz güncellenmedi.
+  model karşılaştırması tek puanlayıcı olarak yazıldı. Bölüm 6 ve özet de güncellendi.
 - [x] **4.5 Kullanıcı testi:** #24 kapsamındaki dört pilot dışı yanıtın özeti rapora aktarıldı. [Kaynak metin](../kullanici-testi.md#45-kullanıcı-testi)
 - [x] **Varsayılan model:** 5.1, Bölüm 2.4 ile aynı: qwen2.5:3b korunuyor.
 
@@ -59,10 +59,8 @@ Bölüm tamamlandı: [`04-05-deneyler-tartisma.md`](04-05-deneyler-tartisma.md) 
 - [x] Bölüm 6 taslağı yazıldı: `06-sonuc.md`. Sayılar Bölüm 4'teki tablolardan alındı.
 - [x] Özete hız ve kalite bulguları eklendi.
 - [x] Ek A (Kurulum ve Çalıştırma) yazıldı: `ek-a-kurulum.md`, README ve `docs/KURULUM.md`'den özet.
-  Ek B (@VarnaToent0) ve Ek C (@efekanegeli2) aynı biçimde `ek-b-….md` / `ek-c-….md` olarak
-  yazılıp script'teki `APPENDICES` listesine dosya adı eklenirse taslağa girer.
-- [ ] İkinci puanlayıcı, #23 ve #24 sonuçlarıyla Bölüm 6'daki `[BEKLİYOR: …]` yerleri ve özet
-  tamamlanacak.
+- [x] Bölüm 6 ve özet #23 ve #24 sonuçlarıyla tamamlandı.
+- [x] Ek B (`ek-b-soru-seti.md`) ve Ek C (`ek-c-gorev-dagilimi.md`) yazıldı.
 
 ## Genel
 

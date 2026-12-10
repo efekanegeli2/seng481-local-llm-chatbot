@@ -101,21 +101,17 @@ ABSTRACT = (
     "kullanım başına maliyet ve internet bağımlılığı gibi sorunlar doğurur. Bu projede, açık ağırlıklı "
     "bir dil modeliyle tamamen kullanıcının bilgisayarında çalışan, Türkçe destekli bir sohbet uygulaması "
     "geliştirilmiştir. Modeller Ollama ile yerel olarak çalıştırılmış, arayüz Streamlit ile yazılmıştır. "
-    "Uygulama akışlı ve çok turlu sohbet, hazır personalar, SQLite ile kalıcı sohbet geçmişi ve dışa "
-    "aktarma sunar. Küçük modellerin bilgi sorularında uydurma cevaplar verebildiği görüldüğünden, "
-    "cevabı kullanıcının yüklediği PDF ve TXT belgelerine dayandıran ve kaynak sayfayı gösteren bir "
-    "erişimle zenginleştirilmiş üretim (RAG) hattı eklenmiştir. 8 GB belleğe sahip bir dizüstü "
-    "bilgisayarda yapılan ön denemede altı açık model karşılaştırılmış ve hız ile Türkçe kalitesi "
-    "dengesi nedeniyle qwen2.5:3b varsayılan model olarak seçilmiştir. Ekran kartlı bir dizüstü "
-    "bilgisayarda 27 soruluk bir setle yapılan karşılaştırmada üç aday modelin (qwen2.5:3b, gemma2:2b, "
-    "llama3.2:3b) üretim hızı saniyede 100 token'ın üzerinde ve birbirine çok yakın çıkmış; bu donanımda "
-    "model seçimini hızdan çok cevap kalitesinin belirlediği görülmüştür. Kör puanlamada en yüksek "
-    "ortalama kalite puanını gemma2:2b almış, üç model için de en zayıf alan Türkçe dil bilgisi soruları "
-    "olmuştur."
-)
-ABSTRACT_TODO = (
-    "Teslimden önce güncellenecek: ikinci puanlayıcıdan sonra kalite sonucu ve varsayılan model kararı, "
-    "RAG değerlendirmesinin (#23) ve kullanıcı testinin (#24) ana bulgusu, birer cümleyle."
+    "Uygulama akışlı ve çok turlu sohbet, model ve persona seçimi, kalıcı sohbet geçmişi ve dışa aktarma "
+    "sunar. Ayrıca cevabı kullanıcının yüklediği PDF ve TXT belgelerine dayandırıp kaynak sayfayı gösteren "
+    "bir erişimle zenginleştirilmiş üretim (RAG) hattı içerir. Ekran kartlı bir dizüstü bilgisayarda 27 "
+    "soruyla karşılaştırılan üç modelin (qwen2.5:3b, gemma2:2b, llama3.2:3b) üretim hızı saniyede 100 "
+    "token'ın üzerinde ve birbirine çok yakın çıkmıştır. Tek puanlayıcıyla yapılan kör puanlamada en yüksek "
+    "ortalamayı gemma2:2b almış (3,60/5), üç model için de en zayıf alan Türkçe dil bilgisi olmuştur. "
+    "qwen2.5:3b, Türkçe ve belgeye dayalı sorularda önde olduğu için varsayılan model seçilmiştir. Belgeye "
+    "özgü dokuz soruda RAG, doğru cevap oranını %0–11'den %67–89'a çıkarmış, halüsinasyon oranını "
+    "%44–100'den %0–11'e indirmiştir. Dört kişilik kullanıcı testinde temel görevler tamamlanmış, en düşük "
+    "puanı yanıt kalitesi almıştır. Sonuçlar, yerel bir sohbet uygulamasının sıradan donanımda kullanılabilir "
+    "hızda çalıştığını, doğruluğunun ise belge desteğiyle belirgin biçimde arttığını göstermektedir."
 )
 KEYWORDS = "büyük dil modeli, yerel LLM, Ollama, erişimle zenginleştirilmiş üretim (RAG), chatbot, Türkçe"
 
@@ -124,8 +120,9 @@ APPENDICES = [
     ("Ek A. Kurulum ve Çalıştırma", "Sorumlu: @eymenaslan-gh", "README ve docs/KURULUM.md'nin kısa özeti.",
      "ek-a-kurulum.md"),
     ("Ek B. Değerlendirme Soru Seti", "Sorumlu: @VarnaToent0", "eval/ klasöründeki soru seti ve puanlama ölçütü.",
-     None),
-    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan).", None),
+     "ek-b-soru-seti.md"),
+    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan).",
+     "ek-c-gorev-dagilimi.md"),
 ]
 
 SECTION_HEADING = re.compile(r"^(\d+)\.\s+\S")  # "3. Sistem ..."
@@ -426,8 +423,6 @@ def build(output: Path = OUTPUT) -> list[str]:
 
     doc.add_paragraph("Özet", style="Heading 1")
     doc.add_paragraph(ABSTRACT)
-    note = doc.add_paragraph(style="Yonerge")
-    note.add_run(f"[{ABSTRACT_TODO}]")
     p = doc.add_paragraph()
     p.add_run("Anahtar kelimeler: ").bold = True
     p.add_run(KEYWORDS)
