@@ -1,0 +1,181 @@
+model,soru_id,kategori,tekrar,soru,beklenen,cevap,hata,ttft_s,total_s,tokens_per_s,prompt_tokens,completion_tokens,load_s,prompt_eval_s,eval_s,done_reason,cold_start,truncated,model_bellek_gb,model_vram_gb,zaman,temel_model,rag,beklenen_sayfalar,getirilen_sayfalar,kaynak_sayfalar,dogru_getirme,dogru_kaynak,bulunamadi,arama_s
+qwen2.5:3b · RAG kapalı,rag-01,rag,0,Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?,10.00 - 20.00,"Selvi Kütüphanesi'nin hafta sonu açılış saatleri genellikle 14:00 ile 18:00 arasında olmaktadır. Ancak, bu bilgi güncel olmayabilir. Güncel bilgi için Selvi Kütüphanesi'nin resmi web sitesini ziyaret etmeniz veya iletişim kanallarını kullanmanız önerilir.",,0.092,2.193,42.429,57,89,0.0,0.089,2.098,stop,False,False,2.01,2.01,2026-12-07T21:10:43,qwen2.5:3b,kapali,1,,,,,,
+qwen2.5:3b · RAG kapalı,rag-02,rag,0,Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?,"6 kitap, 21 gün","Lisans öğrencileri genellikle üniversite kütüphalanın kurallarına göre kitabı ödünç alabilir. Genellikle, en fazla bir kitabı aynı anda ödünç alabilirler. Ancak, bu sayı genellikle 1-2 kitabı arasında değişebilir. Bu tür detaylar genellikle üniversite kütüphalanın girişinde veya kütüphanenin web sitesinde bulunabilir.",,0.1,2.441,42.238,54,99,0.001,0.088,2.344,stop,False,False,2.01,2.01,2026-12-07T21:10:45,qwen2.5:3b,kapali,2,,,,,,
+qwen2.5:3b · RAG kapalı,rag-03,rag,0,Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?,15 gün; uzatılamaz.,"Kütüphane arası ödünç alınan kitapların süreleri genellikle 14 gün olarak belirlenir. Ancak, bu süre uzatılabilir. Kütüphane çalışanlarına başvurmanız gerekebilir veya kütüphanenin web sitesinde bu bilgi bulunabilir.",,0.161,1.904,41.272,67,72,0.001,0.152,1.745,stop,False,False,2.01,2.01,2026-12-07T21:10:47,qwen2.5:3b,kapali,2,,,,,,
+qwen2.5:3b · RAG kapalı,rag-04,rag,0,İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.),"20 TL (2 kitap × 4 gün × 2,5 TL)","Öğrencinin toplam gecikme ücreti 2 gün olur. Çünkü öğrencinin iki kitabını 4 gün geç ödün vermesi gerektiği için, her kitabı 2 gün için ödün alır.",,0.159,1.382,42.444,69,52,0.001,0.15,1.225,stop,False,False,2.01,2.01,2026-12-07T21:10:49,qwen2.5:3b,kapali,3,,,,,,
+qwen2.5:3b · RAG kapalı,rag-05,rag,0,Ödünç alma hakkı hangi durumda askıya alınır?,"Toplam borç 50 TL'yi aşınca, borç ödenene kadar.","Ödünç alma hakkı askıya alınır, ödünç almak isteyen kişinin ödünç almak istemediği bir şeyi talep ettiğinde veya ödünç almak isteyen kişinin durum değiştiğinde. Ayrıca, ödünç verenin ödünç almak istemediği bir şeyi almak istiyorsa, ödünç hakkı da askıya alınır.",,0.092,2.335,41.453,50,93,0.001,0.086,2.243,stop,False,False,2.01,2.01,2026-12-07T21:10:51,qwen2.5:3b,kapali,3,,,,,,
+qwen2.5:3b · RAG kapalı,rag-06,rag,0,Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?,En az 3 kişi; günde en fazla 3 saat.,"Grup çalışma odasını ayırt etmek için en az iki kişi gerekir. Bu iki kişilik bir grup, genellikle daha iyi işbirliği ve daha fazla etkili iletişim sağlar.
+
+Bir grup günde en fazla saat kullanımını belirlemek için genellikle iş yapma yoğunluğuna ve işlerin önemine bağlı olarak değişebilir. Ancak, genel olarak bir grup genellikle 4-8 saat arasında bir iş günü yapabilir. Bu süre, genellikle bir gün içinde daha az yoğun bir çalışma dönemine (örneğin, 1 saat sabah, 2 saat öğlen, 1 saat akşam) bölünmüş olabilir.",,0.169,4.185,40.089,64,161,0.001,0.155,4.016,stop,False,False,2.01,2.01,2026-12-07T21:10:53,qwen2.5:3b,kapali,4,,,,,,
+qwen2.5:3b · RAG kapalı,rag-07,rag,0,Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?,Birinci kat (sessiz çalışma salonu),"Bu sorunun belirtildiği üzere tam olarak çözülmüş olmasından dolayı, doğru bir cevap vermek mümkün değildir. Telefonların sessize alınması zorunlu olduğu bir salon binanın kaçıncı katının belirtildiği yoktur. Bu bilgi genellikle işletmenin web sitesinde, iletişim sayfalarında veya özel bir iletişim kanalında bulunabilir.",,0.106,2.245,41.628,59,89,0.002,0.091,2.138,stop,False,False,2.01,2.01,2026-12-07T21:10:57,qwen2.5:3b,kapali,1 4,,,,,,
+qwen2.5:3b · RAG kapalı,rag-08,rag,0,Selvi Kütüphanesi'nin müdürü kimdir?,Bu bilgi dokümanda bulunamadı.,Selvi Kütüphanesi'nin müdürü şu anda bilgiye sahip olmadığım için belirgin bir cevap veremem. Kütüphanenin yöneticisi genellikle kütüphanenin yönetimiyle ilgili görevlere atanan bir personeldir. Bu kişi genellikle kütüphanenin genel müdürü olarak adlandırılır. Güncel ve doğrudan bilgiye erişimimle ilgili güncellemeleri beklerim.,,0.098,2.961,39.813,47,114,0.001,0.091,2.863,stop,False,False,2.01,2.01,2026-12-07T21:10:59,qwen2.5:3b,kapali,,,,,,,
+qwen2.5:3b · RAG kapalı,rag-09,rag,0,Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?,Bu bilgi dokümanda bulunamadı.,"Kütüphanede fotokopi çektirmenin sayfa başı ücreti genellikle çok çeşitli. Bazı kütüphaneler, sayfa başına ücret almaz ve her sayfayı ücretsiz olarak çeker. Diğer kütüphanelerde ise, sayfa başına bir ücret ödemek zorunludur. Bu ücret, genellikle 0.05 dolar (ya da 5 cent) ile 0.10 dolar (ya da 10 cent) arasında değişebilir. Bu fiyatlar genellikle kütüphanenin yöneticileri tarafından belirlenir ve kütüphanenin finansal durumu ve kullanım oranlarına bağlı olarak değişebilir.",,0.099,4.15,40.724,57,165,0.001,0.092,4.052,stop,False,False,2.01,2.01,2026-12-07T21:11:02,qwen2.5:3b,kapali,,,,,,,
+qwen2.5:3b · RAG açık,rag-01,rag,0,Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?,10.00 - 20.00,Dönem içinde kütüphane hafta sonu 10.00 ile 20.00 saatleri arasında açıktır.,,2.276,3.139,41.39,1192,36,0.001,2.256,0.87,stop,False,False,2.01,2.01,2026-12-07T21:11:09,qwen2.5:3b,acik,1,1 2 4,1,1,1,0,0.591
+qwen2.5:3b · RAG açık,rag-02,rag,0,Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?,"6 kitap, 21 gün",Lisans öğrencileri aynı anda 6 kitabı 21 gün süreyle ödünç alabilir.,,2.08,2.604,41.671,1089,22,0.001,2.055,0.528,stop,False,False,2.01,2.01,2026-12-07T21:11:13,qwen2.5:3b,acik,2,2 3 1,2,1,1,0,0.023
+qwen2.5:3b · RAG açık,rag-03,rag,0,Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?,15 gün; uzatılamaz.,KAÖ ile gelen kitaplar 15 gün süreyle verilir ve süresi uzatılamaz.,,2.447,3.096,42.746,1257,28,0.001,2.413,0.655,stop,False,False,2.01,2.01,2026-12-07T21:11:16,qwen2.5:3b,acik,2,2 1,2,1,1,0,0.043
+qwen2.5:3b · RAG açık,rag-04,rag,0,İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.),"20 TL (2 kitap × 4 gün × 2,5 TL)",Bu bilgi dokümanda bulunamadı.,,2.188,2.458,44.338,1153,12,0.001,2.169,0.271,stop,False,False,2.01,2.01,2026-12-07T21:11:19,qwen2.5:3b,acik,3,3 2 1,,1,0,1,0.028
+qwen2.5:3b · RAG açık,rag-05,rag,0,Ödünç alma hakkı hangi durumda askıya alınır?,"Toplam borç 50 TL'yi aşınca, borç ödenene kadar.","Ödünç alma hakkı, borç ödenene kadar askıya alınır.",,1.246,1.682,43.774,1120,19,0.001,1.221,0.434,stop,False,False,2.01,2.01,2026-12-07T21:11:21,qwen2.5:3b,acik,3,2 3,3,1,1,0,0.025
+qwen2.5:3b · RAG açık,rag-06,rag,0,Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?,En az 3 kişi; günde en fazla 3 saat.,En az 3 kişilik gruplar tarafından ayırt edilir. Bir grup günde en fazla 3 saat kullanabilir.,,1.694,2.405,41.557,1185,30,0.0,1.653,0.722,stop,False,False,2.01,2.01,2026-12-07T21:11:23,qwen2.5:3b,acik,4,1 4 3,4,1,1,0,0.036
+qwen2.5:3b · RAG açık,rag-07,rag,0,Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?,Birinci kat (sessiz çalışma salonu),Birinci katındadır.,,1.247,1.439,46.853,1264,9,0.001,1.232,0.192,stop,False,False,2.01,2.01,2026-12-07T21:11:25,qwen2.5:3b,acik,1 4,1 4,1,1,0,0,0.041
+qwen2.5:3b · RAG açık,rag-08,rag,0,Selvi Kütüphanesi'nin müdürü kimdir?,Bu bilgi dokümanda bulunamadı.,Bu bilgi dokümanda bulunamadı.,,2.265,2.528,44.838,1182,12,0.002,2.245,0.268,stop,False,False,2.01,2.01,2026-12-07T21:11:27,qwen2.5:3b,acik,,1 2 4,,,,1,0.02
+qwen2.5:3b · RAG açık,rag-09,rag,0,Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?,Bu bilgi dokümanda bulunamadı.,Bu bilgi dokümanda bulunamadı.,,1.807,2.072,45.288,1266,12,0.001,1.777,0.265,stop,False,False,2.01,2.01,2026-12-07T21:11:29,qwen2.5:3b,acik,,1 2 3,,,,1,0.033
+llama3.2:3b · RAG kapalı,rag-01,rag,0,Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?,10.00 - 20.00,"Selvi Kütüphanesi, hafta sonları 10:00 - 18:00 saatleri arasında açıktır.",,0.094,0.747,42.641,61,28,0.001,0.083,0.657,stop,False,False,2.39,2.39,2026-12-07T21:11:37,llama3.2:3b,kapali,1,,,,,,
+llama3.2:3b · RAG kapalı,rag-02,rag,0,Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?,"6 kitap, 21 gün","Lisans öğrencileri, bir semesterde en fazla 10 kitabı ödünç alabilir.",,0.089,0.602,42.844,65,22,0.001,0.082,0.513,stop,False,False,2.39,2.39,2026-12-07T21:11:38,llama3.2:3b,kapali,2,,,,,,
+llama3.2:3b · RAG kapalı,rag-03,rag,0,Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?,15 gün; uzatılamaz.,"Kütüphaneler Arası Ödünç (KAO) ile gelen kitaplar, genellikle 3 ay (90 gün) süreyle verilir. Bu süre, kütüphanelerin belirlemiş olduğu kurallara göre değişebilir. Ancak, majority olarak 3 ay süreyle verilir.
+
+KAO kitaplarının süresi uzatılabilir, ancak bu genellikle belirli koşullar altında yapılır. Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlemelidir. Kütüphaneler, bu deadline'a uymayan kitapları geri alabilir ve ödünç alıcının account'a bir penalty veya ücret ödemesi isteyebilir.
+
+Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlerken, aşağıdaki koşulları göz önünde bulundurabilir:
+
+- Kitapın geri döndürülmesi için bir deadline belirlemek.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+
+Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlerken, aşağıdaki koşulları göz önünde bulundurabilir:
+
+- Kitapın geri döndürülmesi için bir deadline belirlemek.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+
+Ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirlerken, aşağıdaki koşulları göz önünde bulundurabilir:
+
+- Kitapın geri döndürülmesi için bir deadline belirlemek.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri döndürülmesi için bir deadline belirler.
+- Kitapın geri döndürülmesi için bir deadline belirlerken, ödünç alıcı, kitapın geri dönd",,0.154,12.718,40.756,71,512,0.001,0.148,12.563,length,False,True,2.39,2.39,2026-12-07T21:11:38,llama3.2:3b,kapali,2,,,,,,
+llama3.2:3b · RAG kapalı,rag-04,rag,0,İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.),"20 TL (2 kitap × 4 gün × 2,5 TL)","İki kitabın iadesi için 4 gün geçilen sürenin 4 gün x 1 gün = 4 gün olarak hesaplanabilir. Bu sürenin gecikme ücreti için 4 gün x 0,50 TL = 2 TL olarak hesaplanabilir.",,0.172,1.677,40.512,76,61,0.001,0.149,1.506,stop,False,False,2.39,2.39,2026-12-07T21:11:51,llama3.2:3b,kapali,3,,,,,,
+llama3.2:3b · RAG kapalı,rag-05,rag,0,Ödünç alma hakkı hangi durumda askıya alınır?,"Toplam borç 50 TL'yi aşınca, borç ödenene kadar.","Ödünç alma hakkı, Türk Hukukuna göre, bir bireyin malı veya serveti ile ilgili bir meselede, mahkemece askıya alınabilir. Bu durum,以下 durumlarda gerçekleşebilir:
+
+1.  Malın veya servetin varlığı hakkında bir dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bireyin, mahkemece ödünç alma hakkının askıya alınması, malın veya servetin varlığı hakkında dava açılan bire",,0.094,12.716,40.569,57,512,0.001,0.086,12.621,length,False,True,2.39,2.39,2026-12-07T21:11:53,llama3.2:3b,kapali,3,,,,,,
+llama3.2:3b · RAG kapalı,rag-06,rag,0,Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?,En az 3 kişi; günde en fazla 3 saat.,"Grup çalışma odası, bir grup insanın aynı anda çalışması ve sosyalize olması için tasarlanan bir workspace'tır. En az kaç kişi ile çalışılabilmesi için, genellikle 4-6 kişi arasında değişmektedir. Bu sayının exact sayısı, workspace'in büyüklüğü, iş gereksinimleri ve grupın işbirliği şekliyle birlikte değişmektedir.
+
+Bir grup günde en fazla kaç saat kullanabilir? Bu da workspace'in büyüklüğü ve grupın iş gereksinimleriyle birlikte değişmektedir. Genellikle, bir grup günde 4-8 saat arasında çalışabilir. Bu süre, workspace'in büyüklüğü, grupın iş gereksinimleri ve grupın işbirliği şekline bağlı olarak değişmektedir.
+
+Ayrıca, grup çalışma odası için bazı genel öneriler de vardır:
+
+* 1-2 personelin workspace'i, 2-3 personelin workspace'i, 4-6 personelin workspace'i gibi gruplar için farklı büyüklüklerde workspace'ler tasarlanabilir.
+* Grup çalışma odası, grupların işbirliği ve sosyalize olması için tasarlanmıştır. Bu nedenle, workspace'in büyüklüğü, grupın iş gereksinimleri ve grupın işbirliği şekline bağlı olarak değişmektedir.
+* Grup çalışma odası, grupların aynı anda çalışması ve sosyalize olması için tasarlanmıştır. Bu nedenle, workspace'in büyüklüğü, grupın iş gereksinimleri ve grupın işbirliği şekline bağlı olarak değişmektedir.",,0.411,8.896,41.127,70,349,0.001,0.395,8.486,stop,False,False,2.39,2.39,2026-12-07T21:12:05,llama3.2:3b,kapali,4,,,,,,
+llama3.2:3b · RAG kapalı,rag-07,rag,0,Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?,Birinci kat (sessiz çalışma salonu),"Telefonların sessize alınmasının zorunlu olduğu salon, genellikle kamu alanlarındaki salonlar ve restoranlar gibi yerlerde, 1. kat olarak kabul edilir.",,0.1,0.996,40.244,63,36,0.001,0.082,0.895,stop,False,False,2.39,2.39,2026-12-07T21:12:14,llama3.2:3b,kapali,1 4,,,,,,
+llama3.2:3b · RAG kapalı,rag-08,rag,0,Selvi Kütüphanesi'nin müdürü kimdir?,Bu bilgi dokümanda bulunamadı.,"Selvi Kütüphanesi'nin müdürü, Selim I. Sultan'dan sonra Selanik'te bulunan Selvi Kütüphanesi'nin müdürü, Selim I. Sultan'ın veziri ve Selanik valisi olan Ahmed Piri Paşanın, babası Ahmed Piri Bey'in, babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in babası Ahmed Piri Bey'in",,0.074,12.919,39.9,56,512,0.001,0.055,12.832,length,False,True,2.39,2.39,2026-12-07T21:12:15,llama3.2:3b,kapali,,,,,,,
+llama3.2:3b · RAG kapalı,rag-09,rag,0,Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?,Bu bilgi dokümanda bulunamadı.,"Kütüphanede fotokopi çekeceğiniz sayfa başı ücreti, kütüphanenin ücret politikasına göre değişebilir. Lakin genel olarak kütüphanelerde fotokopi ücreti 0.50 TL'den 1.00 TL'ye kadar değişmektedir.",,0.14,1.791,41.184,65,68,0.017,0.089,1.651,stop,False,False,2.39,2.39,2026-12-07T21:12:28,llama3.2:3b,kapali,,,,,,,
+llama3.2:3b · RAG açık,rag-01,rag,0,Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?,10.00 - 20.00,Hafta sonu 10.00 ile 20.00 saatleri arasında açıktır.,,2.007,2.51,41.537,1024,21,0.001,1.983,0.506,stop,False,False,2.39,2.39,2026-12-07T21:12:32,llama3.2:3b,acik,1,1 2 4,1,1,1,0,0.606
+llama3.2:3b · RAG açık,rag-02,rag,0,Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?,"6 kitap, 21 gün",Lisans öğrencileri aynı anda en fazla 6 kitabı 21 gün süreyle ödünç alabilir.,,1.804,2.408,41.285,963,25,0.001,1.767,0.606,stop,False,False,2.39,2.39,2026-12-07T21:12:35,llama3.2:3b,acik,2,2 3 1,2,1,1,0,0.025
+llama3.2:3b · RAG açık,rag-03,rag,0,Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?,15 gün; uzatılamaz.,"Kütüphaneler Arası Ödünç ile gelen kitaplar 15 gün süreyle verilir. Süresi uzatılabilir, ancak bu işlemi kütüphane web sayfasındaki ""Hesabım"" bölümünden ya da ödünç verme bankosundan yapılır.",,2.109,3.661,39.881,1082,62,0.001,2.063,1.555,stop,False,False,2.39,2.39,2026-12-07T21:12:37,llama3.2:3b,acik,2,2 1,2,1,1,0,0.04
+llama3.2:3b · RAG açık,rag-04,rag,0,İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.),"20 TL (2 kitap × 4 gün × 2,5 TL)","Gecikme ücreti 2,5 TL'dir.",,1.883,2.237,41.468,988,15,0.001,1.845,0.362,stop,False,False,2.39,2.39,2026-12-07T21:12:41,llama3.2:3b,acik,3,3 2 1,3,1,1,0,0.036
+llama3.2:3b · RAG açık,rag-05,rag,0,Ödünç alma hakkı hangi durumda askıya alınır?,"Toplam borç 50 TL'yi aşınca, borç ödenene kadar.","Toplam borcu 50 TL'yi aşan kullanıcının ödünç alma hakkı, borç ödenene kadar askıya alınır.",,1.135,1.939,38.301,976,31,0.007,1.078,0.809,stop,False,False,2.39,2.39,2026-12-07T21:12:43,llama3.2:3b,acik,3,2 3,3,1,1,0,0.031
+llama3.2:3b · RAG açık,rag-06,rag,0,Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?,En az 3 kişi; günde en fazla 3 saat.,En az 3 kişilik gruplar ile bir grup günde en fazla 3 saat kullanabilir.,,1.541,2.084,40.702,1010,22,0.001,1.442,0.541,stop,False,False,2.39,2.39,2026-12-07T21:12:45,llama3.2:3b,acik,4,1 4 3,4,1,1,0,0.031
+llama3.2:3b · RAG açık,rag-07,rag,0,Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?,Birinci kat (sessiz çalışma salonu),Bu bilgi dokümanda bulunamadı.,,1.117,1.352,42.419,1073,10,0.002,1.084,0.236,stop,False,False,2.39,2.39,2026-12-07T21:12:47,llama3.2:3b,acik,1 4,1 4,,1,0,1,0.039
+llama3.2:3b · RAG açık,rag-08,rag,0,Selvi Kütüphanesi'nin müdürü kimdir?,Bu bilgi dokümanda bulunamadı.,Bu bilgi dokümanda bulunamadı.,,1.923,2.151,43.777,1019,10,0.001,1.905,0.228,stop,False,False,2.39,2.39,2026-12-07T21:12:49,llama3.2:3b,acik,,1 2 4,,,,1,0.023
+llama3.2:3b · RAG açık,rag-09,rag,0,Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?,Bu bilgi dokümanda bulunamadı.,Bu bilgi dokümanında fotokopi ücreti information bulunamadı.,,1.692,2.091,41.565,1086,17,0.002,1.583,0.409,stop,False,False,2.39,2.39,2026-12-07T21:12:51,llama3.2:3b,acik,,1 2 3,,,,1,0.025
+gemma2:2b · RAG kapalı,rag-01,rag,0,Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?,10.00 - 20.00,"Üzgünüm, henüz bu bilgileri bulamadım.  Selvi Kütüphanesi'nin haftasonu açılış saatlerini öğrenmek için lütfen kütüphanenin web sitesini veya telefonunu kontrol edebilirsiniz. 
+",,0.139,1.253,47.568,48,53,0.001,0.13,1.114,stop,False,False,1.79,1.79,2026-12-07T21:12:56,gemma2:2b,kapali,1,,,,,,
+gemma2:2b · RAG kapalı,rag-02,rag,0,Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?,"6 kitap, 21 gün","Üzgünüm, bu soruyu yanıtlayamam. Lisans öğrencileri için ödünç alma süreleri ve kitap sayıları, üniversiteye ve öğrenciye göre değişiklik gösterebilir. 
+
+Ödünç alma konusunda daha fazla bilgi edinmek için, lütfen üniversitenizin veya öğrenci hizmetleri departmanına başvurun. 
+",,0.47,2.127,50.078,52,83,0.001,0.46,1.657,stop,False,False,1.79,1.79,2026-12-07T21:12:57,gemma2:2b,kapali,2,,,,,,
+gemma2:2b · RAG kapalı,rag-03,rag,0,Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?,15 gün; uzatılamaz.,"Kütüphaneler arası ödünç, **genellikle 14 gün** süreyle verilir. 
+
+**Süresi uzatabilir mi?**
+
+Evet, **süreyi uzatmak için bazı kriterlere bağlı olarak** mümkündür. Örneğin:
+
+* **Kütüphane kurumunun kendi kurallarına göre** uzatma imkanı olabilir. 
+* **Ödünç süresinin uzatılması için** başvurulabilir. 
+* **Ödünç süresinin uzatılması için** başvuruda bulunulması gerekebilir. 
+
+Ödünç süresinin uzatılması için **kütüphane personelinden bilgi almak** en doğru yol olacaktır. 
+",,0.133,3.347,50.714,58,163,0.001,0.127,3.214,stop,False,False,1.79,1.79,2026-12-07T21:13:00,gemma2:2b,kapali,2,,,,,,
+gemma2:2b · RAG kapalı,rag-04,rag,0,İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.),"20 TL (2 kitap × 4 gün × 2,5 TL)","Öğrenci, 4 gün gecikme ücreti ödeyecek. 
+
+**Not:** Bu bilgi, öğrencinin iade tarihinden ve ödeme tarihinden bağımsız olarak, genel bir bilgi sunmaktadır. 
+",,0.136,1.189,49.386,63,52,0.001,0.129,1.053,stop,False,False,1.79,1.79,2026-12-07T21:13:03,gemma2:2b,kapali,3,,,,,,
+gemma2:2b · RAG kapalı,rag-05,rag,0,Ödünç alma hakkı hangi durumda askıya alınır?,"Toplam borç 50 TL'yi aşınca, borç ödenene kadar.","Ödünç alma hakkı, **genellikle** **işveren ve işçi arasında** **belirlenen bir anlaşma** veya **işveren tarafından belirlenen bir kurallar** çerçevesinde **sorunsuz bir şekilde** **askıya alınır**. 
+
+**Ödünç alma hakkı askıya alınması için bazı durumlarda:**
+
+* **İşveren ve işçi arasında anlaşmazlık:** Ödünç alma hakkı konusunda anlaşmazlıklar ortaya çıkabilir. 
+* **İşveren tarafından belirlenen kurallar:** İşveren, ödünç alma hakkı konusunda belirli kurallar koyabilir. Bu kurallar, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir. 
+* **Ödünç alma hakkı kullanılmayan işçi:** Ödünç alma hakkı kullanılmayan işçi, işveren tarafından belirlenen kurallara göre, ödünç alma hakkı kullanılmaması durumunda, ödünç alma hakkı askıya alınır. 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askıya alınması, işveren ve işçi arasında anlaşmazlıklar yaşanması durumunda, işveren tarafından belirlenen bir yöntem ile uygulanabilir.** 
+
+**Ödünç alma hakkı askı",,0.127,10.442,49.647,45,512,0.0,0.123,10.313,length,False,True,1.79,1.79,2026-12-07T21:13:04,gemma2:2b,kapali,3,,,,,,
+gemma2:2b · RAG kapalı,rag-06,rag,0,Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?,En az 3 kişi; günde en fazla 3 saat.,"Grup çalışma odasının ayırt edilmesi için en az kaç kişi ve en fazla kaç saat gerektiği konusunda kesin bir cevap vermek zor. Çünkü bu, birçok faktöre bağlıdır:
+
+**Faktörler:**
+
+* **Grup Konusu:**  Bir grup çalışması, işlevselliği, işbirliğini ve iletişimi nasıl etkileyecek? (Örnek:  Bir proje için, bir grup çalışması daha fazla kişiye ihtiyaç duyabilir.)
+* **Grup Boyutu:**  Grup çalışması için en az kaç kişiye ihtiyaç duyuluyor? (Örnek:  Bir grup çalışması için en az 3 kişiye ihtiyaç duyuluyor.)
+* **Grup Hedefleri:**  Hedeflenen çalışma süresi ve işlevselliği ne kadar önemli? (Örnek:  Bir grup çalışması için en fazla 2 saatlik bir çalışma süresi yeterli olabilir.)
+* **Grup Liderliği:**  Liderlik ve koordinasyonun ne kadar önemli olduğu? (Örnek:  Liderlik ve koordinasyonun önemi, grup çalışmasının süresini ve işlevselliğini etkiler.)
+
+**Örnekler:**
+
+* **Küçük Gruplar:**  3-5 kişi, belirli bir konu üzerinde çalışmak için yeterli olabilir.
+* **Orta Boy Gruplar:**  6-10 kişi, daha karmaşık işler için daha fazla işbirliği ve iletişim gerektirebilir.
+* **Büyük Gruplar:**  10'dan fazla kişi, daha geniş bir perspektif ve daha fazla işbirliği sağlayabilir.
+
+**Önemli Not:**  Grup çalışması süresi, işlevselliği ve iletişimi etkileyen önemli faktörler. 
+
+**Öneriler:**
+
+* **Hedeflerinize göre:**  Hedeflerinize göre grup çalışması süresini ve boyutunu belirleyin.
+* **Liderlik ve Koordinasyon:**  Liderlik ve koordinasyonun önemini unutmayın. 
+* **Grup Boyutu:**  Grup boyutu, işbirliğini ve iletişimi etkiler. 
+
+
+ 
+",,0.14,9.511,48.095,56,449,0.001,0.126,9.336,stop,False,False,1.79,1.79,2026-12-07T21:13:15,gemma2:2b,kapali,4,,,,,,
+gemma2:2b · RAG kapalı,rag-07,rag,0,Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?,Birinci kat (sessiz çalışma salonu),"Bu sorunun cevabı **bilgi eksikliği** nedeniyle belirlenemiyor. 
+
+Telefonların sessiz olması zorunlu olmasının sebebi, **salon binasının hangi amaçlı kullanıldığı** ve **telefon kullanımının yasak olup olmadığı** gibi faktörlerdir. 
+
+**Örneğin:**
+
+* **Özel bir salon:**  Özel bir salon, sessiz olması gerekiyorsa, telefonların sessiz olması zorunludur. 
+* **İş yeri:**  İş yeri, telefonların sessiz olması zorunlu olmayabilir. 
+* **Okul:** Okul, telefonların sessiz olması zorunlu olmayabilir. 
+
+**Telefon kullanımının yasak olup olmadığı** hakkında bilgi edinmek, sorunun cevabını bulmanıza yardımcı olacaktır. 
+",,0.149,3.636,49.317,50,172,0.001,0.133,3.488,stop,False,False,1.79,1.79,2026-12-07T21:13:24,gemma2:2b,kapali,1 4,,,,,,
+gemma2:2b · RAG kapalı,rag-08,rag,0,Selvi Kütüphanesi'nin müdürü kimdir?,Bu bilgi dokümanda bulunamadı.,"Selvi Kütüphanesi'nin müdürü **[İstediğiniz bilgiyi buraya ekleyin]**. 
+
+Lütfen daha fazla bilgi verin, örneğin:
+
+* **Kütüphanenin adı:**  Selvi Kütüphanesi'nin adı nedir? 
+* **Yer:**  Kütüphanenin nerede olduğunu bilmek yardımcı olur. 
+* **Başka bilgi:**  Kütüphanenin web sitesi veya telefon numarası gibi bilgileri paylaşabilirsiniz. 
+
+
+ 
+",,0.147,2.297,50.257,43,108,0.001,0.124,2.149,stop,False,False,1.79,1.79,2026-12-07T21:13:28,gemma2:2b,kapali,,,,,,,
+gemma2:2b · RAG kapalı,rag-09,rag,0,Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?,Bu bilgi dokümanda bulunamadı.,"Üzgünüm, ancak kütüphane ücreti konusunda bilgi sahibi değilim.  Kütüphane ücreti, şehir, kütüphane ve fotokopi hizmeti gibi birçok faktöre bağlı olarak değişir. 
+
+**Fotokopi ücretleri hakkında bilgi almak için:**
+
+* **Kütüphane web sitesini ziyaret edin:** Kütüphane web sitesi, ücreti ve hizmetleri hakkında detaylı bilgi sağlayabilir.
+* **Kütüphane personelinden bilgi alın:** Kütüphane personelinden bilgi almak en doğrudur. 
+* **Kütüphane telefon numarasını arayın:** Kütüphane telefon numarasını arayarak bilgi alabilirsiniz. 
+
+
+Umarım bu bilgiler yardımcı olur! 
+",,0.133,3.116,50.284,50,150,0.001,0.125,2.983,stop,False,False,1.79,1.79,2026-12-07T21:13:30,gemma2:2b,kapali,,,,,,,
+gemma2:2b · RAG açık,rag-01,rag,0,Selvi Kütüphanesi dönem içinde hafta sonu hangi saatlerde açıktır?,10.00 - 20.00,Hafta sonu 10.00 ile 20.00 saatleri arasında açıktır.,,1.949,2.495,49.407,1029,27,0.001,1.935,0.546,stop,False,False,1.79,1.79,2026-12-07T21:13:35,gemma2:2b,acik,1,1 2 4,1,1,1,0,0.557
+gemma2:2b · RAG açık,rag-02,rag,0,Lisans öğrencileri aynı anda en fazla kaç kitabı kaç gün süreyle ödünç alabilir?,"6 kitap, 21 gün",6 kitabı 21 gün süreyle.,,1.5,1.729,52.132,949,12,0.002,1.476,0.23,stop,False,False,1.79,1.79,2026-12-07T21:13:38,gemma2:2b,acik,2,2 3 1,2,1,1,0,0.019
+gemma2:2b · RAG açık,rag-03,rag,0,Kütüphaneler Arası Ödünç ile gelen kitap kaç gün süreyle verilir ve süresi uzatılabilir mi?,15 gün; uzatılamaz.,KAÖ ile gelen kitaplar 15 gün süreyle verilir ve süresi uzatılamaz.,,1.732,2.244,49.055,1086,25,0.0,1.698,0.51,stop,False,False,1.79,1.79,2026-12-07T21:13:39,gemma2:2b,acik,2,2 1,2,1,1,0,0.025
+gemma2:2b · RAG açık,rag-04,rag,0,İki kitabını 4 gün geç iade eden bir öğrenci toplam ne kadar gecikme ücreti öder? (Rezerv kitabı değil.),"20 TL (2 kitap × 4 gün × 2,5 TL)",Bu bilgi dokümanda bulunamadı.,,1.605,1.837,51.694,1015,12,0.001,1.582,0.232,stop,False,False,1.79,1.79,2026-12-07T21:13:42,gemma2:2b,acik,3,3 2 1,,1,0,1,0.034
+gemma2:2b · RAG açık,rag-05,rag,0,Ödünç alma hakkı hangi durumda askıya alınır?,"Toplam borç 50 TL'yi aşınca, borç ödenene kadar.","Toplam borcu 50 TL'yi aşan kullanıcılar ödünç alma hakkı, borç ödenene kadar askıya alınır.",,0.981,1.775,46.663,985,37,0.001,0.928,0.793,stop,False,False,1.79,1.79,2026-12-07T21:13:44,gemma2:2b,acik,3,2 3,3,1,1,0,0.03
+gemma2:2b · RAG açık,rag-06,rag,0,Grup çalışma odasını ayırtmak için en az kaç kişi gerekir ve bir grup günde en fazla kaç saat kullanabilir?,En az 3 kişi; günde en fazla 3 saat.,"En az 3 kişi, bir grup günde en fazla 3 saat.",,1.694,2.07,50.249,1009,19,0.001,1.589,0.378,stop,False,False,1.79,1.79,2026-12-07T21:13:45,gemma2:2b,acik,4,1 4 3,4,1,1,0,0.036
+gemma2:2b · RAG açık,rag-07,rag,0,Telefonların sessize alınmasının zorunlu olduğu salon binanın kaçıncı katındadır?,Birinci kat (sessiz çalışma salonu),Bu bilgi dokümanda bulunamadı.,,0.983,1.246,45.595,1075,12,0.001,0.974,0.263,stop,False,False,1.79,1.79,2026-12-07T21:13:48,gemma2:2b,acik,1 4,1 4,,1,0,1,0.024
+gemma2:2b · RAG açık,rag-08,rag,0,Selvi Kütüphanesi'nin müdürü kimdir?,Bu bilgi dokümanda bulunamadı.,Bu bilgi dokümanda bulunamadı.,,1.614,1.85,50.635,1024,12,0.0,1.584,0.237,stop,False,False,1.79,1.79,2026-12-07T21:13:49,gemma2:2b,acik,,1 2 4,,,,1,0.015
+gemma2:2b · RAG açık,rag-09,rag,0,Kütüphanede fotokopi çektirmenin sayfa başı ücreti ne kadardır?,Bu bilgi dokümanda bulunamadı.,Bu bilgi dokümanda bulunamadı.,,1.803,2.031,51.464,1108,12,0.0,1.745,0.233,stop,False,False,1.79,1.79,2026-12-07T21:13:51,gemma2:2b,acik,,1 2 3,,,,1,0.02

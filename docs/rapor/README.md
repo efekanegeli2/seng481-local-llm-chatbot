@@ -14,11 +14,17 @@ Yazım kuralları şablonun ikinci sayfasındadır; final dosyada o sayfa silini
 
 ## Nasıl çalışıyoruz?
 
-1. Rapor editörü (@eymenaslan-gh) şablonu Google Drive'a yükleyip Google Dokümanlar olarak açar
-   ve düzenleme linkini #21'e yazar. Herkes kendi bölümünü bu tek ortak kopyada yazar;
-   ayrı kopyalar üzerinde çalışmayın.
-2. Word kullanacaksanız Başvurular → **Resim Yazısı Ekle** ile şekil/tablo yazısı ekleyin ve
-   bitince İçindekiler alanına sağ tıklayıp **Alanı Güncelleştir** deyin.
-3. Şekillerin PNG halleri `docs/figures/` klasörüne de konur.
-4. Teslimden önce (#32) ortak kopya Word/PDF olarak indirilir; yönerge metinleri ve
-   "Yazım Kuralları" sayfası silinir.
+1. Her bölüm sahibi kendi bölümünü bu klasörde Markdown olarak yazar ve PR ile ekler
+   (ör. `bolum-1-2-giris-arkaplan.md`, `03-sistem-mimarisi.md`). Başlıklar şablondakiyle aynıdır:
+   `## 4. Deneyler ve Sonuçlar`, `### 4.1 Deney kurulumu` …
+2. Şekiller `docs/figures/` klasörüne PNG olarak konur ve `![açıklama](../figures/ad.png)` ile
+   eklenir. Yazılar `**Şekil N:** …` ve `**Tablo N:** …` biçimindedir; şekil yazısı altta, tablo
+   yazısı üstte.
+3. Kaynaklar bölüm dosyasının sonunda `## Kaynakça` altında IEEE biçiminde listelenir.
+4. Rapor editörü (#32) bölümleri `scripts/rapor_birlestir.py` ile şablona yerleştirir; numaralar
+   tek sıraya çevrilir → `SENG481_P02_Rapor_Taslak.docx`. Ortak numaralar ve bölüm sahiplerine
+   notlar: [birlestirme-notlari.md](birlestirme-notlari.md).
+5. PDF: `scripts/rapor_pdf.py` taslağı LibreOffice ile açar, İçindekiler ve şekil/tablo listelerini
+   günceller ve PDF'e çevirir (Word gerekmez; LibreOffice'in Python'u ile çalışır, kullanımı dosyanın
+   başında). Word ile de olur: alanlara sağ tık → **Alanı Güncelleştir**, sonra PDF olarak kaydet.
+   Teslimden önce taslak notları ve yönerge metinleri silinmiş olmalıdır.

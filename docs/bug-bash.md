@@ -22,7 +22,33 @@ $pytestDizini = Join-Path (Get-Location) ("data/pytest-" + [guid]::NewGuid().ToS
 .\.venv\Scripts\python.exe -m pytest -q --basetemp=$pytestDizini
 ```
 
+## 7 Aralık düzeltme ve bulgu kaydı
+
+| Bulgu | Durum |
+|---|---|
+| Her yanıtta ilk tokenın yaklaşık 2–3 saniye gecikmesi | Windows, `localhost` için önce IPv6 adresini deniyordu. [PR #70](https://github.com/efekanegeli2/seng481-local-llm-chatbot/pull/70) varsayılan Ollama adresini `127.0.0.1` yapıyor. Aynı bilgisayarda model bellekteyken ilk token yaklaşık **2,3 sn’den 0,24 sn’ye** düştü. Yeniden başlatma sonrası ilk soruda **5,42 sn** ölçüldü ve bunun yaklaşık **5,2 sn’si** model yüklemeydi. Düzeltme 7 Aralık 2026 tarihinde main dalına birleşti. |
+| Belge sohbetinde kısa takip sorusu | “Kaç gün?” sorusu önceki turdaki bağlamı kullanmadı. [Hata #76](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/76) |
+| Gecikme ücreti sorusunda yanlış “bulunamadı” | Sayfa 3 aramada gelmesine rağmen yanıt bulunamadı. [Hata #77](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/77) |
+| Model değiştirme | Model seçiciyi bulamayan katılımcılar oldu. Özellik [#9](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/9) kapsamında. |
+
+İlk token gözleminin anket puanlarıyla ilişkisi ve ölçüm koşulları [kullanıcı testi raporunda](kullanici-testi.md#45-kullanıcı-testi) yer alır. [PR #71](https://github.com/efekanegeli2/seng481-local-llm-chatbot/pull/71) ile kayda alınan 7 Aralık prova süreleri de #70 öncesinde ölçüldü.
+
 ## Açık doğrulamalar
 
-- #24’teki beş katılımcının geri bildirimi geldikten sonra yeni bulgular yeniden üretilebilirlik ve demo etkisine göre önceliklendirilecek. Demo akışını engelleyen hatalar önce ele alınır.
-- Tam demo provasında çevrimdışı açılış, persona ve model seçimi (#9), kayıtlı sohbeti yeniden açma (#11) ve dışa aktarma (#15) ekip dalları birleştiğinde doğrulanacak.
+- [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı. Dört pilot dışı yanıtın [özeti](kullanici-testi.md#45-kullanıcı-testi) ve bu testten açılan iki hata kaydı hazır.
+- #70 birleşti. Demo makinesinde model bellekteyken ilk token süresi tekrar ölçülecek. Yerel ayarlarda `localhost` yazıyorsa adres farkı ölçümde kayda geçirilecek.
+- #11 ve #15 birleşti. Tam demo provasında geçmiş ve dışa aktarma kontrol edilebilir. Persona ve model seçimi sahneleri #9’a bağlı.
+
+## 8 Aralık belge sohbeti düzeltmeleri ve prova
+
+| Bulgu | Sonuç |
+|---|---|
+| [#76 — Kısa takip sorusu](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/76) | Aynı belge sohbetindeki “Kaç gün?” sorusu önceki konuyu kullanıyor. Örnek PDF’den **21 gün** ve **s. 2** alındı. Bağımsız yeni soru ve yeni sohbet önceki bağlamı taşımıyor. |
+| [#77 — Geç iade ücreti](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/77) | Model sınırlılığı. Arama doğru sayfayı (s. 3) getirdiği hâlde model yanlış “bulunamadı” yanıtı verdi. Cevabın kaynakta bulunduğu sorularda bu davranış [#23 değerlendirmesinde](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/23) %14–29 oranında ölçüldü. |
+| Belgede cevabı olmayan soru | Müdürün adı sorusuna “Bu bilgi dokümanda bulunamadı.” yanıtı verildi. Kaynak kutusu açılmadı. |
+
+Windows’ta gerçek Ollama ve Streamlit AppTest ile iki teknik prova tamamlandı. Provalarda serbest sohbet, belge sohbeti, SQLite geçmişini yeniden açma ve Markdown/JSON çıktıları doğrulandı. Kod Yardımcısı personası ve iki model karşılaştırması mevcut Ollama istemcisi üzerinden denendi. Ayrı bir tarayıcı oturumunda örnek PDF arayüzden yüklenip indekslendi ve kısa takip sorusunun önceki konuyla yanıtlandığı doğrulandı. Tam canlı provadaki persona ve model seçimi kontrolleri [#9](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/9) arayüzü birleşince yapılabilecek.
+
+Demoda örnek belgedeki kitap sınırı sorusu kullanılacak.
+
+Rapor testlerinin bağımlılığı da kurularak tüm pytest paketi çalıştırıldı ve **318 test geçti**. Kullanıcı testi [#24](https://github.com/efekanegeli2/seng481-local-llm-chatbot/issues/24) tamamlandı.

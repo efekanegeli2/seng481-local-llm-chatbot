@@ -4,7 +4,7 @@ Bu bölümde geliştirilen uygulamanın bileşenleri, bileşenler arasındaki ve
 
 ## 3.1 Genel mimari
 
-Uygulama, tek bir bilgisayarda çalışan üç katmandan oluşur: kullanıcı arayüzü, uygulama mantığını içeren Python modülleri ve bu modüllerin kullandığı yerel servisler ile veri depoları. Bileşenler ve aralarındaki veri akışı Şekil 1'de gösterilmiştir. Büyük dil modeli (LLM) Ollama üzerinde yerel olarak çalıştığından, varsayılan kurulumda kullanıcının mesajları ve yüklediği belgeler cevap üretmek için dış bir servise gönderilmez. Modeller bir kez indirildikten sonra cevap üretimi internet bağlantısı gerektirmez.
+Uygulama, tek bir bilgisayarda çalışan üç katmandan oluşur: kullanıcı arayüzü, uygulama mantığını içeren Python modülleri ve bu modüllerin kullandığı yerel servisler ile veri depoları. Bileşenler ve aralarındaki veri akışı Şekil 1'de gösterilmiştir. LLM, Ollama üzerinde yerel olarak çalıştığından, varsayılan kurulumda kullanıcının mesajları ve yüklediği belgeler cevap üretmek için dış bir servise gönderilmez. Modeller bir kez indirildikten sonra cevap üretimi internet bağlantısı gerektirmez.
 
 ![Sistem mimarisi](../figures/mimari.png)
 
@@ -13,20 +13,21 @@ Uygulama, tek bir bilgisayarda çalışan üç katmandan oluşur: kullanıcı ar
 Uygulamanın iki çalışma modu vardır:
 
 - **Serbest sohbet:** Kullanıcının mesajı, sistem promptu ve önceki mesajlarla birleştirilir. Oluşan mesaj listesi bağlam penceresine sığacak biçimde kırpılır ve modele gönderilir. Cevap, üretildikçe ekrana yazılır.
-- **Dokümanla sohbet:** Soruya en yakın metin parçaları vektör veritabanından bulunur ve soruyla birlikte modele verilir. Cevabın altında dayandığı belge ve PDF dosyalarında sayfa numarası gösterilir. Bu mod, Erişimle Zenginleştirilmiş Üretim (RAG) yaklaşımını kullanır.
+- **Dokümanla sohbet:** Soruya en yakın metin parçaları vektör veritabanından bulunur ve soruyla birlikte modele verilir. Cevabın altında dayandığı belge ve PDF dosyalarında sayfa numarası gösterilir. Bu mod, RAG yaklaşımını kullanır.
 
-İki modda da başarılı her soru-cevap çifti SQLite veritabanına kaydedilir. Modüllerin görevleri Tablo 1'de özetlenmiştir.
+İki modda da başarılı her soru-cevap çifti SQLite veritabanına kaydedilir. Modüllerin görevleri Tablo 2'de özetlenmiştir.
 
-**Tablo 1:** Uygulama modülleri ve görevleri
+**Tablo 2:** Uygulama modülleri ve görevleri
 
 | Modül | Görev |
 |---|---|
 | `app/main.py` | Sayfa düzeni, sohbet akışı, geçmiş sohbetler listesi |
-| `app/llm_client.py` | Ollama ile iletişim, akışlı cevap, embedding, hata çevirimi |
+| `app/llm_client.py` | Ollama ile iletişim, akışlı cevap, gömme, hata çevirimi |
 | `app/history.py` | Token tahmini, bağlam penceresine sığdırma, özetleme |
 | `app/prompts.py` | Sistem promptları, personalar, RAG şablonu |
 | `app/rag/` | Belge okuma ve parçalama (`loader.py`), indeksleme (`indexer.py`), arama ve kaynaklı cevap (`retriever.py`), belge arayüzü (`ui.py`) |
 | `app/storage.py` | Sohbetlerin SQLite'ta saklanması |
+| `app/export.py` | Sohbetin Markdown ve JSON olarak dışa aktarılması |
 | `app/metrics.py` | İlk token süresi, toplam süre ve token/saniye ölçümü |
 | `app/config.py` | Ayarların okunması ve doğrulanması |
 
@@ -34,13 +35,13 @@ Mimaride modeller ile uygulama arasına tek bir geçiş noktası konmuştur: hi�
 
 ## 3.2 Teknoloji yığını
 
-Teknolojiler seçilirken üç ölçüt gözetilmiştir: yerel çalışabilmek, 8 GB bellekli bir dizüstü bilgisayarda kullanılabilmek ve altı kişilik bir ekibin kısa sürede kurup geliştirebilmesi. Seçimler ve gerekçeleri Tablo 2'de verilmiştir.
+Teknolojiler seçilirken üç ölçüt gözetilmiştir: yerel çalışabilmek, 8 GB bellekli bir dizüstü bilgisayarda kullanılabilmek ve altı kişilik bir ekibin kısa sürede kurup geliştirebilmesi. Seçimler ve gerekçeleri Tablo 3'te verilmiştir.
 
-**Tablo 2:** Kullanılan teknolojiler ve seçim gerekçeleri
+**Tablo 3:** Kullanılan teknolojiler ve seçim gerekçeleri
 
 | Teknoloji | Kullanım amacı | Seçim gerekçesi |
 |---|---|---|
-| Ollama [1] | Modelleri indirme ve çalıştırma | macOS, Windows ve Linux'ta çalışır; sohbet ve embedding modellerini aynı yerel HTTP arayüzünden sunar |
+| Ollama [1] | Modelleri indirme ve çalıştırma | macOS, Windows ve Linux'ta çalışır; sohbet ve gömme modellerini aynı yerel HTTP arayüzünden sunar |
 | `qwen2.5:3b` | Varsayılan sohbet modeli | 8 GB bellekte tamamen GPU'da çalışır; ön denemede hız ve Türkçe kalitesi dengeli bulunmuştur (Bölüm 2.4) |
 | `nomic-embed-text` [2] | Metin parçalarını ve soruları vektöre çevirme | Ollama ile çalışır; yaklaşık 270 MB boyutuyla sohbet modeliyle birlikte kullanılabilir |
 | Streamlit [3] | Web arayüzü | Arayüz Python ile yazılır; sohbet bileşenleri ve akışlı yazdırma hazırdır |
@@ -72,7 +73,7 @@ Kırpma yapıldığında kullanıcıya kısa bir not gösterilir. Son mesaj tek 
 
 ## 3.4 Kullanıcı arayüzü
 
-Arayüz, Streamlit ile tek sayfa olarak geliştirilmiştir. Kenar çubuğunda sohbet modu seçimi, "Yeni sohbet" düğmesi ve geçmiş sohbetler bulunur. Ana alanda ise mesajlar ve mesaj giriş kutusu yer alır. Serbest sohbet ekranı Şekil 2'de gösterilmiştir. Örnekte model, önceki mesajda verilen iki bilgiyi sonraki soruda kullanmıştır.
+Arayüz, Streamlit ile tek sayfa olarak geliştirilmiştir. Kenar çubuğunda sohbet modu seçimi, "Yeni sohbet" düğmesi, geçmiş sohbetler ve açık sohbeti dışa aktarma düğmeleri bulunur. Ana alanda ise mesajlar ve mesaj giriş kutusu yer alır. Serbest sohbet ekranı Şekil 2'de gösterilmiştir. Örnekte model, önceki mesajda verilen iki bilgiyi sonraki soruda kullanmıştır.
 
 ![Serbest sohbet ekranı](../figures/arayuz-sohbet.png)
 
@@ -130,13 +131,13 @@ Cevap bağlamda yoksa modelden "Bu bilgi dokümanda bulunamadı." yazması isten
 
 Streamlit kodu farklı iş parçacıklarında çalıştırabildiğinden ortak bir veritabanı bağlantısı paylaşılmaz; her işlem kendi bağlantısını açar.
 
-> **[Güncellenecek, #15]** Sohbeti Markdown/JSON olarak dışa aktarma henüz geliştirilmedi. Görev birleştirilince buraya bir paragraf eklenecek.
+**Dışa aktarma.** Açık sohbet, kenar çubuğundaki "Dışa aktar" bölümünden Markdown ya da JSON dosyası olarak indirilebilir. Dosyanın başında sohbet başlığı, model, sohbet modu ve dışa aktarma zamanı bulunur; serbest sohbette persona, kayıtlı sohbetlerde başlangıç zamanı da eklenir. Ardından mesajlar sırayla, cevapların performans ölçümleri ve dokümanla sohbette dayandıkları kaynaklarla birlikte yazılır. Sistem promptu dosyaya eklenmez. Markdown dosyası okunmak, JSON dosyası ise başka programlarla işlenmek içindir.
 
 ## 3.8 Test yaklaşımı
 
-Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 259 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
+Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 296 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
 
-- **Birim testleri:** Bağlam kırpma, parçalama, prompt oluşturma, ayar okuma, hata çevirimi ve ölçüm hesapları tek başına sınanır.
+- **Birim testleri:** Bağlam kırpma, parçalama, prompt oluşturma, ayar okuma, hata çevirimi, dışa aktarma ve ölçüm hesapları tek başına sınanır.
 - **Veri katmanı testleri:** SQLite ve ChromaDB, her testte oluşturulan geçici klasörlerle çalıştırılır. Böylece kullanıcının gerçek verilerine dokunmadan kaydetme, silme ve yeniden açma davranışı doğrulanır.
 - **Arayüz testleri:** Streamlit'in `AppTest` aracıyla mesaj gönderme, hata gösterme, sohbeti yeniden açma, yeniden adlandırma ve silme akışları tarayıcı açılmadan denenir.
 
@@ -146,7 +147,7 @@ Geliştirme, GitHub üzerinde görev başına ayrı dal ve çekme isteği (pull 
 
 ## Bu bölümün kaynakları
 
-> **[Birleştirme notu]** Numaralar bu bölüme özeldir; ortak kaynakçada metindeki ilk geçiş sırasına göre yeniden verilecek (#32).
+> **[Birleştirme notu]** Kaynak numaraları bu bölüme özeldir; ortak kaynakçada metindeki ilk geçiş sırasına göre yeniden verilecek (#32).
 
 [1] Ollama, "Ollama," 2026. [Çevrimiçi]. Erişim: https://ollama.com [Erişim tarihi: 6 Ara 2026].
 
