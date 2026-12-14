@@ -29,7 +29,7 @@ Yerel modellerin de sınırlılıkları vardır. Küçük modeller, bulut modell
 Bu projenin amacı, açık kaynaklı bir LLM ile tamamen kullanıcının bilgisayarında çalışan, Türkçe destekli bir sohbet uygulaması geliştirmek ve farklı açık modelleri sıradan bir dizüstü bilgisayar üzerinde hız ve cevap kalitesi açısından karşılaştırmaktır. Uygulama şu özellikleri içerir:
 
 - Çok turlu sohbet ve akışlı (streaming) cevap gösterimi,
-- Ollama'da yüklü modeller arasında arayüzden geçiş ve temperature, en fazla token sayısı gibi üretim ayarları,
+- Ollama'da yüklü modeller arasında arayüzden geçiş ve sıcaklık (temperature), en fazla token sayısı gibi üretim ayarları,
 - Hazır sistem promptları (personalar) ve Türkçe cevap kuralları,
 - Sohbet geçmişinin SQLite veritabanında kalıcı olarak saklanması ve dışa aktarılması,
 - PDF ve TXT belgeleri yükleyip bu belgeler hakkında soru sorma (RAG) ve cevabın dayandığı kaynak sayfanın gösterilmesi,
@@ -106,7 +106,7 @@ Varsayılan modeli seçmek için ekipteki 8 GB'lık bir dizüstü bilgisayarda (
 
 Bu sonuçlara göre **qwen2.5:3b varsayılan model** olarak seçilmiştir. Ön denemede bu modelin Türkçesi gemma2:2b ile benzer düzeydedir. Seçimde belirleyici olan üç özelliği vardır: 8 GB bellekte tamamen GPU'da çalışması, 32K'lık bağlam penceresiyle (gemma2:2b'de 8K) RAG için yeterli alan sağlaması ve değerlendirilen aileler arasında en geniş çok dilli eğitime sahip olması [6]. Daha hafif ve daha hızlı bir seçenek olarak gemma2:2b, karşılaştırma modeli olarak da llama3.2:3b arayüzde seçilebilir. Phi-3-mini Türkçede kullanılamadığı için, Mistral 7B ise qwen2.5:7b ile aynı hızda çalışmasına rağmen Türkçesi daha zayıf olduğu için elenmiştir. qwen2.5:7b, 16 GB veya daha fazla belleğe sahip makinelerde "kalite modu" olarak kullanılabilir.
 
-Bölüm 4'teki kör puanlamalı karşılaştırma bu seçimi açık bir şekilde ne doğrulamış ne de çürütmüştür. gemma2:2b ortalama kalite puanında (1–5 ölçeğinde 3,60'a karşı 3,28) özellikle mantık ve genel bilgi sorularıyla öne geçmiştir; bu karşılaştırma tek puanlayıcıya dayanmaktadır. qwen2.5:3b ise Türkçe dil ve kod sorularında, ayrıca iki puanlayıcının değerlendirdiği belgeye dayalı sorularda (doğru cevap oranı %89'a karşı %78) daha iyi sonuç vermiştir. Modellerin hızları birbirine yakındır. Uygulamanın temel işlevleri Türkçe sohbet ve belgeye dayalı cevap verme olduğundan qwen2.5:3b varsayılan model olarak korunmuştur. gemma2:2b, genel bilgi ve mantık sorularında daha iyi sonuç veren daha hafif bir seçenektir.
+Bölüm 4'teki kör puanlamalı karşılaştırma bu seçimi ne kesin olarak doğrulamış ne de çürütmüştür. gemma2:2b ortalama kalite puanında (1–5 ölçeğinde 3,60'a karşı 3,28) özellikle mantık ve genel bilgi sorularıyla öne geçmiştir; bu karşılaştırma tek puanlayıcıya dayanmaktadır. qwen2.5:3b ise Türkçe dil ve kod sorularında, ayrıca iki puanlayıcının değerlendirdiği belgeye dayalı sorularda (doğru cevap oranı %89'a karşı %78) daha iyi sonuç vermiştir. Modellerin hızları birbirine yakındır. Uygulamanın temel işlevleri Türkçe sohbet ve belgeye dayalı cevap verme olduğundan qwen2.5:3b varsayılan model olarak korunmuştur. gemma2:2b, genel bilgi ve mantık sorularında daha iyi sonuç veren daha hafif bir seçenektir.
 
 ## Kaynakça (Bölüm 1–2)
 

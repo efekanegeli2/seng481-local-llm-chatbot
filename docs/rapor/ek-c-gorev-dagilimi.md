@@ -1,6 +1,6 @@
 # Ek C. Görev Dağılımı
 
-Proje, GitHub üzerinde görev (issue) ve değişiklik isteği (pull request) temelinde altı kişiyle yürütülmüştür. Tablo 11, proje panosundaki görevlerin ekip üyelerine dağılımını gösterir. Birden fazla kişinin çalıştığı görevler ilgili herkeste yazılmıştır.
+Proje, GitHub üzerinde görev (issue) ve çekme isteği (pull request) temelinde altı kişiyle yürütülmüştür. Tablo 11, proje panosundaki görevlerin ekip üyelerine dağılımını gösterir. Birden fazla kişinin çalıştığı görevler ilgili herkeste yazılmıştır.
 
 **Tablo 11:** Ekip üyelerinin görevleri
 

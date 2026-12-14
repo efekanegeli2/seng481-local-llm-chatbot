@@ -39,7 +39,7 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
 - [x] **Terim birliği:** "embedding" yerine "gömme" kullanılıyor (ilk geçiş 2.3'te açıklanıyor).
 - [x] **3.7 dışa aktarma:** #64 birleşti, paragraf eklendi; `app/export.py` Tablo 2'ye girdi.
 - [x] **3.4 ve 3.5:** Ayarlar, persona seçimi ve durdurma yazıldı; Şekil 2 yenilendi.
-- [ ] **3.8 test sayısı:** 344 olarak güncellendi (`python-docx` kuruluyken); teslimden hemen önce
+- [ ] **3.8 test sayısı:** 348 olarak güncellendi (`python-docx` kuruluyken); teslimden hemen önce
   yeniden kontrol edilmeli.
 
 ## Bölüm 4–5 (@VarnaToent0)
@@ -67,7 +67,9 @@ Bölüm tamamlandı: [`04-05-deneyler-tartisma.md`](04-05-deneyler-tartisma.md) 
 - Ekip bölümleri Google Docs yerine repoda Markdown olarak yazıyor; bu yüzden final dosya
   script ile üretilecek. `docs/rapor/Bolum_1-2_Giris_ArkaPlan.docx` `.md` dosyasının bir
   kopyası; kaynak olarak `.md` kullanılıyor, ikisi ayrışırsa `.md` geçerli.
-- Kapak bilgileri (ad soyad, öğrenci no, üniversite, öğretim üyesi) şablonda hâlâ `[ … ]`;
-  herkesin kendi satırını doldurması gerekiyor.
+- Kapak: adlar Ek C'den yazıldı. Öğrenci numaraları, üniversite, fakülte/bölüm ve öğretim üyesi
+  `scripts/rapor_birlestir.py` içindeki `COVER` ve `TEAM` bölümüne yazılır; boş kalanlar için script uyarır.
 - Teslimden önce taslak notları (`[Taslak notu …]`, `[BEKLİYOR: …]`) ve yönerge metinleri silinmeli.
+- Son okuma (15 Ara): mod adı her yerde "dokümanla sohbet", "temperature" yerine "sıcaklık"; M3 hızı
+  her yerde 36–47 token/sn.
 - Word'de açınca İçindekiler ve şekil/tablo listeleri için alana sağ tık → **Alanı Güncelleştir**.

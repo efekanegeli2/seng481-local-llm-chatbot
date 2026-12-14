@@ -1,6 +1,6 @@
 # 4. Deneyler ve Sonuçlar
 
-Bu bölümde, uygulamada kullanılabilecek üç açık kaynak modelin hız ve cevap kalitesi bakımından karşılaştırıldığı deney, belgeyle sohbet (RAG) modunun değerlendirmesi ve kullanıcı testinin sonuçları sunulmaktadır.
+Bu bölümde, uygulamada kullanılabilecek üç açık kaynak modelin hız ve cevap kalitesi bakımından karşılaştırıldığı deney, dokümanla sohbet (RAG) modunun değerlendirmesi ve kullanıcı testinin sonuçları sunulmaktadır.
 
 ## 4.1 Deney kurulumu
 
@@ -92,7 +92,7 @@ Kategoriler arasında en zayıf alan, üç model için de Türkçe dil bilgisi s
 
 İki soruda da cevabı içeren parça ilk sırada gelmiştir. Ancak ilgisiz parçaların benzerlik puanları da 0,68–0,69 aralığındadır; doğru parça ile diğerleri arasındaki fark küçüktür. Bu nedenle uygulamada sabit bir benzerlik eşiği kullanılmamış, en benzer dört parça modele verilmiştir (Bölüm 3).
 
-**RAG açık ve kapalı karşılaştırması.** Soru setindeki dokümana özgü dokuz soru, üç modele bir kez belge verilmeden (RAG kapalı), bir kez de belgeyle sohbet modunda (RAG açık) sorulmuş, böylece 54 cevap elde edilmiştir. Soruların yedisinin cevabı belgede bulunmakta, ikisininki bulunmamaktadır; bu iki soruda beklenen davranış, bilginin bulunamadığını söylemektir. Cevapları iki ekip üyesi, model adını ve RAG koşulunu görmeden, doğruluk (1–5) ve halüsinasyon (var/yok) bakımından puanlamıştır. İki puanlayıcının doğruluk ortalaması en az 4 olan cevaplar doğru sayılmıştır.
+**RAG açık ve kapalı karşılaştırması.** Soru setindeki dokümana özgü dokuz soru, üç modele bir kez belge verilmeden (RAG kapalı), bir kez de dokümanla sohbet modunda (RAG açık) sorulmuş, böylece 54 cevap elde edilmiştir. Soruların yedisinin cevabı belgede bulunmakta, ikisininki bulunmamaktadır; bu iki soruda beklenen davranış, bilginin bulunamadığını söylemektir. Cevapları iki ekip üyesi, model adını ve RAG koşulunu görmeden, doğruluk (1–5) ve halüsinasyon (var/yok) bakımından puanlamıştır. İki puanlayıcının doğruluk ortalaması en az 4 olan cevaplar doğru sayılmıştır.
 
 Ham puanlarda iki puanlayıcının doğruluk korelasyonu 0,64'tür ve cevapların %70'inde fark en fazla 1 puandır; halüsinasyonda cevapların %87'sinde aynı karar verilmiştir (Cohen kappa 0,74). Puanlayıcılardan biri en yüksek puan olarak 4'ü kullandığını belirttiği için bu puanlar 5'e çevrilmiş (korelasyon 0,67), ardından ortak kurallar uygulanmış ve kalan farklar uzlaşmayla giderilmiştir. Sonuçlar uzlaşma sonrası puanlara dayanır; yapılan bütün değişiklikler `eval/puanlama_rag/README.md` dosyasında kayıtlıdır. Formda sorulan akıcılık ve Türkçe ölçütlerinde uyum çok düşük olduğundan bu ölçütler raporlanmamıştır.
 
@@ -116,7 +116,7 @@ Arama adımı, cevabı belgede bulunan yedi sorunun tamamında gerekli sayfalar�
 
 ## 4.5 Kullanıcı testi
 
-Uygulama ekip dışından dört katılımcıyla denenmiştir. Katılımcılar serbest sohbet, model değiştirme ve belgeyle sohbet görevlerini yapmış, ardından bir Google Forms anketini doldurmuştur. Formdaki beşinci yanıt ekip içi pilot olduğu için sonuçlara katılmamıştır. Sonuçlar katılımcıların kendi beyanlarına dayanır; formda cihaz ve uygulama sürümü kaydedilmemiştir.
+Uygulama ekip dışından dört katılımcıyla denenmiştir. Katılımcılar serbest sohbet, model değiştirme ve dokümanla sohbet görevlerini yapmış, ardından bir Google Forms anketini doldurmuştur. Formdaki beşinci yanıt ekip içi pilot olduğu için sonuçlara katılmamıştır. Sonuçlar katılımcıların kendi beyanlarına dayanır; formda cihaz ve uygulama sürümü kaydedilmemiştir.
 
 **Tablo 5:** Kullanıcı testinde görevlerin tamamlanma durumu (4 katılımcı)
 
@@ -124,14 +124,14 @@ Uygulama ekip dışından dört katılımcıyla denenmiştir. Katılımcılar se
 |---|---|---|---|
 | Serbest sohbet | 3 | 1 | 0 |
 | Model değiştirme | 1 | 1 | 2 |
-| Belgeyle sohbet | 3 | 1 | 0 |
+| Dokümanla sohbet | 3 | 1 | 0 |
 
-Serbest sohbet ve belgeyle sohbet görevlerini bütün katılımcılar tamamlamış, model değiştirmeyi ise iki kişi tamamlayamamıştır (Tablo 5). 1–5 ölçeğinde kullanım kolaylığı 3,75 (medyan 4), algılanan yanıt hızı 3,50 (medyan 4), yanıt kalitesi 2,75 (medyan 2,5) ortalama puan almıştır. En düşük puanın yanıt kalitesinde çıkması, Bölüm 4.3'teki bulgularla uyumludur.
+Serbest sohbet ve dokümanla sohbet görevlerini bütün katılımcılar tamamlamış, model değiştirmeyi ise iki kişi tamamlayamamıştır (Tablo 5). 1–5 ölçeğinde kullanım kolaylığı 3,75 (medyan 4), algılanan yanıt hızı 3,50 (medyan 4), yanıt kalitesi 2,75 (medyan 2,5) ortalama puan almıştır. En düşük puanın yanıt kalitesinde çıkması, Bölüm 4.3'teki bulgularla uyumludur.
 
 Açık uçlu yanıtlarda bildirilen sorunlar ve yapılanlar şöyledir:
 
 - **Model seçici bulunamadı:** Test sırasında arayüzde model seçimi yoktu. Sonradan kenar çubuğuna model, persona, sıcaklık ve cevap uzunluğu ayarları eklenmiştir.
-- **Kısa takip soruları önceki soruya bağlanmıyordu:** Belgeyle sohbette "Kaç gün?" gibi sorular artık önceki sorunun konusuyla birlikte aranmaktadır.
+- **Kısa takip soruları önceki soruya bağlanmıyordu:** Dokümanla sohbette "Kaç gün?" gibi sorular artık önceki sorunun konusuyla birlikte aranmaktadır.
 - **Her cevaptan önce yaklaşık 3 saniye bekleniyordu:** Gecikmenin Windows'ta `localhost` adresinin çözümlenmesinden kaynaklandığı bulunmuştur. Adres `127.0.0.1` yapılınca ekibin ölçtüğü ilk token süresi, model bellekteyken yaklaşık 2,3 saniyeden 0,24 saniyeye inmiştir.
 - **Belgede bulunan bilgiye "bulunamadı" denmesi, hatalı hesap ve dil karışması:** Bunlar küçük modellerin sınırlılığı olarak değerlendirilmiş ve giderilmemiştir (Bölüm 4.3 ve 4.4).
 
@@ -141,17 +141,17 @@ Belgede bulunmayan bir bilgi için cevap uydurulmaması ise olumlu bulunmuştur.
 
 ## 5.1 Bulguların yorumu
 
-**Hız seçimi belirlemiyor.** Ekran kartlı bir dizüstü bilgisayarda üç model de saniyede 100 token'ın üzerinde üretim yapmış ve neredeyse anında cevap vermeye başlamıştır. Bu donanımda model seçimini hız değil, cevap kalitesi ve Türkçe başarımı belirlemektedir. Ekip üyelerinin farklı donanımlarında yapılan ön ölçümler (Bölüm 2.4) ise hızın bilgisayara göre büyük ölçüde değiştiğini göstermektedir; 8 GB birleşik belleğe sahip bir bilgisayarda aynı modeller 35–47 token/sn hızda çalışmıştır. 7B parametreli modeller ise bu tür makinelerde belleğe sığmadığı için birkaç kat yavaşlamaktadır.
+**Hız seçimi belirlemiyor.** Ekran kartlı bir dizüstü bilgisayarda üç model de saniyede 100 token'ın üzerinde üretim yapmış ve neredeyse anında cevap vermeye başlamıştır. Bu donanımda model seçimini hız değil, cevap kalitesi ve Türkçe başarımı belirlemektedir. Ekipteki başka bir bilgisayarda yapılan ön ölçümler (Bölüm 2.4) ise hızın bilgisayara göre büyük ölçüde değiştiğini göstermektedir; 8 GB birleşik belleğe sahip bu bilgisayarda aynı modeller 36–47 token/sn hızda çalışmıştır. 7B parametreli modeller ise bu tür makinelerde belleğe sığmadığı için birkaç kat yavaşlamaktadır.
 
 **Cevap uzunluğu ve talimata uyum.** Kesilen cevaplar ve cevap uzunluğu farkları, küçük modellerin "kısa ve net cevap ver" talimatına farklı ölçüde uyduğunu göstermektedir. `qwen2.5:3b` en kısa cevapları vermiş ve hiçbir cevabı sınıra ulaşmamıştır; `llama3.2:3b` ise basit bir soruda bile tekrar döngüsüne girebilmiştir.
 
-**Varsayılan model.** Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir. Kalite sonuçlarında ise `gemma2:2b` öndedir (3,60'a karşı 3,28) ve fark özellikle doğruluk ölçütündedir. Buna karşılık `qwen2.5:3b` Türkçe dil (2,81'e karşı 2,62) ve kod (3,94'e karşı 3,89) kategorilerinde küçük farklarla, belgeye dayalı sorularda ise daha belirgin biçimde (doğru cevapta %89'a karşı %78) öndedir. Uygulamanın temel işlevleri Türkçe sohbet ve belgeyle sohbet olduğundan `qwen2.5:3b` varsayılan model olarak korunmuştur. Farklar küçük, örneklem dar ve kalite puanları tek puanlayıcıya dayalı olduğu için bu karar kesin bir üstünlük anlamına gelmez; `gemma2:2b` genel bilgi ve mantık sorularında daha iyi sonuç veren bir seçenek olarak arayüzden seçilebilir.
+**Varsayılan model.** Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir. Kalite sonuçlarında ise `gemma2:2b` öndedir (3,60'a karşı 3,28) ve fark özellikle doğruluk ölçütündedir. Buna karşılık `qwen2.5:3b` Türkçe dil (2,81'e karşı 2,62) ve kod (3,94'e karşı 3,89) kategorilerinde küçük farklarla, belgeye dayalı sorularda ise daha belirgin biçimde (doğru cevapta %89'a karşı %78) öndedir. Uygulamanın temel işlevleri Türkçe sohbet ve dokümanla sohbet olduğundan `qwen2.5:3b` varsayılan model olarak korunmuştur. Farklar küçük, örneklem dar ve kalite puanları tek puanlayıcıya dayalı olduğu için bu karar kesin bir üstünlük anlamına gelmez; `gemma2:2b` genel bilgi ve mantık sorularında daha iyi sonuç veren bir seçenek olarak arayüzden seçilebilir.
 
-**RAG'ın katkısı.** Bölüm 2.4'teki ön denemede altı modelin hiçbiri "Türkiye'nin en uzun nehri" sorusuna doğru cevap verememiş, var olmayan nehir adları üretmiştir. Küçük modellerin bilgi sorularındaki bu halüsinasyon eğilimi, cevabın belgeye dayandırıldığı RAG modunun temel gerekçesidir. Bölüm 4.4'teki sonuçlar bu gerekçeyi desteklemektedir: RAG ile doğru cevap oranı %0–11'den %67–89'a çıkmış, halüsinasyon oranı %44–100'den %0–11'e inmiştir. Bunun karşılığında modeller zaman zaman aşırı temkinli davranmakta, belgede bulunan bilgiye de "bulunamadı" diyebilmektedir. Bir bilgi kaynağında eksik cevap, kaynağı olmayan yanlış bir cevaptan daha az zararlı olduğu için bu kabul edilebilir bir dengedir.
+**RAG'ın katkısı.** Bölüm 2.4'teki ön denemede altı modelin hiçbiri "Türkiye'nin en uzun nehri" sorusuna doğru cevap verememiş, bazıları var olmayan nehir adları üretmiştir. Küçük modellerin bilgi sorularındaki bu halüsinasyon eğilimi, cevabın belgeye dayandırıldığı RAG modunun temel gerekçesidir. Bölüm 4.4'teki sonuçlar bu gerekçeyi desteklemektedir: RAG ile doğru cevap oranı %0–11'den %67–89'a çıkmış, halüsinasyon oranı %44–100'den %0–11'e inmiştir. Bunun karşılığında modeller zaman zaman aşırı temkinli davranmakta, belgede bulunan bilgiye de "bulunamadı" diyebilmektedir. Bir bilgi kaynağında eksik cevap, kaynağı olmayan yanlış bir cevaptan daha az zararlı olduğu için bu kabul edilebilir bir dengedir.
 
 ## 5.2 Sınırlılıklar
 
-- **Tek bilgisayar.** Hız ölçümleri tek bir ekran kartlı bilgisayarda yapılmıştır; sonuçlar ekran kartı olmayan ya da daha az belleğe sahip bilgisayarlara doğrudan genellenemez.
+- **Tek bilgisayar.** Bölüm 4'teki hız ölçümleri tek bir ekran kartlı bilgisayarda yapılmıştır; sonuçlar ekran kartı olmayan ya da daha az belleğe sahip bilgisayarlara doğrudan genellenemez.
 - **Ölçüm koşullarına duyarlılık.** Aynı deney, bilgisayar pille çalışırken ve arka planda uygulama açıkken tekrarlandığında üretim hızları %17–47 oranında düşmüştür. Raporlanan değerler şarja takılı ve arka planda başka model yüklü değilken yapılan ölçümdür; günlük kullanımda hız daha düşük olabilir.
 - **Küçük soru seti.** Karşılaştırma 27 soruyla yapılmıştır; kategori başına 6–7 soru, kategoriler arası farkların güvenilir biçimde ayırt edilmesi için azdır.
 - **Puanlayıcı sayısı.** Model karşılaştırmasındaki kalite puanları tek puanlayıcıya dayanmaktadır; bu nedenle puanlayıcılar arası uyum ölçülememiştir.

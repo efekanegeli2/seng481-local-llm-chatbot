@@ -38,7 +38,7 @@ def test_built_draft_has_all_sections_and_continuous_references(tmp_path):
     out = tmp_path / "taslak.docx"
     warnings = rb.build(out)
     # Bölüm dosyası ya da resmi henüz main'e gelmemiş bölümler yer tutucuyla basılır; başka uyarı olmamalı.
-    allowed = ("Bölüm dosyası henüz yok", "Resim bulunamadı")
+    allowed = ("Bölüm dosyası henüz yok", "Resim bulunamadı", "Kapakta boş alan")
     assert [w for w in warnings if not w.startswith(allowed)] == []
     d = docx.Document(str(out))
     headings = [p.text for p in d.paragraphs if p.style.name == "Heading 1"]
@@ -90,3 +90,24 @@ def test_appendix_a_is_read_with_code_blocks(tmp_path):
     code = next(p for p in following if "streamlit run app/main.py" in p.text)
     assert code.runs[0].font.name == rb.CODE_FONT
     assert "```" not in "\n".join(p.text for p in paragraphs)
+
+
+def _cover(path):
+    d = docx.Document(str(path))
+    return [p.text for p in d.paragraphs[:16]], [[c.text for c in r.cells] for r in d.tables[0].rows[1:]]
+
+
+def test_cover_is_filled_from_script(tmp_path, monkeypatch):
+    monkeypatch.setattr(rb, "COVER", {key: f"dolu {i}" for i, key in enumerate(rb.COVER)})
+    monkeypatch.setattr(rb, "TEAM", {login: (name, "123") for login, (name, _) in rb.TEAM.items()})
+    warnings = rb.build(tmp_path / "t.docx")
+    texts, team = _cover(tmp_path / "t.docx")
+    assert not [w for w in warnings if w.startswith("Kapakta")]
+    assert {"dolu 0", "dolu 1", "dolu 2"} <= set(texts)
+    assert len(team) == 6 and not any("[" in cell for row in team for cell in row)
+
+
+def test_empty_cover_fields_are_reported(tmp_path, monkeypatch):
+    monkeypatch.setattr(rb, "COVER", {key: "" for key in rb.COVER})
+    warnings = [w for w in rb.build(tmp_path / "t.docx") if w.startswith("Kapakta")]
+    assert len(warnings) == 1 and "[Üniversite adı]" in warnings[0]

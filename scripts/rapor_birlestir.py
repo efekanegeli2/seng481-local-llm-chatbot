@@ -96,6 +96,21 @@ EXTRA_REFERENCES = {
         "[Erişim tarihi: 6 Ara 2026].",
 }
 
+# Kapak. Boş bırakılan alan şablondaki [ … ] hâliyle kalır ve script uyarır.
+COVER = {
+    "[Üniversite adı]": "",
+    "[Fakülte] · [Bölüm]": "",
+    "Öğretim üyesi: [Ad Soyad]": "",  # ör. "Öğretim üyesi: Dr. Ad Soyad"
+}
+TEAM = {  # GitHub adı -> (ad soyad, öğrenci no)
+    "@efekanegeli2": ("Efekan Egeli", ""),
+    "@cakarburkayy": ("Burkay Çakar", ""),
+    "@eymenaslan-gh": ("Eymen Aslan", ""),
+    "@nisattm": ("Nisa Atım", ""),
+    "@cerenyuksels": ("Ceren Yüksel", ""),
+    "@VarnaToent0": ("Efekan Coşkun", ""),
+}
+
 ABSTRACT = (
     "Bulut tabanlı büyük dil modelleri (LLM) kullanımı kolaylaştırsa da gönderilen verinin gizliliği, "
     "kullanım başına maliyet ve internet bağımlılığı gibi sorunlar doğurur. Bu projede, açık ağırlıklı "
@@ -107,10 +122,10 @@ ABSTRACT = (
     "soruyla karşılaştırılan üç modelin (qwen2.5:3b, gemma2:2b, llama3.2:3b) üretim hızı saniyede 100 "
     "token'ın üzerinde ve birbirine çok yakın çıkmıştır. Tek puanlayıcıyla yapılan kör puanlamada en yüksek "
     "ortalamayı gemma2:2b almış (3,60/5), üç model için de en zayıf alan Türkçe dil bilgisi olmuştur. "
-    "qwen2.5:3b, Türkçe ve belgeye dayalı sorularda önde olduğu için varsayılan model seçilmiştir. Belgeye "
+    "qwen2.5:3b, Türkçe ve belgeye dayalı sorularda önde olduğu için varsayılan model olarak korunmuştur. Belgeye "
     "özgü dokuz soruda RAG, doğru cevap oranını %0–11'den %67–89'a çıkarmış, halüsinasyon oranını "
-    "%44–100'den %0–11'e indirmiştir. Dört kişilik kullanıcı testinde temel görevler tamamlanmış, en düşük "
-    "puanı yanıt kalitesi almıştır. Sonuçlar, yerel bir sohbet uygulamasının sıradan donanımda kullanılabilir "
+    "%44–100'den %0–11'e indirmiştir. Dört kişilik kullanıcı testinde bütün katılımcılar sohbet görevlerini "
+    "tamamlamış, en düşük puanı yanıt kalitesi almıştır. Sonuçlar, yerel bir sohbet uygulamasının sıradan donanımda kullanılabilir "
     "hızda çalıştığını, doğruluğunun ise belge desteğiyle belirgin biçimde arttığını göstermektedir."
 )
 KEYWORDS = "büyük dil modeli, yerel LLM, Ollama, erişimle zenginleştirilmiş üretim (RAG), chatbot, Türkçe"
@@ -260,6 +275,25 @@ def shade(cell, fill):
     cell._tc.get_or_add_tcPr().append(shd)
 
 
+TABLE_WIDTH_CM = 16.0  # A4, 2,5 cm kenar boşlukları
+
+
+def column_widths(rows: list[list[str]], font_size: int) -> list[float]:
+    """Sütun genişlikleri (cm): önce en uzun sözcük sığar, kalan alan metin uzunluğuna göre paylaşılır."""
+    columns = [[re.sub(r"\*\*", "", text) for text in column] for column in zip(*rows)]
+
+    def longest_word(text: str) -> float:
+        # Satır yalnızca boşlukta bölünür; eş aralıklı yazı (`kod`) daha geniştir.
+        return max((len(w.strip("`")) * (1.2 if "`" in w else 1) for w in text.split()), default=1)
+
+    least = [max(map(longest_word, column)) * font_size * 0.0205 + 0.45 for column in columns]
+    if sum(least) >= TABLE_WIDTH_CM:
+        return [w * TABLE_WIDTH_CM / sum(least) for w in least]
+    weights = [max(map(len, column)) ** 0.7 for column in columns]
+    spare = TABLE_WIDTH_CM - sum(least)
+    return [w + spare * weight / sum(weights) for w, weight in zip(least, weights)]
+
+
 def add_table(doc, rows):
     cells = [[c.strip() for c in row.strip().strip("|").split("|")] for row in rows]
     header, body = cells[0], [r for r in cells[2:]]
@@ -277,8 +311,14 @@ def add_table(doc, rows):
         new = table.add_row().cells
         for cell, text in zip(new, row):
             add_inline(cell.paragraphs[0], text)
+    widths = column_widths([header, *body], small)
+    table.autofit = False
+    for column, width in zip(table.columns, widths):
+        column.width = Cm(width)
     for row in table.rows:
-        for cell in row.cells:
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))  # satır iki sayfaya bölünmez
+        for cell, width in zip(row.cells, widths):
+            cell.width = Cm(width)
             p = cell.paragraphs[0]
             p.paragraph_format.line_spacing = 1.0
             p.paragraph_format.space_after = Pt(2)
@@ -415,11 +455,32 @@ def strip_after_cover(doc):
             remove = True
 
 
+def fill_cover(doc, warnings: list[str]):
+    """Kapaktaki [ … ] alanlarını COVER ve TEAM ile doldurur; boş kalanları tek uyarıda toplar."""
+    missing = []
+    for p in doc.paragraphs:
+        if p.text in COVER:
+            if COVER[p.text]:
+                p.runs[0].text = COVER[p.text]
+            else:
+                missing.append(p.text)
+    for row in doc.tables[0].rows[1:]:
+        name, number, login = row.cells
+        for cell, value in zip((name, number), TEAM.get(login.text, ("", ""))):
+            if value:
+                cell.paragraphs[0].runs[0].text = value
+            else:
+                missing.append(f"{login.text} {cell.text}")
+    if missing:
+        warnings.append("Kapakta boş alan: " + ", ".join(missing))
+
+
 # --------------------------------------------------------------------------- birleştirme
 def build(output: Path = OUTPUT) -> list[str]:
     warnings: list[str] = []
     doc = Document(str(TEMPLATE))
     strip_after_cover(doc)
+    fill_cover(doc, warnings)
 
     doc.add_paragraph("Özet", style="Heading 1")
     doc.add_paragraph(ABSTRACT)
