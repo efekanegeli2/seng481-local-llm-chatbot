@@ -346,6 +346,9 @@ def chat_turn(client, store, history_key, store_mode, messages, document_mode, i
             close_turn()
             st.error(str(exc))
             return
+        except Exception:
+            close_turn()  # beklenmedik hata, Durdur değil (Streamlit'in durdurması BaseException'dır): yarım tur eklenmesin
+            raise
         finally:
             stop_slot.empty()
         close_turn()

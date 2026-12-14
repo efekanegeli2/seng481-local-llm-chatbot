@@ -248,5 +248,35 @@ def test_a_failed_answer_is_not_recovered_as_stopped(monkeypatch):
 
 
 def test_stop_helpers():
-    assert stop.stopped_answer("  ") is None
     assert stop.stopped_answer("Yarım") == {"role": "assistant", "content": "Yarım", "metrics": stop.STOPPED_NOTE}
+    assert stop.stopped_answer("  ") == {"role": "assistant", "content": stop.NO_ANSWER_TEXT, "metrics": stop.STOPPED_NOTE}
+
+
+@interrupts
+def test_stopping_before_the_first_chunk_keeps_the_question(monkeypatch):
+    def chat(**_):
+        raise _Interrupted()
+        yield  # noqa: B901 (üreteç olsun)
+
+    install(monkeypatch, chat=chat, list_models=lambda: SimpleNamespace(models=[SimpleNamespace(model=settings.model)]))
+    app = open_app()
+    app.chat_input[0].set_value("Hemen durdur").run()
+    app.run()
+
+    assert not app.exception
+    assert _contents(app.session_state.messages) == ["Hemen durdur", stop.NO_ANSWER_TEXT]
+    assert _stored() == {"Hemen durdur": ["Hemen durdur", stop.NO_ANSWER_TEXT]}
+
+
+def test_an_unexpected_error_is_not_recovered_as_a_stopped_turn(monkeypatch):
+    def chat(**_):
+        yield SimpleNamespace(message=SimpleNamespace(content="Başladı"), eval_count=1, eval_duration=1)
+        raise ValueError("beklenmedik")
+
+    install(monkeypatch, chat=chat, list_models=lambda: SimpleNamespace(models=[SimpleNamespace(model=settings.model)]))
+    app = open_app()
+    app.chat_input[0].set_value("Merhaba").run()
+    assert app.exception  # hata ekranda görünür
+    app.run()
+
+    assert not app.session_state.messages

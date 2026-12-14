@@ -1,0 +1,25 @@
+# Her PR'da ve main'e push'ta testleri çalıştırır. Testler Ollama ya da indirilmiş model gerektirmez
+# (Ollama, embedding ve ChromaDB sahte nesnelerle taklit edilir), bu yüzden GitHub'ın boş makinesinde koşar.
+name: Testler
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q

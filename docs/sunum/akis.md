@@ -2,7 +2,7 @@
 
 Şablon: [`SENG481_P02_sunum_sablonu.pptx`](SENG481_P02_sunum_sablonu.pptx) · 13 slayt (sınır 15)
 
-> Konuşmacı dağılımı ve süreler **öneridir**; ekipçe onaylanmalı.
+> Teslim dosyası [`SENG481_P02_sunum.pptx`](SENG481_P02_sunum.pptx). Konuşmacı dağılımı ve süreler o dosyayla aynıdır; değişirse ikisini birlikte güncelleyin.
 
 ## Zaman planı
 
@@ -54,11 +54,11 @@
 | Efekan Coşkun | 8, 9 | 0:45 | 1:20 | 2:05 |
 | Burkay Çakar | — | 0:00 | 1:15 | 1:15 |
 
-## Şablonu doldururken (#30)
+## Dosya hakkında
 
-- Kesik amber çerçeveli **DOLDURULACAK** kutuları ve tablolardaki “—” hücreleri gerçek içerikle değiştirilir. Teslim dosyasında hiçbiri kalmamalı.
 - Her slaytın konuşmacısı, süresi ve söylenecekler konuşmacı notlarındadır.
 - Tema: başlıklar Cambria, metin Calibri; renkler PowerPoint temasından gelir (Tasarım → Varyantlar).
-- Slaytlardaki özellikler ve mimari proje planına dayanır; teslimden önce kodun son haliyle karşılaştırın.
+- [`SENG481_P02_sunum_sablonu.pptx`](SENG481_P02_sunum_sablonu.pptx) başlangıç şablonudur; teslim edilen dosya değildir.
+- Mimari ve özellik slaytları kodla karşılaştırılarak tamamlandı. Kod değişirse slayt 4 ve 6 yeniden kontrol edilmeli.
 
 [Canlı demo konuşma metni ve prova adımları](demo-senaryosu.md)

@@ -25,6 +25,7 @@ import streamlit as st
 
 PENDING_KEY = "pending_turn"
 STOPPED_NOTE = "⏹ Cevap durduruldu"
+NO_ANSWER_TEXT = "*Cevap gelmeden durduruldu.*"  # ilk parça gelmeden durdurulursa soru yine de sohbette kalır
 
 _active = threading.local()  # betik iş parçacığına bağlı: her oturumun kendi turu
 
@@ -71,21 +72,17 @@ def close_turn() -> None:
         pending["closed"] = True
 
 
-def stopped_answer(partial: str) -> dict | None:
-    """Kesilen cevabın sohbete eklenecek hali; hiç metin gelmediyse None."""
-    if not partial.strip():
-        return None
-    return {"role": "assistant", "content": partial, "metrics": STOPPED_NOTE}
+def stopped_answer(partial: str) -> dict:
+    """Kesilen cevabın sohbete eklenecek hali; hiç metin gelmediyse yer tutucu metin."""
+    return {"role": "assistant", "content": partial if partial.strip() else NO_ANSWER_TEXT, "metrics": STOPPED_NOTE}
 
 
 def take_stopped_turn() -> StoppedTurn | None:
-    """Önceki çalıştırma yarıda kesildiyse o turu (soru + gelen kısmi cevap) döndürür."""
+    """Önceki çalıştırma yarıda kesildiyse o turu (soru + gelen kısmi cevap ya da yer tutucu) döndürür."""
     pending = st.session_state.pop(PENDING_KEY, None)
     if not pending or pending["closed"]:
         return None
     answer = stopped_answer("".join(pending["chunks"]))
-    if answer is None:
-        return None
     return StoppedTurn(
         pending["history_key"], pending["mode"], pending["user"], answer, pending["messages"], pending["conversation_id"]
     )
