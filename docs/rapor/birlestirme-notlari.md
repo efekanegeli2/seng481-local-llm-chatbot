@@ -39,8 +39,8 @@ Bölüm 3'ün kaynak eşlemesi: [1] Ollama → [9], [2] nomic-embed-text model k
 - [x] **Terim birliği:** "embedding" yerine "gömme" kullanılıyor (ilk geçiş 2.3'te açıklanıyor).
 - [x] **3.7 dışa aktarma:** #64 birleşti, paragraf eklendi; `app/export.py` Tablo 2'ye girdi.
 - [x] **3.4 ve 3.5:** Ayarlar, persona seçimi ve durdurma yazıldı; Şekil 2 yenilendi.
-- [ ] **3.8 test sayısı:** 348 olarak güncellendi (`python-docx` kuruluyken); teslimden hemen önce
-  yeniden kontrol edilmeli.
+- [x] **3.8 test sayısı:** 348 olarak güncellendi. `python-docx` artık `requirements.txt`'te (#90), bu yüzden
+  sayı herkeste aynı; teslimden önce test eklenirse yeniden bakılmalı.
 
 ## Bölüm 4–5 (@VarnaToent0)
 
@@ -69,7 +69,9 @@ Bölüm tamamlandı: [`04-05-deneyler-tartisma.md`](04-05-deneyler-tartisma.md) 
   kopyası; kaynak olarak `.md` kullanılıyor, ikisi ayrışırsa `.md` geçerli.
 - Kapak: adlar Ek C'den yazıldı. Öğrenci numaraları, üniversite, fakülte/bölüm ve öğretim üyesi
   `scripts/rapor_birlestir.py` içindeki `COVER` ve `TEAM` bölümüne yazılır; boş kalanlar için script uyarır.
-- Teslimden önce taslak notları (`[Taslak notu …]`, `[BEKLİYOR: …]`) ve yönerge metinleri silinmeli.
+- Taslak notları (`[Taslak notu …]`, `[BEKLİYOR: …]`, `[Birleştirme notu]`) ve yönerge metinleri
+  üretilen taslakta kalmadı (15 Ara kontrolü); kalan tek `[ … ]` alanlar kapaktaki boş bilgiler.
 - Son okuma (15 Ara): mod adı her yerde "dokümanla sohbet", "temperature" yerine "sıcaklık"; M3 hızı
   her yerde 36–47 token/sn.
 - Word'de açınca İçindekiler ve şekil/tablo listeleri için alana sağ tık → **Alanı Güncelleştir**.
+  Dizinleri dolu bir Word kopyası için: `rapor_pdf.py --docx` (bkz. [README](README.md#teslim-adımları)).

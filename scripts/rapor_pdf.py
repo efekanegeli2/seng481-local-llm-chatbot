@@ -8,7 +8,10 @@ Word gerekmez. LibreOffice'in kendi Python'u ile çalıştırılır (uno modül�
 
 Varsayılan girdi docs/rapor/SENG481_P02_Rapor_Taslak.docx, çıktı aynı adla .pdf'tir; ikisi de
 argüman olarak verilebilir. Önce `python scripts/rapor_birlestir.py` ile taslak üretilmelidir.
-Script .docx dosyasını değiştirmez; arka planda geçici bir LibreOffice açıp kapatır.
+Script girdi .docx dosyasını değiştirmez; arka planda geçici bir LibreOffice açıp kapatır.
+
+`--docx` eklenirse dizinleri güncellenmiş bir Word kopyası da PDF'in yanına aynı adla (.docx)
+yazılır. Bu kopya LibreOffice ile kaydedildiği için Word'de küçük biçim farkları olabilir.
 """
 
 from __future__ import annotations
@@ -69,8 +72,8 @@ def connect(port: int):
     sys.exit("LibreOffice'e bağlanılamadı.")
 
 
-def convert(src: Path, dst: Path) -> list[tuple[str, int]]:
-    """Dizinleri günceller, PDF'i yazar; (dizin adı, satır sayısı) listesi döndürür."""
+def convert(src: Path, dst: Path, word_copy: Path | None = None) -> list[tuple[str, int]]:
+    """Dizinleri günceller, PDF'i (istenirse Word kopyasını da) yazar; (dizin adı, satır sayısı) döndürür."""
     port = free_port()
     profile = Path(tempfile.mkdtemp(prefix="rapor-pdf-"))  # açık bir LibreOffice penceresiyle çakışmasın
     proc = subprocess.Popen([
@@ -95,6 +98,8 @@ def convert(src: Path, dst: Path) -> list[tuple[str, int]]:
             lines = [line for line in index.getAnchor().getString().splitlines() if line.strip()]
             summary.append((index.getName(), len(lines)))
         doc.storeToURL(dst.resolve().as_uri(), (prop("FilterName", "writer_pdf_Export"),))
+        if word_copy is not None:
+            doc.storeToURL(word_copy.resolve().as_uri(), (prop("FilterName", "MS Word 2007 XML"),))
         doc.close(True)
         return summary
     finally:
@@ -111,13 +116,19 @@ def convert(src: Path, dst: Path) -> list[tuple[str, int]]:
 
 
 def main(argv: list[str]) -> None:
-    src = Path(argv[1]) if len(argv) > 1 else DEFAULT_INPUT
-    dst = Path(argv[2]) if len(argv) > 2 else src.with_suffix(".pdf")
+    args = [a for a in argv[1:] if a != "--docx"]
+    src = Path(args[0]) if args else DEFAULT_INPUT
+    dst = Path(args[1]) if len(args) > 1 else src.with_suffix(".pdf")
     if not src.is_file():
         sys.exit(f"Girdi yok: {src} (önce python scripts/rapor_birlestir.py)")
-    for name, count in convert(src, dst):
+    word_copy = dst.with_suffix(".docx") if "--docx" in argv else None
+    if word_copy is not None and word_copy.resolve() == src.resolve():
+        sys.exit("--docx kopyası girdinin üzerine yazılamaz; farklı bir PDF adı verin.")
+    for name, count in convert(src, dst, word_copy):
         print(f"Güncellendi: {name} ({count} satır)")
     print(f"Yazıldı: {dst}")
+    if word_copy is not None:
+        print(f"Yazıldı: {word_copy}")
 
 
 if __name__ == "__main__":
