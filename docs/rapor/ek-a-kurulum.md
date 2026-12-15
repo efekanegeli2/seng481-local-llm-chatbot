@@ -34,7 +34,7 @@ Uygulama tarayıcıda http://localhost:8501 adresinde açılır. Sohbet geçmiş
 
 ## A.4 Ayarlar ve testler
 
-Uygulama hiçbir ayar dosyası olmadan varsayılan değerlerle çalışır. Model adı, Ollama adresi, temperature, en fazla cevap uzunluğu ve bağlam uzunluğu `config.example.yaml` dosyası `config.yaml` adıyla kopyalanarak ya da ortam değişkenleriyle değiştirilebilir (ör. `CHATBOT_MODEL=gemma2:2b`). Öncelik sırası varsayılanlar, `config.yaml`, `.env` ve terminaldeki ortam değişkenleridir; sondaki geçerli olur.
+Uygulama hiçbir ayar dosyası olmadan varsayılan değerlerle çalışır. Model adı, Ollama adresi, sıcaklık, en fazla cevap uzunluğu ve bağlam uzunluğu `config.example.yaml` dosyası `config.yaml` adıyla kopyalanarak ya da ortam değişkenleriyle değiştirilebilir (ör. `CHATBOT_MODEL=gemma2:2b`). Öncelik sırası varsayılanlar, `config.yaml`, `.env` ve terminaldeki ortam değişkenleridir; sondaki geçerli olur.
 
 Otomatik testler proje klasöründe `pytest` komutuyla çalıştırılır. Testler Ollama sunucusu ya da indirilmiş model gerektirmez; Ollama, gömme modeli ve ChromaDB sahte nesnelerle taklit edilir.
 

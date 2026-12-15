@@ -124,7 +124,7 @@ Küçük dil modelleri, özellikle Türkiye'ye özgü bilgi sorularında uydurma
 3. **Vektöre çevirme:** Parçalar `nomic-embed-text` ile vektöre dönüştürülür. Model, belge ve sorgu metinleri için farklı önekler beklediğinden [2] parçalara `search_document:`, sorulara `search_query:` öneki eklenir.
 4. **Saklama:** Vektörler; parça metni, dosya adı ve varsa sayfa numarasıyla birlikte ChromaDB'ye yazılır. Dosya içeriğinin SHA-256 özeti de saklanır. Aynı dosya yeniden yüklendiğinde tekrar indekslenmez; aynı adla farklı bir içerik yüklendiğinde eski parçalar yenileriyle değiştirilir.
 
-**Cevaplama.** Soru vektöre çevrilir ve kosinüs benzerliğine göre en yakın dört parça getirilir. Parçalar bağlam penceresine sığmazsa en az benzer olanlar çıkarılır. Kalan parçalar ve soru, modele yalnızca verilen bağlamı kullanmasını söyleyen bir şablona yerleştirilir. Modelin uzun bağlamın ardından soruyu ve talimatı gözden kaçırmaması amacıyla bunlar bağlamdan sonra yazılır. Bu sıralama bir tasarım tercihidir; diğer sıralamalarla ölçülerek karşılaştırılmamıştır. Cevapların tutarlı olması için kullanıcı başka bir değer seçmedikçe temperature 0 alınır. Önceki sorular ve cevaplar modele gönderilmez. Yalnızca "Kaç gün?" gibi öznesi olmayan kısa takip soruları, belirli kalıplarla tanınarak son açık sorunun konusuyla birleştirilir; arama ve cevap bu birleşik soruyla yapılır.
+**Cevaplama.** Soru vektöre çevrilir ve kosinüs benzerliğine göre en yakın dört parça getirilir. Parçalar bağlam penceresine sığmazsa en az benzer olanlar çıkarılır. Kalan parçalar ve soru, modele yalnızca verilen bağlamı kullanmasını söyleyen bir şablona yerleştirilir. Modelin uzun bağlamın ardından soruyu ve talimatı gözden kaçırmaması amacıyla bunlar bağlamdan sonra yazılır. Bu sıralama bir tasarım tercihidir; diğer sıralamalarla ölçülerek karşılaştırılmamıştır. Cevapların tutarlı olması için kullanıcı başka bir değer seçmedikçe sıcaklık 0 alınır. Önceki sorular ve cevaplar modele gönderilmez. Yalnızca "Kaç gün?" gibi öznesi olmayan kısa takip soruları, belirli kalıplarla tanınarak son açık sorunun konusuyla birleştirilir; arama ve cevap bu birleşik soruyla yapılır.
 
 Cevap bağlamda yoksa modelden "Bu bilgi dokümanda bulunamadı." yazması istenir. Bu karar için bir benzerlik eşiği kullanılması da denenmiştir. Ancak ilgisiz sorular 0,65–0,68, ilgili sorular 0,68–0,82 aralığında benzerlik aldığından iki grubu güvenle ayıran bir eşik bulunamamış ve karar şablondaki talimata bırakılmıştır.
 
@@ -136,7 +136,7 @@ Cevap bağlamda yoksa modelden "Bu bilgi dokümanda bulunamadı." yazması isten
 
 ## 3.7 Konfigürasyon ve sohbet geçmişi
 
-**Konfigürasyon.** Model adı, Ollama adresi, temperature, en fazla token, bağlam uzunluğu ve veri yolları `config.py` üzerinden yönetilir. Uygulama hiçbir ayar dosyası olmadan varsayılan değerlerle çalışır. Değerler sırasıyla varsayılanlar, `config.yaml`, `.env` dosyası ve ortam değişkenlerinden okunur; aynı ayar birden fazla yerde tanımlıysa sonraki kaynak geçerli olur. Geçersiz değerler ve `config.yaml` içindeki bilinmeyen ayar adları açılışta açıklayıcı bir hatayla bildirilir. Kişisel ayar dosyaları sürüm kontrolüne eklenmez.
+**Konfigürasyon.** Model adı, Ollama adresi, sıcaklık, en fazla token, bağlam uzunluğu ve veri yolları `config.py` üzerinden yönetilir. Uygulama hiçbir ayar dosyası olmadan varsayılan değerlerle çalışır. Değerler sırasıyla varsayılanlar, `config.yaml`, `.env` dosyası ve ortam değişkenlerinden okunur; aynı ayar birden fazla yerde tanımlıysa sonraki kaynak geçerli olur. Geçersiz değerler ve `config.yaml` içindeki bilinmeyen ayar adları açılışta açıklayıcı bir hatayla bildirilir. Kişisel ayar dosyaları sürüm kontrolüne eklenmez.
 
 **Sohbet geçmişi.** Sohbetler SQLite'ta iki tabloda saklanır: `conversations` tablosu başlık, mod ve zaman bilgilerini; `messages` tablosu rol, içerik, performans ölçümü ve kaynakları tutar. Bir soru ile cevabı aynı işlem içinde yazılır; yazma sırasında hata olursa ikisi de kaydedilmez. Bir sohbet silindiğinde mesajları da silinir. Sohbet başlığı ilk kullanıcı mesajından üretilir ve sonradan değiştirilebilir. Uygulama yeniden başlatıldığında eski bir sohbet kenar çubuğundan açılabilir ve kaldığı yerden sürdürülebilir.
 
@@ -146,13 +146,13 @@ Streamlit kodu farklı iş parçacıklarında çalıştırabildiğinden ortak bi
 
 ## 3.8 Test yaklaşımı
 
-Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 344 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
+Uygulama, pytest ile yazılmış otomatik testlerle doğrulanmaktadır. Bu bölüm yazıldığında projede 348 test bulunuyordu ve tümü geçiyordu. Testler üç grupta toplanabilir:
 
 - **Birim testleri:** Bağlam kırpma, parçalama, prompt oluşturma, ayar okuma, hata çevirimi, dışa aktarma ve ölçüm hesapları tek başına sınanır.
 - **Veri katmanı testleri:** SQLite ve ChromaDB, her testte oluşturulan geçici klasörlerle çalıştırılır. Böylece kullanıcının gerçek verilerine dokunmadan kaydetme, silme ve yeniden açma davranışı doğrulanır.
 - **Arayüz testleri:** Streamlit'in `AppTest` aracıyla mesaj gönderme, hata gösterme, sohbeti yeniden açma, yeniden adlandırma ve silme akışları tarayıcı açılmadan denenir.
 
-Testlerde Ollama yerine önceden belirlenmiş cevaplar döndüren sahte nesneler kullanılır. Testler bu sayede model indirmeden ve modelin değişken cevaplarından etkilenmeden birkaç saniyede tamamlanır. Bu yaklaşım modelin cevap kalitesini ölçmez; kalite ve hız, gerçek modellerle yapılan deneylerde ayrıca değerlendirilir (Bölüm 4).
+Testlerde Ollama yerine önceden belirlenmiş cevaplar döndüren sahte nesneler kullanılır. Testler bu sayede model indirmeden ve modelin değişken cevaplarından etkilenmeden kısa sürede tamamlanır. Bu yaklaşım modelin cevap kalitesini ölçmez; kalite ve hız, gerçek modellerle yapılan deneylerde ayrıca değerlendirilir (Bölüm 4).
 
 Geliştirme, GitHub üzerinde görev başına ayrı dal ve çekme isteği (pull request) ile yürütülmüştür.
 
