@@ -1,7 +1,7 @@
 """Rapor bölümlerini (docs/rapor/*.md) şablona yerleştirip tek bir Word taslağı üretir. Sorumlu: #32
 
 Kullanım (proje kökünden):
-    pip install python-docx            # sadece bu script için; uygulama kullanmaz
+    pip install -r requirements.txt    # python-docx yalnızca bu script için; uygulama kullanmaz
     python scripts/rapor_birlestir.py  # -> docs/rapor/SENG481_P02_Rapor_Taslak.docx
 
 Bölüm dosyaları değiştikçe script yeniden çalıştırılır; bölüm sahiplerinin dosyalarına dokunmaz.

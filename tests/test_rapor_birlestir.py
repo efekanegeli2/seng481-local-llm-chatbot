@@ -1,4 +1,4 @@
-"""Rapor birleştirme script'i (#32). python-docx kurulu değilse atlanır (uygulama bağımlılığı değil)."""
+"""Rapor birleştirme script'i (#32). python-docx kurulu değilse atlanır; requirements.txt ile kurulur, CI'da çalışır."""
 
 import re
 import sys
