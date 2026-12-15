@@ -28,3 +28,17 @@ Yazım kuralları şablonun ikinci sayfasındadır; final dosyada o sayfa silini
    günceller ve PDF'e çevirir (Word gerekmez; LibreOffice'in Python'u ile çalışır, kullanımı dosyanın
    başında). Word ile de olur: alanlara sağ tık → **Alanı Güncelleştir**, sonra PDF olarak kaydet.
    Teslimden önce taslak notları ve yönerge metinleri silinmiş olmalıdır.
+
+## Teslim adımları
+
+1. Kapak: `scripts/rapor_birlestir.py` içindeki `COVER` (üniversite, fakülte/bölüm, öğretim üyesi)
+   ve `TEAM` (öğrenci numaraları) alanlarını doldurun.
+2. Taslağı üretin: `python scripts/rapor_birlestir.py`. "Kapakta boş alan" uyarısı çıkmamalı.
+3. PDF ve dizinleri dolu Word kopyası (Windows örneği; macOS/Linux komutları `rapor_pdf.py`'nin başında):
+
+   ```powershell
+   & "C:\Program Files\LibreOffice\program\python.exe" scripts\rapor_pdf.py docs\rapor\SENG481_P02_Rapor_Taslak.docx docs\rapor\SENG481_P02_Final_Raporu.pdf --docx
+   ```
+
+4. PDF'i baştan sona açıp kontrol edin: kapak, İçindekiler sayfa numaraları, şekiller, tablolar.
+5. `SENG481_P02_Final_Raporu.pdf` ve `.docx` dosyalarını Drive klasörüne yükleyin; teslim #33'te yapılır.
