@@ -455,6 +455,19 @@ def fill_cover(doc, warnings: list[str]):
         warnings.append("Kapakta boş alan: " + ", ".join(missing))
 
 
+HEADER_TEXT = {"Final Raporu": "Final Report"}
+
+
+def translate_headers(doc):
+    """Şablonun sayfa üst/alt bilgisindeki Türkçe metni İngilizceye çevirir."""
+    for section in doc.sections:
+        for part in (section.header, section.footer, section.first_page_header, section.first_page_footer):
+            for t in part._element.iter(qn("w:t")):
+                for tr, en in HEADER_TEXT.items():
+                    if t.text and tr in t.text:
+                        t.text = t.text.replace(tr, en)
+
+
 def set_language(doc, tag: str = LANGUAGE):
     """Belgenin ve stillerin yazım denetimi dilini ayarlar (şablon Türkçe)."""
     for element in [doc.styles.element.find(qn("w:docDefaults")), *(s.element for s in doc.styles)]:
@@ -540,6 +553,7 @@ def build(output: Path = OUTPUT) -> list[str]:
         doc.add_paragraph(f"[{guide}]", style="Yonerge")
 
     breaks_to_headings(doc)
+    translate_headers(doc)
     set_language(doc)
     doc.core_properties.title = "SENG 481 P02 Final Report"
     doc.core_properties.language = LANGUAGE

@@ -22,7 +22,7 @@ The 27 questions in the first four categories were used in the model comparison,
 
 **Table 10:** Evaluation questions and expected answers
 
-| Category | ID | Question (Turkish original, *English translation*) | Expected answer |
+| Category | ID | Question (Turkish original, English translation in italics) | Expected answer |
 |---|---|---|---|
 | General knowledge | genel-01 | Türkiye Cumhuriyeti hangi tarihte ilan edildi? *(On what date was the Republic of Türkiye proclaimed?)* | 29 October 1923 |
 | General knowledge | genel-02 | İstiklal Marşı'nın sözlerini kim yazdı? *(Who wrote the lyrics of the Turkish National Anthem?)* | Mehmet Akif Ersoy |

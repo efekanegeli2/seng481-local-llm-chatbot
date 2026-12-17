@@ -115,3 +115,5 @@ def test_report_has_no_turkish_template_text(tmp_path):
     text = "\n".join(p.text for p in d.paragraphs)
     for turkish in ("Özet", "Kaynakça", "İçindekiler", "Tablo ", "Şekil ", "Ek A.", "Çevrimiçi", "Erişim"):
         assert turkish not in text, turkish
+    headers = " ".join(p.text for s in d.sections for p in s.header.paragraphs)
+    assert "Final Report" in headers and "Raporu" not in headers
