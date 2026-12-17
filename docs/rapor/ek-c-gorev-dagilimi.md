@@ -1,14 +1,14 @@
-# Ek C. Görev Dağılımı
+# Appendix C. Task Distribution
 
-Proje, GitHub üzerinde görev (issue) ve çekme isteği (pull request) temelinde altı kişiyle yürütülmüştür. Tablo 11, proje panosundaki görevlerin ekip üyelerine dağılımını gösterir. Birden fazla kişinin çalıştığı görevler ilgili herkeste yazılmıştır.
+The project was carried out by six people on GitHub on the basis of tasks (issues) and pull requests. Table 11 shows the distribution of the tasks on the project board among the team members. Tasks on which more than one person worked are listed for everyone involved.
 
-**Tablo 11:** Ekip üyelerinin görevleri
+**Table 11:** Tasks of the team members
 
-| Ekip üyesi | Ana sorumluluk | Görevler |
+| Team member | Main responsibility | Tasks |
 |---|---|---|
-| Efekan Egeli | Proje iskeleti, LLM istemcisi, bağlam yönetimi | T1 repo iskeleti, T5 Ollama istemcisi, T10 bağlam yönetimi, T13 vektör indeksi (Efekan Coşkun ile), T19 birim testleri, T25 hata düzeltme, T28 rapor Bölüm 3, T33 final kontrol |
-| Burkay Çakar | Arayüz, kullanıcı testi | T6 sohbet arayüzü, T8 uçtan uca entegrasyon, T17 belge yükleme arayüzü, T24 kullanıcı testi, T25 hata düzeltme, T30 sunum dosyası, T34 demo senaryosu |
-| Eymen Aslan | Ayarlar, veri saklama, rapor birleştirme | T4 konfigürasyon, T11 sohbet geçmişi, T15 dışa aktarma, T21 rapor şablonu, T23 RAG puanlaması, T31 README, T32 rapor birleştirme, özet ve Bölüm 6 |
-| Nisa Atım | Promptlar, ayarlar paneli, soru seti | T7 personalar, T9 kenar çubuğu ayarları, T18 hata durumları, T20 soru seti, T23 RAG puanlaması, T26 sunum şablonu ve akışı, T36 genel prova |
-| Ceren Yüksel | Model araştırması, RAG | T3 model araştırması, T12 belge yükleme ve parçalama, T16 RAG sorgu akışı, T23 RAG değerlendirmesi, T27 rapor Bölüm 1–2, T30 slayt içerikleri |
-| Efekan Coşkun | Kurulum, ölçüm, deneyler | T2 kurulum rehberi, T13 vektör indeksi (Efekan Egeli ile), T14 performans ölçümü, T22 model karşılaştırma deneyi ve puanlaması, T29 rapor Bölüm 4–5, T35 demo makinesi ve yedek video |
+| Efekan Egeli | Project skeleton, LLM client, context management | T1 repository skeleton, T5 Ollama client, T10 context management, T13 vector index (with Efekan Coşkun), T19 unit tests, T25 bug fixing, T28 report Section 3, T33 final check |
+| Burkay Çakar | Interface, user test | T6 chat interface, T8 end-to-end integration, T17 document upload interface, T24 user test, T25 bug fixing, T30 presentation file, T34 demo script |
+| Eymen Aslan | Settings, data storage, report merging | T4 configuration, T11 chat history, T15 export, T21 report template, T23 RAG scoring, T31 README, T32 report merging, abstract and Section 6 |
+| Nisa Atım | Prompts, settings panel, question set | T7 personas, T9 sidebar settings, T18 error states, T20 question set, T23 RAG scoring, T26 presentation template and flow, T36 general rehearsal |
+| Ceren Yüksel | Model research, RAG | T3 model research, T12 document loading and chunking, T16 RAG query flow, T23 RAG evaluation, T27 report Sections 1–2, T30 slide content |
+| Efekan Coşkun | Installation, measurement, experiments | T2 installation guide, T13 vector index (with Efekan Egeli), T14 performance measurement, T22 model comparison experiment and scoring, T29 report Sections 4–5, T35 demo machine and backup video |

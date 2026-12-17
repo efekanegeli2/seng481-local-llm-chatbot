@@ -1,25 +1,25 @@
-# Ek A. Kurulum ve Çalıştırma
+# Appendix A. Installation and Running
 
-Bu ek, uygulamanın yeni bir bilgisayarda kurulup çalıştırılması için gereken adımları özetler. Ayrıntılı rehber ve sık karşılaşılan hatalar proje deposundaki `docs/KURULUM.md` ve `README.md` dosyalarındadır.
+This appendix summarises the steps needed to install and run the application on a new computer. The detailed guide and common errors are in `docs/KURULUM.md` and `README.md` in the project repository.
 
-## A.1 Gereksinimler
+## A.1 Requirements
 
-- **Donanım:** en az 8 GB RAM ve 7 GB boş disk. Ekran kartı zorunlu değildir; Ollama ekran kartı yoksa işlemciyle çalışır, ancak cevaplar daha yavaş gelir.
-- **İşletim sistemi:** Windows 10 22H2 veya üstü, güncel macOS ya da 64 bit Linux.
-- **Yazılım:** Python 3.10 veya üstü, Git ve Ollama.
+- **Hardware:** at least 8 GB of RAM and 7 GB of free disk space. A graphics card is not required; without one, Ollama runs on the CPU, but answers arrive more slowly.
+- **Operating system:** Windows 10 22H2 or later, a current macOS or 64-bit Linux.
+- **Software:** Python 3.10 or later, Git and Ollama.
 
-## A.2 Ollama ve modeller
+## A.2 Ollama and the models
 
-Ollama, https://ollama.com/download adresinden indirilip kurulur. Ardından proje klasöründe kurulum script'i çalıştırılır:
+Ollama is downloaded from https://ollama.com/download and installed. The setup script is then run in the project folder:
 
 ```
 bash scripts/setup.sh                                          # macOS / Linux
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # Windows
 ```
 
-Script, Ollama sunucusunun çalıştığını ve boş disk alanını kontrol eder, uygulamanın kullandığı dört modeli indirir (`qwen2.5:3b`, `gemma2:2b`, `llama3.2:3b` ve gömme modeli `nomic-embed-text`, toplam yaklaşık 5,8 GB) ve varsayılan modelle kısa bir Türkçe test yapar. Modeller elle de indirilebilir: `ollama pull qwen2.5:3b`.
+The script checks that the Ollama server is running and that there is enough free disk space, downloads the four models used by the application (`qwen2.5:3b`, `gemma2:2b`, `llama3.2:3b` and the embedding model `nomic-embed-text`, about 5.8 GB in total) and runs a short Turkish test with the default model. The models can also be downloaded manually: `ollama pull qwen2.5:3b`.
 
-## A.3 Uygulamayı çalıştırma
+## A.3 Running the application
 
 ```
 git clone https://github.com/efekanegeli2/seng481-local-llm-chatbot.git
@@ -30,19 +30,19 @@ pip install -r requirements.txt
 streamlit run app/main.py
 ```
 
-Uygulama tarayıcıda http://localhost:8501 adresinde açılır. Sohbet geçmişi `data/chat_history.db`, belge indeksi `chroma_db/` klasöründe saklanır; ikisi de kullanıcının bilgisayarında kalır.
+The application opens in the browser at http://localhost:8501. The chat history is stored in `data/chat_history.db` and the document index in the `chroma_db/` folder; both stay on the user's computer.
 
-## A.4 Ayarlar ve testler
+## A.4 Settings and tests
 
-Uygulama hiçbir ayar dosyası olmadan varsayılan değerlerle çalışır. Model adı, Ollama adresi, sıcaklık, en fazla cevap uzunluğu ve bağlam uzunluğu `config.example.yaml` dosyası `config.yaml` adıyla kopyalanarak ya da ortam değişkenleriyle değiştirilebilir (ör. `CHATBOT_MODEL=gemma2:2b`). Öncelik sırası varsayılanlar, `config.yaml`, `.env` ve terminaldeki ortam değişkenleridir; sondaki geçerli olur.
+The application runs with default values without any settings file. The model name, Ollama address, temperature, maximum answer length and context length can be changed by copying `config.example.yaml` to `config.yaml` or with environment variables (e.g. `CHATBOT_MODEL=gemma2:2b`). The order of precedence is the defaults, `config.yaml`, `.env` and the environment variables in the terminal; the last one wins.
 
-Otomatik testler proje klasöründe `pytest` komutuyla çalıştırılır. Testler Ollama sunucusu ya da indirilmiş model gerektirmez; Ollama, gömme modeli ve ChromaDB sahte nesnelerle taklit edilir.
+The automated tests are run with the `pytest` command in the project folder. The tests do not require an Ollama server or downloaded models; Ollama, the embedding model and ChromaDB are replaced by fake objects.
 
-## A.5 Sık karşılaşılan sorunlar
+## A.5 Common problems
 
-| Belirti | Çözüm |
+| Symptom | Solution |
 |---|---|
-| Arayüzde "Ollama'ya bağlanılamadı" hatası | Ollama uygulamasını açın; Linux'ta `ollama serve` çalıştırın. |
-| `model "…" not found` | Model indirilmemiştir: `ollama pull <model-adı>`. |
-| `ollama` komutu tanınmıyor | Kurulumdan sonra yeni bir terminal açın. |
-| Cevaplar çok yavaş | `ollama ps` ile modelin ekran kartında mı işlemcide mi çalıştığına bakın; daha küçük bir model (`gemma2:2b`) deneyin. |
+| "Ollama'ya bağlanılamadı" (*Could not connect to Ollama*) error in the interface | Open the Ollama application; on Linux run `ollama serve`. |
+| `model "…" not found` | The model has not been downloaded: `ollama pull <model-name>`. |
+| The `ollama` command is not recognised | Open a new terminal after the installation. |
+| Answers are very slow | Check with `ollama ps` whether the model runs on the graphics card or the CPU; try a smaller model (`gemma2:2b`). |

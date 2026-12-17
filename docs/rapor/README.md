@@ -18,8 +18,10 @@ Yazım kuralları şablonun ikinci sayfasındadır; final dosyada o sayfa silini
    (ör. `bolum-1-2-giris-arkaplan.md`, `03-sistem-mimarisi.md`). Başlıklar şablondakiyle aynıdır:
    `## 4. Deneyler ve Sonuçlar`, `### 4.1 Deney kurulumu` …
 2. Şekiller `docs/figures/` klasörüne PNG olarak konur ve `![açıklama](../figures/ad.png)` ile
-   eklenir. Yazılar `**Şekil N:** …` ve `**Tablo N:** …` biçimindedir; şekil yazısı altta, tablo
-   yazısı üstte.
+   eklenir. Rapor İngilizcedir (#32): yazılar `**Figure N:** …` ve `**Table N:** …` biçimindedir; şekil
+   yazısı altta, tablo yazısı üstte. Grafiklerin İngilizcesi `python eval/analiz.py rapor --dil en` ile
+   (`*_en.png`), mimari şemanınki `docs/figures/mimari_en.svg`'den üretilir. Kapak logosu
+   `docs/figures/abu-logo-en.png` (ankarabilim.edu.tr kurumsal kimlik sayfası).
 3. Kaynaklar bölüm dosyasının sonunda `## Kaynakça` altında IEEE biçiminde listelenir.
 4. Rapor editörü (#32) bölümleri `scripts/rapor_birlestir.py` ile şablona yerleştirir; numaralar
    tek sıraya çevrilir → `SENG481_P02_Rapor_Taslak.docx`. Ortak numaralar ve bölüm sahiplerine

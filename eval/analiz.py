@@ -31,6 +31,7 @@ Doğru kaynak oranı puanlanmaz, retriever'ın gösterdiği sayfalardan otomatik
     eval/results/rag_halusinasyon.csv  halüsinasyon işaretlenen cevaplar (rapor örnekleri için)
     eval/results/rag_uzlasma.csv       doğrulukta 2+ puan fark olan cevaplar
     docs/figures/rag.png
+İngilizce rapor için grafikler: rapor komutuna --dil en eklenir (hiz_en.png, rag_en.png …).
 """
 
 from __future__ import annotations
@@ -68,6 +69,35 @@ CRITERIA = ("dogruluk", "akicilik", "turkce")
 CRITERIA_LABELS = {"dogruluk": "Doğruluk", "akicilik": "Akıcılık", "turkce": "Türkçe", "puan": "Kalite"}
 CATEGORY_LABELS = {"genel": "Genel bilgi", "turkce": "Türkçe dil", "mantik": "Mantık / matematik",
                    "kod": "Kod", "rag": "Dokümana özgü"}
+# Grafik yazıları. --dil en ile İngilizce rapor için ayrı dosyalar (<ad>_en.png) çizilir; veri aynıdır.
+CHART_TEXT = {
+    "tr": {
+        "categories": CATEGORY_LABELS,
+        "speed": "Üretim hızı (token/sn, medyan)", "first_token": "İlk token süresi (sn, medyan)",
+        "higher": "↑ yüksek iyi", "lower": "↓ düşük iyi",
+        "quality_axis": "Ortalama kalite puanı (1–5)", "quality_title": "Kategoriye göre cevap kalitesi",
+        "tradeoff_title": "Hız – kalite dengesi (sağ üst daha iyi)",
+        "rag_off": "RAG kapalı", "rag_on": "RAG açık",
+        "correct": "Doğru cevap oranı (%)", "hallucination": "Halüsinasyon oranı (%)",
+    },
+    "en": {
+        "categories": {"genel": "General knowledge", "turkce": "Turkish language", "mantik": "Logic / math",
+                       "kod": "Code", "rag": "Document-specific"},
+        "speed": "Generation speed (tokens/s, median)", "first_token": "Time to first token (s, median)",
+        "higher": "↑ higher is better", "lower": "↓ lower is better",
+        "quality_axis": "Mean quality score (1–5)", "quality_title": "Answer quality by category",
+        "tradeoff_title": "Speed vs. quality (top right is better)",
+        "rag_off": "RAG off", "rag_on": "RAG on",
+        "correct": "Correct answer rate (%)", "hallucination": "Hallucination rate (%)",
+    },
+}
+
+
+def figure_name(name: str, lang: str) -> str:
+    """hiz.png -> hiz_en.png (Türkçe dosya adları değişmez)."""
+    return name if lang == "tr" else name.replace(".png", f"_{lang}.png")
+
+
 SHEET_COLUMNS = ["kod", "soru_id", "kategori", "soru", "beklenen", "degerlendirme_notu", "cevap",
                  *CRITERIA, "yorum"]
 # Sabit sırada kategorik renkler (dataviz varsayılan paleti, açık zemin). Renk modele bağlıdır,
@@ -244,14 +274,15 @@ def _style(ax) -> None:
     ax.set_axisbelow(True)
 
 
-def plot_speed(speed: pd.DataFrame, colors: dict[str, str], path: Path) -> None:
+def plot_speed(speed: pd.DataFrame, colors: dict[str, str], path: Path, lang: str = "tr") -> None:
     """İki küçük panel: üretim hızı (tok/s) ve ilk token süresi; ikisi ayrı ölçek."""
     import matplotlib.pyplot as plt
 
     models = list(speed.sort_values("tok_s_med").index)
     fig, axes = plt.subplots(1, 2, figsize=(9, 0.6 * len(models) + 1.6), sharey=True)
-    panels = [("tok_s_med", "Üretim hızı (token/sn, medyan)", "{:.0f}", "↑ yüksek iyi"),
-              ("ilk_token_med_s", "İlk token süresi (sn, medyan)", "{:.2f}", "↓ düşük iyi")]
+    t = CHART_TEXT[lang]
+    panels = [("tok_s_med", t["speed"], "{:.0f}", t["higher"]),
+              ("ilk_token_med_s", t["first_token"], "{:.2f}", t["lower"])]
     for ax, (col, title, fmt, hint) in zip(axes, panels):
         values = speed.loc[models, col]
         ax.barh(models, values, height=0.55, color=[colors[m] for m in models])
@@ -267,20 +298,22 @@ def plot_speed(speed: pd.DataFrame, colors: dict[str, str], path: Path) -> None:
     plt.close(fig)
 
 
-def plot_quality_by_category(by_category: pd.DataFrame, colors: dict[str, str], path: Path) -> None:
+def plot_quality_by_category(by_category: pd.DataFrame, colors: dict[str, str], path: Path,
+                             lang: str = "tr") -> None:
     import matplotlib.pyplot as plt
 
-    categories = [c for c in CATEGORY_LABELS if c in by_category.columns]
+    t = CHART_TEXT[lang]
+    categories = [c for c in t["categories"] if c in by_category.columns]
     models = sorted(by_category.index)
     width = 0.8 / len(models)
     fig, ax = plt.subplots(figsize=(max(6, 1.6 * len(categories) + 2), 4))
     for i, m in enumerate(models):
         xs = [j + (i - (len(models) - 1) / 2) * width for j in range(len(categories))]
         ax.bar(xs, by_category.loc[m, categories], width=width * 0.92, color=colors[m], label=m)
-    ax.set_xticks(range(len(categories)), [CATEGORY_LABELS[c] for c in categories])
+    ax.set_xticks(range(len(categories)), [t["categories"][c] for c in categories])
     ax.set_ylim(0, 5)
-    ax.set_ylabel("Ortalama kalite puanı (1–5)", color=TEXT_2, fontsize=9)
-    ax.set_title("Kategoriye göre cevap kalitesi", fontsize=11, color=TEXT, loc="left")
+    ax.set_ylabel(t["quality_axis"], color=TEXT_2, fontsize=9)
+    ax.set_title(t["quality_title"], fontsize=11, color=TEXT, loc="left")
     ax.yaxis.grid(True, color=GRID, linewidth=0.8)
     ax.legend(frameon=False, fontsize=9, ncol=len(models), loc="upper left", bbox_to_anchor=(0, -0.1))
     _style(ax)
@@ -289,18 +322,20 @@ def plot_quality_by_category(by_category: pd.DataFrame, colors: dict[str, str], 
     plt.close(fig)
 
 
-def plot_speed_vs_quality(speed: pd.DataFrame, quality: pd.DataFrame, colors: dict[str, str], path: Path) -> None:
+def plot_speed_vs_quality(speed: pd.DataFrame, quality: pd.DataFrame, colors: dict[str, str], path: Path,
+                          lang: str = "tr") -> None:
     import matplotlib.pyplot as plt
 
+    t = CHART_TEXT[lang]
     both = speed.join(quality, how="inner")
     fig, ax = plt.subplots(figsize=(6, 4.2))
     for m, r in both.iterrows():
         ax.scatter(r["tok_s_med"], r["puan"], s=90, color=colors[m], edgecolor="white", linewidth=2, zorder=3)
         ax.annotate(m, (r["tok_s_med"], r["puan"]), xytext=(8, 4), textcoords="offset points",
                     fontsize=9, color=TEXT)
-    ax.set_xlabel("Üretim hızı (token/sn, medyan)", color=TEXT_2, fontsize=9)
-    ax.set_ylabel("Ortalama kalite puanı (1–5)", color=TEXT_2, fontsize=9)
-    ax.set_title("Hız – kalite dengesi (sağ üst daha iyi)", fontsize=11, color=TEXT, loc="left")
+    ax.set_xlabel(t["speed"], color=TEXT_2, fontsize=9)
+    ax.set_ylabel(t["quality_axis"], color=TEXT_2, fontsize=9)
+    ax.set_title(t["tradeoff_title"], fontsize=11, color=TEXT, loc="left")
     ax.set_ylim(1, 5)
     ax.set_xlim(0, both["tok_s_med"].max() * 1.25 if len(both) else 1)
     ax.grid(True, color=GRID, linewidth=0.8)
@@ -382,14 +417,15 @@ def rag_summary(answers: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("model")
 
 
-def plot_rag(summary: pd.DataFrame, path: Path) -> None:
+def plot_rag(summary: pd.DataFrame, path: Path, lang: str = "tr") -> None:
     """İki panel: doğru cevap oranı ve halüsinasyon oranı; her modelde RAG kapalı ve açık yan yana."""
     import matplotlib.pyplot as plt
 
     models = sorted(summary["temel_model"].unique())
-    series = [("kapali", "RAG kapalı", "#8c8c8c"), ("acik", "RAG açık", SERIES_COLORS[0])]
-    panels = [("dogru_cevap", "Doğru cevap oranı (%)", "↑ yüksek iyi"),
-              ("halusinasyon", "Halüsinasyon oranı (%)", "↓ düşük iyi")]
+    t = CHART_TEXT[lang]
+    series = [("kapali", t["rag_off"], "#8c8c8c"), ("acik", t["rag_on"], SERIES_COLORS[0])]
+    panels = [("dogru_cevap", t["correct"], t["higher"]),
+              ("halusinasyon", t["hallucination"], t["lower"])]
     panels = [p for p in panels if p[0] in summary]
     fig, axes = plt.subplots(1, len(panels), figsize=(4.6 * len(panels), 3.8), squeeze=False)
     width = 0.38
@@ -604,8 +640,8 @@ def cmd_rag_rapor(args) -> int:
         print("Henüz puan yok: sadece otomatik oranlar yazıldı (python eval/analiz.py --rag sablon --puanlayan <ad>).")
     else:
         args.sekiller.mkdir(parents=True, exist_ok=True)
-        plot_rag(summary, args.sekiller / "rag.png")
-        figures.append("rag.png")
+        figures.append(figure_name("rag.png", args.dil))
+        plot_rag(summary, args.sekiller / figures[-1], args.dil)
         if RAG_FLAG in answers:
             halu = answers[answers[RAG_FLAG] >= 0.5]
             halu[["soru_id", "model", "soru", "beklenen", "cevap", RAG_FLAG]].to_csv(
@@ -660,8 +696,8 @@ def cmd_rapor(args) -> int:
 
     out_dir = args.sonuclar.parent
     args.sekiller.mkdir(parents=True, exist_ok=True)
-    plot_speed(speed, colors, args.sekiller / "hiz.png")
-    figures = ["hiz.png"]
+    figures = [figure_name("hiz.png", args.dil)]
+    plot_speed(speed, colors, args.sekiller / figures[0], args.dil)
     summary = speed
     if scores.empty:
         print("Henüz puan yok: sadece hız grafiği çizildi (python eval/analiz.py sablon --puanlayan <ad>).")
@@ -669,9 +705,9 @@ def cmd_rapor(args) -> int:
         quality, by_category = quality_summary(results, scores)
         summary = speed.join(quality.round(2), how="left")
         by_category.round(2).to_csv(out_dir / "kategori.csv", encoding="utf-8")
-        plot_quality_by_category(by_category, colors, args.sekiller / "kalite_kategori.png")
-        plot_speed_vs_quality(speed, quality, colors, args.sekiller / "hiz_kalite.png")
-        figures += ["kalite_kategori.png", "hiz_kalite.png"]
+        figures += [figure_name("kalite_kategori.png", args.dil), figure_name("hiz_kalite.png", args.dil)]
+        plot_quality_by_category(by_category, colors, args.sekiller / figures[1], args.dil)
+        plot_speed_vs_quality(speed, quality, colors, args.sekiller / figures[2], args.dil)
         agreement = rater_agreement(scores)
         print(f"Puanlayıcı uyumu: {agreement['ortak_cevap']} ortak cevap, ortalama fark "
               f"{agreement['ort_mutlak_fark']} puan, ≤1 puan farkı oranı {agreement['bir_puan_icinde']}")
@@ -709,6 +745,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p = sub.add_parser("rapor", help="özet tablolar ve grafikler")
     p.add_argument("--puanlar", type=Path, help="puanlama klasörü")
     p.add_argument("--sekiller", type=Path, default=FIGURES_DIR)
+    p.add_argument("--dil", choices=sorted(CHART_TEXT), default="tr",
+                   help="grafik dili; en: İngilizce rapor için <ad>_en.png (#32)")
     p.set_defaults(func=cmd_rapor)
     p = sub.add_parser("form", help="(--rag) kör puanlama için Google Forms betiği üret")
     p.add_argument("--cikti", type=Path, default=FORM_SCRIPT)

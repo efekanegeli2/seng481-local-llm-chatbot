@@ -7,13 +7,14 @@ Kullanım (proje kökünden):
 Bölüm dosyaları değiştikçe script yeniden çalıştırılır; bölüm sahiplerinin dosyalarına dokunmaz.
 Birleştirirken yapılanlar:
   * Kapak ve stiller şablondan (SENG481_P02_Rapor_Sablonu.docx) alınır, Yazım Kuralları sayfası atılır.
+    Rapor İngilizcedir (#32): kapak yazıları COVER ile İngilizceye çevrilir, logo kapağa eklenir.
   * Başlık seviyeleri birleştirilir ("1. Giriş" -> Başlık 1, "1.1 ..." -> Başlık 2).
   * Her bölümün kendi kaynak, tablo ve şekil numaraları tek sıraya çevrilir (SECTIONS içindeki eşlemeler).
   * Bölüm sonlarındaki kaynakça listeleri atılır; ortak Kaynakça sona tek liste olarak yazılır.
   * Henüz yazılmamış ya da dosyası repoya gelmemiş bölümler, yönerge metniyle yer tutucu olarak kalır.
 
 Desteklenen Markdown: başlık, paragraf, **kalın**, *italik*, `kod`, madde ve numaralı liste,
-tablo, resim (![..](yol)), "**Şekil N:** ..." / "**Tablo N:** ..." yazıları, "> " notları.
+tablo, resim (![..](yol)), "**Figure N:** ..." / "**Table N:** ..." yazıları, "> " notları.
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ try:
     from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
-    from docx.shared import Cm, Pt, RGBColor
+    from docx.shared import Cm, Pt, RGBColor  # noqa: F401
     from docx.text.paragraph import Paragraph
 except ImportError:  # pragma: no cover
     sys.exit("python-docx gerekli: pip install python-docx")
@@ -38,15 +39,17 @@ ROOT = Path(__file__).resolve().parents[1]
 RAPOR = ROOT / "docs" / "rapor"
 TEMPLATE = RAPOR / "SENG481_P02_Rapor_Sablonu.docx"
 OUTPUT = RAPOR / "SENG481_P02_Rapor_Taslak.docx"
+LOGO = ROOT / "docs" / "figures" / "abu-logo-en.png"  # ankarabilim.edu.tr kurumsal kimlik, İngilizce renkli logo
 CODE_FONT = "Consolas"
+LANGUAGE = "en-US"  # Word'ün yazım denetimi dili
 
 
 @dataclass
 class Section:
     path: str | None  # None ya da dosya yoksa yer tutucu basılır
     ref_map: dict[int, int] = field(default_factory=dict)  # bölümdeki [n] -> ortak numara
-    table_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Tablo n -> ortak numara
-    figure_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Şekil n -> ortak numara
+    table_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Table n -> ortak numara
+    figure_map: dict[int, int] = field(default_factory=dict)  # bölümdeki Figure n -> ortak numara
     placeholder: list[tuple[str, str]] = field(default_factory=list)  # (başlık, yönerge)
     owner: str = ""
 
@@ -66,17 +69,10 @@ SECTIONS = [
         ref_map={1: 9},  # bölümün tek kaynağı Ollama
         table_map={1: 4, 2: 5, 3: 6, 4: 7, 5: 8},
         figure_map={1: 4, 2: 5, 3: 6, 4: 7},
-        owner="Sorumlu: @VarnaToent0 · Issue #29",
+        owner="Owner: @VarnaToent0 · Issue #29",
         placeholder=[
-            ("4. Deneyler ve Sonuçlar", ""),
-            ("4.1 Deney kurulumu", "Donanım, modeller, ayarlar, soru seti (eval/) ve puanlama ölçütü."),
-            ("4.2 Hız sonuçları", "İlk token süresi, token/saniye, toplam süre. Bu bölümün ilk tablosu Tablo 4 olur."),
-            ("4.3 Cevap kalitesi", "Türkçe cevap kalitesi ve doğruluk puanları; örnek cevaplar."),
-            ("4.4 RAG değerlendirmesi", "Belgeli ve belgesiz cevapların karşılaştırması, doğru kaynak oranı."),
-            ("4.5 Kullanıcı testi", "docs/kullanici-testi.md: katılımcılar, görevler, bulgular."),
-            ("5. Tartışma ve Sınırlılıklar", ""),
-            ("5.1 Bulguların yorumu", "Sonuçlar ne anlatıyor? Beklentilerle karşılaştırma."),
-            ("5.2 Sınırlılıklar", "Donanım, model boyutu, Türkçe kalitesi, değerlendirme setinin büyüklüğü."),
+            ("4. Experiments and Results", ""),
+            ("5. Discussion and Limitations", ""),
         ],
     ),
     Section("06-sonuc.md"),  # #32; kaynak numaraları doğrudan ortak sırada
@@ -84,24 +80,31 @@ SECTIONS = [
 
 # Bölüm 1–2'nin listesinden sonra eklenen, Bölüm 3'te ilk kez geçen kaynaklar (yeni numaralarıyla).
 EXTRA_REFERENCES = {
-    19: 'Nomic AI, "nomic-embed-text-v1.5," Hugging Face. [Çevrimiçi]. Erişim: '
-        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 [Erişim tarihi: 6 Ara 2026].",
-    20: 'Streamlit, "Streamlit documentation." [Çevrimiçi]. Erişim: https://docs.streamlit.io '
-        "[Erişim tarihi: 6 Ara 2026].",
-    21: 'SQLite, "About SQLite." [Çevrimiçi]. Erişim: https://www.sqlite.org/about.html '
-        "[Erişim tarihi: 6 Ara 2026].",
-    22: 'pypdf, "pypdf documentation." [Çevrimiçi]. Erişim: https://pypdf.readthedocs.io '
-        "[Erişim tarihi: 6 Ara 2026].",
-    23: 'pytest, "pytest documentation." [Çevrimiçi]. Erişim: https://docs.pytest.org '
-        "[Erişim tarihi: 6 Ara 2026].",
+    19: 'Nomic AI, "nomic-embed-text-v1.5," Hugging Face. [Online]. Available: '
+        "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 [Accessed: Dec. 6, 2026].",
+    20: 'Streamlit, "Streamlit documentation." [Online]. Available: https://docs.streamlit.io '
+        "[Accessed: Dec. 6, 2026].",
+    21: 'SQLite, "About SQLite." [Online]. Available: https://www.sqlite.org/about.html '
+        "[Accessed: Dec. 6, 2026].",
+    22: 'pypdf, "pypdf documentation." [Online]. Available: https://pypdf.readthedocs.io '
+        "[Accessed: Dec. 6, 2026].",
+    23: 'pytest, "pytest documentation." [Online]. Available: https://docs.pytest.org '
+        "[Accessed: Dec. 6, 2026].",
 }
 
-# Kapak. Boş bırakılan alan şablondaki [ … ] hâliyle kalır ve script uyarır.
+# Kapak: şablondaki satır -> İngilizce rapordaki hâli. "[Üniversite adı]" satırının yerine logo gelir
+# (logoda üniversitenin adı yazıyor). Boş bırakılan alan şablondaki [ … ] hâliyle kalır ve script uyarır.
 COVER = {
-    "[Üniversite adı]": "",
-    "[Fakülte] · [Bölüm]": "",
-    "Öğretim üyesi: [Ad Soyad]": "",  # ör. "Öğretim üyesi: Dr. Ad Soyad"
+    "[Üniversite adı]": "",  # LOGO ile doldurulur
+    "[Fakülte] · [Bölüm]": "Faculty of Engineering and Architecture",
+    "SENG 481 – Introduction to Generative AI": "SENG 481 – Introduction to Generative AI",
+    "Açık Kaynak LLM ile Yerel Türkçe Chatbot": "A Local Turkish Chatbot with an Open-Source LLM",
+    "Proje P02 · Final Raporu": "Project P02 · Final Report",
+    "Ekip": "Team",
+    "Öğretim üyesi: [Ad Soyad]": "Instructor: Dr. Yüksel Arslan",
+    "18 Aralık 2026": "18 December 2026",
 }
+TEAM_HEADER = ["Name", "Student ID", "GitHub"]
 TEAM = {  # GitHub adı -> (ad soyad, öğrenci no)
     "@efekanegeli2": ("Efekan Egeli", ""),
     "@cakarburkayy": ("Burkay Çakar", ""),
@@ -112,46 +115,46 @@ TEAM = {  # GitHub adı -> (ad soyad, öğrenci no)
 }
 
 ABSTRACT = (
-    "Bulut tabanlı büyük dil modelleri (LLM) kullanımı kolaylaştırsa da gönderilen verinin gizliliği, "
-    "kullanım başına maliyet ve internet bağımlılığı gibi sorunlar doğurur. Bu projede, açık ağırlıklı "
-    "bir dil modeliyle tamamen kullanıcının bilgisayarında çalışan, Türkçe destekli bir sohbet uygulaması "
-    "geliştirilmiştir. Modeller Ollama ile yerel olarak çalıştırılmış, arayüz Streamlit ile yazılmıştır. "
-    "Uygulama akışlı ve çok turlu sohbet, model ve persona seçimi, kalıcı sohbet geçmişi ve dışa aktarma "
-    "sunar. Ayrıca cevabı kullanıcının yüklediği PDF ve TXT belgelerine dayandırıp kaynak sayfayı gösteren "
-    "bir erişimle zenginleştirilmiş üretim (RAG) hattı içerir. Ekran kartlı bir dizüstü bilgisayarda 27 "
-    "soruyla karşılaştırılan üç modelin (qwen2.5:3b, gemma2:2b, llama3.2:3b) üretim hızı saniyede 100 "
-    "token'ın üzerinde ve birbirine çok yakın çıkmıştır. Tek puanlayıcıyla yapılan kör puanlamada en yüksek "
-    "ortalamayı gemma2:2b almış (3,60/5), üç model için de en zayıf alan Türkçe dil bilgisi olmuştur. "
-    "qwen2.5:3b, Türkçe ve belgeye dayalı sorularda önde olduğu için varsayılan model olarak korunmuştur. Belgeye "
-    "özgü dokuz soruda RAG, doğru cevap oranını %0–11'den %67–89'a çıkarmış, halüsinasyon oranını "
-    "%44–100'den %0–11'e indirmiştir. Dört kişilik kullanıcı testinde bütün katılımcılar sohbet görevlerini "
-    "tamamlamış, en düşük puanı yanıt kalitesi almıştır. Sonuçlar, yerel bir sohbet uygulamasının sıradan donanımda kullanılabilir "
-    "hızda çalıştığını, doğruluğunun ise belge desteğiyle belirgin biçimde arttığını göstermektedir."
+    "Although cloud-based large language models (LLMs) are easy to use, they raise concerns about the privacy "
+    "of the data sent, per-use cost and dependence on the internet. In this project, a chat application with "
+    "Turkish support was developed that runs entirely on the user's computer with an open-weight language model. "
+    "The models were run locally with Ollama and the interface was written with Streamlit. The application offers "
+    "streaming, multi-turn chat, model and persona selection, a persistent chat history and export. It also "
+    "includes a retrieval-augmented generation (RAG) pipeline that grounds the answer in PDF and TXT documents "
+    "uploaded by the user and shows the source page. On a laptop with a graphics card, the three models compared "
+    "with 27 questions (qwen2.5:3b, gemma2:2b, llama3.2:3b) generated more than 100 tokens per second, with very "
+    "similar speeds. In blind scoring by a single rater, gemma2:2b received the highest mean score (3.60/5), and "
+    "Turkish grammar was the weakest area for all three models. qwen2.5:3b was kept as the default model because "
+    "it was ahead on Turkish and document-based questions. On nine document-specific questions, RAG raised the "
+    "correct-answer rate from 0–11% to 67–89% and lowered the hallucination rate from 44–100% to 0–11%. In a "
+    "four-person user test, all participants completed the chat tasks, and response quality received the lowest "
+    "score. The results show that a local chat application runs at a usable speed on ordinary hardware and that "
+    "its accuracy increases clearly with document support."
 )
-KEYWORDS = "büyük dil modeli, yerel LLM, Ollama, erişimle zenginleştirilmiş üretim (RAG), chatbot, Türkçe"
+KEYWORDS = "large language model, local LLM, Ollama, retrieval-augmented generation (RAG), chatbot, Turkish"
 
 # (başlık, sorumlu, yönerge, dosya): dosyası olan ek bölüm gibi okunur, olmayan yer tutucu kalır.
 APPENDICES = [
-    ("Ek A. Kurulum ve Çalıştırma", "Sorumlu: @eymenaslan-gh", "README ve docs/KURULUM.md'nin kısa özeti.",
+    ("Appendix A. Installation and Running", "Owner: @eymenaslan-gh", "Short summary of README and docs/KURULUM.md.",
      "ek-a-kurulum.md"),
-    ("Ek B. Değerlendirme Soru Seti", "Sorumlu: @VarnaToent0", "eval/ klasöründeki soru seti ve puanlama ölçütü.",
+    ("Appendix B. Evaluation Question Set", "Owner: @VarnaToent0", "Question set and rubric from eval/.",
      "ek-b-soru-seti.md"),
-    ("Ek C. Görev Dağılımı", "Sorumlu: @efekanegeli2", "Kimin hangi görevleri yaptığı (proje panosundan).",
+    ("Appendix C. Task Distribution", "Owner: @efekanegeli2", "Who did which tasks (from the project board).",
      "ek-c-gorev-dagilimi.md"),
 ]
 
-SECTION_HEADING = re.compile(r"^(\d+)\.\s+\S")  # "3. Sistem ..."
-SUB_HEADING = re.compile(r"^\d+\.\d+\s+\S")  # "3.2 Teknoloji ..."
-APPENDIX_HEADING = re.compile(r"^Ek [A-Z]\.\s+\S")  # "Ek A. Kurulum ..."
-REF_HEADING = re.compile(r"^#+\s*(Kaynakça|Bu bölümün kaynakları)", re.I)
-CAPTION = re.compile(r"^\*\*(Şekil|Tablo)\s+(\d+):\*\*\s*(.+)$")
+SECTION_HEADING = re.compile(r"^(\d+)\.\s+\S")  # "3. System ..."
+SUB_HEADING = re.compile(r"^\d+\.\d+\s+\S")  # "3.2 Technology ..."
+APPENDIX_HEADING = re.compile(r"^Appendix [A-Z]\.\s+\S")  # "Appendix A. Installation ..."
+REF_HEADING = re.compile(r"^#+\s*(References|Kaynakça|Bu bölümün kaynakları)", re.I)
+CAPTION = re.compile(r"^\*\*(Figure|Table)\s+(\d+):\*\*\s*(.+)$")
 IMAGE = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$")
 INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*]))")
 
 
 # --------------------------------------------------------------------------- Markdown okuma
 def is_top_heading(text: str) -> bool:
-    """'4. Deneyler …' ve 'Ek A. Kurulum …' Başlık 1 olur; '4.1 …' ve 'A.1 …' Başlık 2."""
+    """'4. Experiments …' ve 'Appendix A. …' Başlık 1 olur; '4.1 …' ve 'A.1 …' Başlık 2."""
     return bool(APPENDIX_HEADING.match(text) or (SECTION_HEADING.match(text) and not SUB_HEADING.match(text)))
 
 
@@ -163,44 +166,14 @@ def section_lines(path: Path) -> list[str]:
     return lines[start:end]
 
 
-# Sayıların okunuşundaki son ünlü ve son harf: Türkçe ek uyumu için (3'te, 6'da, 2'ye ...).
-_SAY = {0: "sıfır", 1: "bir", 2: "iki", 3: "üç", 4: "dört", 5: "beş", 6: "altı", 7: "yedi", 8: "sekiz",
-        9: "dokuz", 10: "on", 20: "yirmi", 30: "otuz", 40: "kırk", 50: "elli"}
-_HARD = set("fsthçşkp")
-_FRONT = set("eiöü")
-
-
-def _spoken(number: int) -> str:
-    if number in _SAY:
-        return _SAY[number]
-    return _SAY[number % 10] if number % 10 else _SAY[number - number % 10]
-
-
-def suffix_for(number: int, suffix: str) -> str:
-    """'de'/'den'/'deki'/'e' türü eki sayının okunuşuna uydurur: suffix_for(3, "de") -> "te"."""
-    word = _spoken(number)
-    vowel = next(ch for ch in reversed(word) if ch in "aeıioöuü")
-    front = vowel in _FRONT
-    if suffix[:1] in "dt" and suffix[1:2] in ("e", "a"):  # bulunma/ayrılma: de, den, deki
-        first = "t" if word[-1] in _HARD else "d"
-        return first + ("e" if front else "a") + suffix[2:]
-    if suffix in ("e", "a", "ye", "ya"):  # yönelme
-        return ("y" if word[-1] in "aeıioöuü" else "") + ("e" if front else "a")
-    return suffix
-
-
 def renumber(text: str, section: Section) -> str:
     if section.ref_map:
         text = re.sub(r"\[(\d+)\]", lambda m: f"[{section.ref_map.get(int(m.group(1)), int(m.group(1)))}]", text)
-    for label, mapping in (("Tablo", section.table_map), ("Şekil", section.figure_map)):
-        if not mapping:
-            continue
-
-        def change(m, label=label, mapping=mapping):
-            new = mapping.get(int(m.group(1)), int(m.group(1)))
-            return f"{label} {new}" + (f"'{suffix_for(new, m.group(2))}" if m.group(2) else "")
-
-        text = re.sub(rf"{label} (\d+)(?:'([a-zçğıöşü]+))?", change, text)
+    for label, mapping in (("Table", section.table_map), ("Figure", section.figure_map)):
+        if mapping:
+            text = re.sub(rf"\b{label} (\d+)\b",
+                          lambda m, label=label, mapping=mapping: f"{label} {mapping.get(int(m.group(1)), int(m.group(1)))}",
+                          text)
     return text
 
 
@@ -456,14 +429,21 @@ def strip_after_cover(doc):
 
 
 def fill_cover(doc, warnings: list[str]):
-    """Kapaktaki [ … ] alanlarını COVER ve TEAM ile doldurur; boş kalanları tek uyarıda toplar."""
+    """Kapağı İngilizceye çevirir, logoyu koyar, [ … ] alanlarını COVER ve TEAM ile doldurur;
+    boş kalanları tek uyarıda toplar."""
     missing = []
     for p in doc.paragraphs:
-        if p.text in COVER:
+        if p.text == "[Üniversite adı]" and LOGO.is_file():
+            p.runs[0].text = ""
+            p.runs[0].add_picture(str(LOGO), width=Cm(11))
+            p.paragraph_format.space_after = Pt(18)
+        elif p.text in COVER:
             if COVER[p.text]:
                 p.runs[0].text = COVER[p.text]
             else:
                 missing.append(p.text)
+    for cell, text in zip(doc.tables[0].rows[0].cells, TEAM_HEADER):
+        cell.paragraphs[0].runs[0].text = text
     for row in doc.tables[0].rows[1:]:
         name, number, login = row.cells
         for cell, value in zip((name, number), TEAM.get(login.text, ("", ""))):
@@ -475,6 +455,23 @@ def fill_cover(doc, warnings: list[str]):
         warnings.append("Kapakta boş alan: " + ", ".join(missing))
 
 
+def set_language(doc, tag: str = LANGUAGE):
+    """Belgenin ve stillerin yazım denetimi dilini ayarlar (şablon Türkçe)."""
+    for element in [doc.styles.element.find(qn("w:docDefaults")), *(s.element for s in doc.styles)]:
+        if element is None:
+            continue
+        for lang in element.iter(qn("w:lang")):
+            lang.set(qn("w:val"), tag)
+    defaults = doc.styles.element.find(qn("w:docDefaults"))
+    rpr = defaults.find(qn("w:rPrDefault")) if defaults is not None else None
+    if rpr is not None and rpr.find(qn("w:rPr")) is not None and rpr.find(qn("w:rPr")).find(qn("w:lang")) is None:
+        lang = OxmlElement("w:lang")
+        lang.set(qn("w:val"), tag)
+        rpr.find(qn("w:rPr")).append(lang)
+    for lang in doc.element.body.iter(qn("w:lang")):
+        lang.set(qn("w:val"), tag)
+
+
 # --------------------------------------------------------------------------- birleştirme
 def build(output: Path = OUTPUT) -> list[str]:
     warnings: list[str] = []
@@ -482,17 +479,17 @@ def build(output: Path = OUTPUT) -> list[str]:
     strip_after_cover(doc)
     fill_cover(doc, warnings)
 
-    doc.add_paragraph("Özet", style="Heading 1")
+    doc.add_paragraph("Abstract", style="Heading 1")
     doc.add_paragraph(ABSTRACT)
     p = doc.add_paragraph()
-    p.add_run("Anahtar kelimeler: ").bold = True
+    p.add_run("Keywords: ").bold = True
     p.add_run(KEYWORDS)
     page_break(doc)
 
     for title, instruction, shown in (
-        ("İçindekiler", 'TOC \\o "1-2" \\h \\z \\u', "Word'de alana sağ tıklayıp \"Alanı Güncelleştir\"i seçin."),
-        ("Şekiller Listesi", 'TOC \\h \\z \\c "Şekil"', "Alanı güncelleyin."),
-        ("Tablolar Listesi", 'TOC \\h \\z \\c "Tablo"', "Alanı güncelleyin."),
+        ("Contents", 'TOC \\o "1-2" \\h \\z \\u', "Right-click and choose \"Update Field\" in Word."),
+        ("List of Figures", 'TOC \\h \\z \\c "Figure"', "Update the field."),
+        ("List of Tables", 'TOC \\h \\z \\c "Table"', "Update the field."),
     ):
         doc.add_paragraph(title, style="On Sayfa Basligi")
         add_field(doc.add_paragraph(), instruction, shown)
@@ -520,7 +517,7 @@ def build(output: Path = OUTPUT) -> list[str]:
         page_break(doc)
 
     references.update(EXTRA_REFERENCES)
-    doc.add_paragraph("Kaynakça", style="Heading 1")
+    doc.add_paragraph("References", style="Heading 1")
     expected = list(range(1, max(references) + 1))
     if sorted(references) != expected:
         warnings.append(f"Kaynak numaralarında boşluk var: {sorted(set(expected) - set(references))}")
@@ -543,7 +540,9 @@ def build(output: Path = OUTPUT) -> list[str]:
         doc.add_paragraph(f"[{guide}]", style="Yonerge")
 
     breaks_to_headings(doc)
-    doc.core_properties.title = "SENG 481 P02 Final Raporu – Birleştirme Taslağı"
+    set_language(doc)
+    doc.core_properties.title = "SENG 481 P02 Final Report"
+    doc.core_properties.language = LANGUAGE
     doc.save(str(output))
     return warnings
 
