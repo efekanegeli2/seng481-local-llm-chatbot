@@ -1,169 +1,167 @@
-# 4. Deneyler ve Sonuçlar
+# 4. Experiments and Results
 
-Bu bölümde, uygulamada kullanılabilecek üç açık kaynak modelin hız ve cevap kalitesi bakımından karşılaştırıldığı deney, dokümanla sohbet (RAG) modunun değerlendirmesi ve kullanıcı testinin sonuçları sunulmaktadır.
+This section presents the experiment in which three open-source models that can be used in the application were compared in terms of speed and answer quality, the evaluation of the chat-with-documents (RAG) mode, and the results of the user test. All prompts and evaluation questions were in Turkish; quoted model outputs are given in Turkish with their English translation.
 
-## 4.1 Deney kurulumu
+## 4.1 Experimental setup
 
-**Donanım ve yazılım.** Tüm ölçümler aynı bilgisayarda yapılmıştır: Intel Core i7-12650H işlemci, 15,7 GB RAM, 6 GB belleğe sahip NVIDIA GeForce RTX 3060 Laptop GPU, Windows 10 ve Ollama 0.40.21 [1]. Ölçümler sırasında bilgisayar şarja takılıydı ve arka planda başka model yüklü değildi. Donanım bilgisi deney sırasında otomatik olarak kaydedilmiştir (`eval/results/donanim.json`).
+**Hardware and software.** All measurements were made on the same computer: an Intel Core i7-12650H processor, 15.7 GB of RAM, an NVIDIA GeForce RTX 3060 Laptop GPU with 6 GB of memory, Windows 10 and Ollama 0.40.21 [1]. During the measurements the computer was plugged in and no other model was loaded in the background. The hardware information was recorded automatically during the experiment (`eval/results/donanim.json`).
 
-**Modeller.** Bölüm 2.4'teki ön değerlendirmede aday olarak belirlenen üç model karşılaştırılmıştır: varsayılan model `qwen2.5:3b`, hafif alternatif `gemma2:2b` ve karşılaştırma modeli `llama3.2:3b`. Üç model de 4 bit kuantize edilmiş hâlleriyle Ollama üzerinden çalıştırılmış ve ekran kartı belleğine tamamen sığmıştır (1,8–2,4 GB).
+**Models.** The three models identified as candidates in the preliminary evaluation in Section 2.4 were compared: the default model `qwen2.5:3b`, the lightweight alternative `gemma2:2b` and the comparison model `llama3.2:3b`. All three were run through Ollama in their 4-bit quantized versions and fitted completely into the graphics card's memory (1.8–2.4 GB).
 
-**Soru seti.** Değerlendirme için ekip tarafından 36 soruluk bir soru seti hazırlanmıştır (`eval/questions.jsonl`). Sorular beş kategoriye ayrılır: genel bilgi (7), Türkçe dil bilgisi ve ifade (7), mantık ve matematik (7), kod (6) ve dokümana özgü sorular (9). Her soru için beklenen cevap ve puanlayıcıya yönelik bir değerlendirme notu yazılmıştır. Model karşılaştırmasında dokümana özgü sorular dışındaki 27 soru kullanılmış, dokümana özgü 9 soru RAG değerlendirmesine (Bölüm 4.4) ayrılmıştır.
+**Question set.** A 36-question set was prepared by the team for the evaluation (`eval/questions.jsonl`). The questions are divided into five categories: general knowledge (7), Turkish grammar and expression (7), logic and mathematics (7), code (6) and document-specific questions (9). An expected answer and an evaluation note for the rater were written for each question. The model comparison used the 27 questions other than the document-specific ones; the 9 document-specific questions were reserved for the RAG evaluation (Section 4.4).
 
-**Ayarlar.** Karşılaştırmanın adil olması için bütün modeller aynı ayarlarla çalıştırılmıştır: `temperature=0`, `seed=42`, en fazla 512 cevap token'ı ve aynı sistem promptu ("Sen yardımsever bir asistansın. Türkçe, doğru ve net cevap ver."). Sıcaklığın sıfır olması, aynı soruya her çalıştırmada aynı cevabın üretilmesini sağlar; bu sayede puanlanan cevaplar tekrarlanabilir.
+**Settings.** To make the comparison fair, all models were run with the same settings: `temperature=0`, `seed=42`, at most 512 answer tokens and the same system prompt ("Sen yardımsever bir asistansın. Türkçe, doğru ve net cevap ver." – *You are a helpful assistant. Answer in Turkish, correctly and clearly.*). A temperature of zero ensures that the same answer is produced for the same question in every run, so the scored answers are reproducible.
 
-**Hız ölçümü.** Hız, uygulamanın arayüzde gösterdiği değerlerle aynı tanımları kullanan `app/metrics.py` modülüyle ölçülmüştür:
+**Speed measurement.** Speed was measured with the `app/metrics.py` module, which uses the same definitions as the values shown in the application's interface:
 
-- **İlk token süresi:** isteğin gönderilmesinden cevabın ilk parçasının gelmesine kadar geçen süre,
-- **Toplam süre:** cevabın tamamının üretilme süresi,
-- **Üretim hızı:** saniyede üretilen token sayısı (token/sn).
+- **Time to first token:** the time from sending the request until the first part of the answer arrives,
+- **Total time:** the time needed to generate the whole answer,
+- **Generation speed:** the number of tokens generated per second (tokens/s).
 
-Modelin belleğe yüklenmesi ilk isteği yavaşlattığı için her model ölçümden önce soru setinde bulunmayan bir soruyla ısıtılmış, bu ısıtma kaydedilmemiştir. Ollama aynı istemi önbellekten daha hızlı cevapladığından, her ölçüm turundan önce model bellekten boşaltılmıştır. Sonuçlarda tek tek ölçümlerdeki sıçramalardan etkilenmemek için ortalama yerine medyan kullanılmıştır. Deney `eval/run_eval.py` ile otomatik olarak yürütülmüş, 3 model × 27 soru = 81 cevap kaydedilmiştir.
+Because loading the model into memory slows down the first request, each model was warmed up with a question that is not in the question set before the measurement, and this warm-up was not recorded. Because Ollama answers an identical prompt faster from its cache, the model was unloaded from memory before each measurement round. To avoid the influence of spikes in individual measurements, the median was used instead of the mean. The experiment was run automatically with `eval/run_eval.py`, and 3 models × 27 questions = 81 answers were recorded.
 
-**Kalite puanlaması.** Cevaplar, ekibin belirlediği ölçüte göre (`eval/puanlama.md`) üç boyutta 1–5 arası puanlanmıştır:
+**Quality scoring.** The answers were scored from 1 to 5 in three dimensions according to the rubric defined by the team (`eval/puanlama.md`):
 
-- **Doğruluk:** bilginin doğruluğu ve sorunun eksiksiz cevaplanması,
-- **Akıcılık:** cevabın anlaşılır, düzenli ve istenen uzunlukta olması,
-- **Türkçe:** yazım ve dil bilgisi hatalarının bulunmaması, araya başka dil karışmaması.
+- **Accuracy:** correctness of the information and completeness of the answer,
+- **Fluency:** the answer is understandable, well organised and of the requested length,
+- **Turkish:** no spelling or grammar mistakes and no mixing in of another language.
 
-Bir cevabın kalite puanı bu üç puanın ortalamasıdır. Puanlama kör yapılmıştır: model adları gizlenmiş, aynı sorunun cevapları karışık sırayla değerlendirilmiştir. Başlangıçta her cevabın en az iki kişi tarafından puanlanması planlanmış, ancak model karşılaştırmasında 81 cevabın tamamını proje ekibinden tek bir puanlayıcı değerlendirmiştir. Bu nedenle model karşılaştırması için puanlayıcılar arası uyum hesaplanamamıştır (Bölüm 5.2). RAG değerlendirmesinde (Bölüm 4.4) ise iki puanlayıcı yer almıştır.
+The quality score of an answer is the mean of these three scores. Scoring was blind: model names were hidden and the answers to the same question were evaluated in random order. Initially it was planned that each answer would be scored by at least two people, but in the model comparison all 81 answers were evaluated by a single rater from the project team. For this reason, inter-rater agreement could not be calculated for the model comparison (Section 5.2). The RAG evaluation (Section 4.4), on the other hand, involved two raters.
 
-## 4.2 Hız sonuçları
+## 4.2 Speed results
 
-Üç modelin hız ölçümlerinin medyanları Tablo 1'de, üretim hızı ve ilk token süresi Şekil 1'de verilmiştir.
+The medians of the speed measurements of the three models are given in Table 1, and the generation speed and time to first token in Figure 1.
 
-**Tablo 1:** Modellerin hız karşılaştırması (27 soru, medyan değerler)
+**Table 1:** Speed comparison of the models (27 questions, median values)
 
-| Model | İlk token (sn) | Token/sn | Toplam süre (sn) | Cevap uzunluğu (token) | 512 token'da kesilen cevap | Bellek (GB) |
+| Model | First token (s) | Tokens/s | Total time (s) | Answer length (tokens) | Answers cut at 512 tokens | Memory (GB) |
 |---|---|---|---|---|---|---|
-| qwen2.5:3b | 0,031 | 103,6 | 0,65 | 65 | 0 | 2,01 |
-| llama3.2:3b | 0,032 | 102,4 | 0,87 | 76 | 4 | 2,39 |
-| gemma2:2b | 0,046 | 101,8 | 0,92 | 89 | 1 | 1,79 |
+| qwen2.5:3b | 0.031 | 103.6 | 0.65 | 65 | 0 | 2.01 |
+| llama3.2:3b | 0.032 | 102.4 | 0.87 | 76 | 4 | 2.39 |
+| gemma2:2b | 0.046 | 101.8 | 0.92 | 89 | 1 | 1.79 |
 
-![Modellerin üretim hızı ve ilk token süresi](../figures/hiz.png)
+![Generation speed and time to first token of the models](../figures/hiz_en.png)
 
-**Şekil 1:** Modellerin üretim hızı (token/sn) ve ilk token süresi (sn), medyan değerler
+**Figure 1:** Generation speed (tokens/s) and time to first token (s) of the models, median values
 
-Ölçülen donanımda üç model arasında hız bakımından belirgin bir fark yoktur. Üretim hızları 102–104 token/sn aralığındadır (fark %2'nin altında), ilk token süreleri ise 0,05 saniyenin altındadır. Bu hızlarda yaklaşık 100 token'lık tipik bir cevap bir saniyeden kısa sürede tamamlanır; dolayısıyla üç model de kullanıcı açısından anlık cevap verir.
+On the measured hardware there is no clear difference in speed between the three models. Generation speeds are in the range of 102–104 tokens/s (a difference of less than 2%), and times to first token are below 0.05 seconds. At these speeds a typical answer of about 100 tokens is completed in less than a second; all three models therefore answer instantly from the user's point of view.
 
-Toplam süredeki farklar modelin hızından çok cevap uzunluğundan kaynaklanmaktadır. `qwen2.5:3b` en kısa cevapları vermiş (medyan 65 token) ve toplam sürede en hızlı model olmuştur. `gemma2:2b` en uzun cevapları ürettiği için (medyan 89 token) toplam sürede en yavaş kalmıştır. Cevap uzadıkça üretim hızı da bir miktar düşmektedir: 200 token'ı aşan kod cevaplarında `llama3.2:3b` 91–97, `gemma2:2b` 96–100 token/sn'ye inmiştir. `llama3.2:3b`'nin dört cevabı 512 token sınırına ulaşıp kesilmiştir; bunlardan biri tek cümlelik bir yazım sorusudur (`turkce-05`) ve modelin kendini tekrar eden bir döngüye girdiğini düşündürmektedir. Bu durum hızdan çok bir kalite sorunu olduğu için Bölüm 4.3'te ele alınmıştır.
+The differences in total time come from the length of the answers rather than the speed of the model. `qwen2.5:3b` gave the shortest answers (median 65 tokens) and was the fastest model in total time. `gemma2:2b` was the slowest in total time because it produced the longest answers (median 89 tokens). Generation speed also drops somewhat as answers get longer: for code answers longer than 200 tokens, `llama3.2:3b` dropped to 91–97 and `gemma2:2b` to 96–100 tokens/s. Four answers of `llama3.2:3b` reached the 512-token limit and were cut off; one of them is a one-sentence spelling question (`turkce-05`), which suggests that the model fell into a self-repeating loop. Because this is a quality problem rather than a speed problem, it is discussed in Section 4.3.
 
-## 4.3 Cevap kalitesi
+## 4.3 Answer quality
 
-Modellerin üç ölçütteki ortalama puanları Tablo 2'de, kategorilere göre kalite puanları Şekil 2'de, hız ile kalite arasındaki denge Şekil 3'te gösterilmiştir.
+The mean scores of the models on the three criteria are shown in Table 2, the quality scores by category in Figure 2, and the trade-off between speed and quality in Figure 3.
 
-**Tablo 2:** Modellerin ortalama kalite puanları (1–5)
+**Table 2:** Mean quality scores of the models (1–5)
 
-| Model | Doğruluk | Akıcılık | Türkçe | Kalite (ortalama) |
+| Model | Accuracy | Fluency | Turkish | Quality (mean) |
 |---|---|---|---|---|
-| gemma2:2b | 3,41 | 3,67 | 3,74 | **3,60** |
-| qwen2.5:3b | 2,81 | 3,63 | 3,41 | 3,28 |
-| llama3.2:3b | 2,85 | 2,96 | 3,00 | 2,94 |
+| gemma2:2b | 3.41 | 3.67 | 3.74 | **3.60** |
+| qwen2.5:3b | 2.81 | 3.63 | 3.41 | 3.28 |
+| llama3.2:3b | 2.85 | 2.96 | 3.00 | 2.94 |
 
-*27 soru × 3 model = 81 cevap, bir puanlayıcı.*
+*27 questions × 3 models = 81 answers, one rater.*
 
-![Kategoriye göre cevap kalitesi](../figures/kalite_kategori.png)
+![Answer quality by category](../figures/kalite_kategori_en.png)
 
-**Şekil 2:** Kategoriye göre ortalama kalite puanı
+**Figure 2:** Mean quality score by category
 
-![Hız ve kalite dengesi](../figures/hiz_kalite.png)
+![Speed and quality trade-off](../figures/hiz_kalite_en.png)
 
-**Şekil 3:** Modellerin üretim hızı ve ortalama kalite puanı
+**Figure 3:** Generation speed and mean quality score of the models
 
-Kalitede en yüksek ortalamayı `gemma2:2b` almıştır (3,60). Fark en çok doğruluk ölçütündedir: `gemma2:2b`'nin cevaplarının %59'u doğrulukta 4 veya 5 puan alırken bu oran `qwen2.5:3b`'de %41, `llama3.2:3b`'de %30'dur. `gemma2:2b` özellikle mantık sorularında öne çıkmış (4,24), kod sorularında ise `qwen2.5:3b` ile benzer sonuç vermiştir (3,89 ve 3,94). `qwen2.5:3b` akıcılıkta `gemma2:2b`'ye yakındır (3,63) ancak bilgi ve mantık sorularında daha sık hata yapmıştır.
+`gemma2:2b` received the highest mean quality score (3.60). The difference lies mostly in accuracy: 59% of the answers of `gemma2:2b` received 4 or 5 points for accuracy, compared with 41% for `qwen2.5:3b` and 30% for `llama3.2:3b`. `gemma2:2b` stood out especially on logic questions (4.24), and on code questions it gave results similar to `qwen2.5:3b` (3.89 and 3.94). `qwen2.5:3b` is close to `gemma2:2b` in fluency (3.63), but it made mistakes more often on knowledge and logic questions.
 
-Kategoriler arasında en zayıf alan, üç model için de Türkçe dil bilgisi sorularıdır (ortalama 2,59; diğer kategorilerde 3,46–3,57). Deyim anlamı (`turkce-02`) ile "her şey / birçok" yazımı (`turkce-05`) sorularını hiçbir model doğru cevaplayamamıştır. Mantık bölümündeki iki "tuzak" soruyu da (`mantik-06`: kalem ile silgi, `mantik-07`: makine ve parça) hiçbir model doğru çözememiştir; kalem-silgi sorusunda üç model de yaygın yanlış cevap olan 10 TL'yi vermiştir. Buna karşılık basit bilgi, yüzde hesabı ve temel kod soruları (`genel-03`, `mantik-01`, `mantik-02`, `kod-01`, `kod-02`) üç modelce de doğru cevaplanmıştır.
+Across categories, the weakest area for all three models is Turkish grammar (mean 2.59; 3.46–3.57 in the other categories). No model answered the questions on the meaning of an idiom (`turkce-02`) and the spelling of "her şey / birçok" (`turkce-05`) correctly. No model solved the two "trick" questions in the logic category either (`mantik-06`: the pen and the eraser, `mantik-07`: machines and parts); on the pen-and-eraser question all three models gave the common wrong answer of 10 TL. On the other hand, simple knowledge, percentage calculation and basic code questions (`genel-03`, `mantik-01`, `mantik-02`, `kod-01`, `kod-02`) were answered correctly by all three models.
 
-İki hata türü öne çıkmaktadır:
+Two types of error stand out:
 
-- **Tekrar döngüsü:** 81 cevabın 5'inde model aynı ifadeyi defalarca tekrarlayıp 512 token sınırına kadar sürdürmüştür (Tablo 1); bunların dördü `llama3.2:3b`'ye, biri `gemma2:2b`'ye aittir. Örneğin tek satırlık yazım sorusunda (`turkce-05`) model, "sözcüklerinin before'inde (önce) kullanıldıklarında" ifadesini cevap kesilene kadar tekrarlamıştır.
-- **Araya İngilizce karışması:** "calculated edilir", "themselves'inde", "list comprehension within" gibi İngilizce sözcük ve eklerin cümleye karıştığı cevapların neredeyse tamamı `llama3.2:3b`'ye aittir (15 cevap); diğer iki modelde yalnızca tek tük teknik terim (ör. "slicing") görülmüştür. Bu durum modelin Türkçe puanının en düşük çıkmasının başlıca nedenidir.
+- **Repetition loop:** In 5 of the 81 answers the model repeated the same phrase over and over until the 512-token limit (Table 1); four of these belong to `llama3.2:3b` and one to `gemma2:2b`. For example, on the one-line spelling question (`turkce-05`) the model repeated the phrase "sözcüklerinin before'inde (önce) kullanıldıklarında" (a broken Turkish phrase with the English word "before" mixed in) until the answer was cut off.
+- **English mixed in:** Almost all answers in which English words and Turkish suffixes were mixed into the sentence, such as "calculated edilir", "themselves'inde" and "list comprehension within", belong to `llama3.2:3b` (15 answers); the other two models showed only the occasional technical term (e.g. "slicing"). This is the main reason why this model has the lowest Turkish score.
 
-## 4.4 RAG değerlendirmesi
+## 4.4 RAG evaluation
 
-**Arama testi.** Değerlendirmeden önce, belge indeksinin doğru metin parçalarını bulup bulmadığı uygulamada kullanılan gömme modeliyle (`nomic-embed-text`) sınanmıştır. Kurgusal kütüphane yönergesi (`eval/docs/ornek_kutuphane_yonergesi.pdf`, 4 sayfa) 8 parçaya bölünerek indekslenmiş ve iki soru sorulmuştur (Tablo 3).
+**Retrieval test.** Before the evaluation, it was checked with the embedding model used in the application (`nomic-embed-text`) whether the document index finds the right text chunks. The fictional library regulation (`eval/docs/ornek_kutuphane_yonergesi.pdf`, 4 pages) was split into 8 chunks and indexed, and two questions were asked (Table 3).
 
-**Tablo 3:** Belge indeksinin kabul testi
+**Table 3:** Acceptance test of the document index
 
-| Soru | En benzer parça | Beklenen sayfa | Benzerlik |
+| Question | Most similar chunk | Expected page | Similarity |
 |---|---|---|---|
-| Kitabı geç getirirsem ne kadar ceza öderim? | s. 3, "gün başına 2,5 TL gecikme ücreti" | 3 ✓ | 0,70 |
-| Lisans öğrencileri en fazla kaç kitap alabilir? | s. 2, "en fazla 6 kitabı 21 gün" | 2 ✓ | 0,73 |
+| Kitabı geç getirirsem ne kadar ceza öderim? (*How much is the fine if I return a book late?*) | p. 3, "a late fee of 2.5 TL per day" | 3 ✓ | 0.70 |
+| Lisans öğrencileri en fazla kaç kitap alabilir? (*How many books can undergraduates borrow at most?*) | p. 2, "at most 6 books for 21 days" | 2 ✓ | 0.73 |
 
-İki soruda da cevabı içeren parça ilk sırada gelmiştir. Ancak ilgisiz parçaların benzerlik puanları da 0,68–0,69 aralığındadır; doğru parça ile diğerleri arasındaki fark küçüktür. Bu nedenle uygulamada sabit bir benzerlik eşiği kullanılmamış, en benzer dört parça modele verilmiştir (Bölüm 3).
+In both questions the chunk containing the answer came first. However, the similarity scores of the unrelated chunks were also in the range of 0.68–0.69, so the difference between the right chunk and the others is small. For this reason no fixed similarity threshold was used in the application, and the four most similar chunks are given to the model (Section 3).
 
-**RAG açık ve kapalı karşılaştırması.** Soru setindeki dokümana özgü dokuz soru, üç modele bir kez belge verilmeden (RAG kapalı), bir kez de dokümanla sohbet modunda (RAG açık) sorulmuş, böylece 54 cevap elde edilmiştir. Soruların yedisinin cevabı belgede bulunmakta, ikisininki bulunmamaktadır; bu iki soruda beklenen davranış, bilginin bulunamadığını söylemektir. Cevapları iki ekip üyesi, model adını ve RAG koşulunu görmeden, doğruluk (1–5) ve halüsinasyon (var/yok) bakımından puanlamıştır. İki puanlayıcının doğruluk ortalaması en az 4 olan cevaplar doğru sayılmıştır.
+**RAG on versus off.** The nine document-specific questions in the question set were asked to the three models once without the document (RAG off) and once in the chat-with-documents mode (RAG on), giving 54 answers. The answers to seven of the questions are in the document and the answers to two are not; for these two the expected behaviour is to say that the information was not found. Two team members scored the answers for accuracy (1–5) and hallucination (yes/no) without seeing the model name or the RAG condition. Answers with a mean accuracy of at least 4 across the two raters were counted as correct.
 
-Ham puanlarda iki puanlayıcının doğruluk korelasyonu 0,64'tür ve cevapların %70'inde fark en fazla 1 puandır; halüsinasyonda cevapların %87'sinde aynı karar verilmiştir (Cohen kappa 0,74). Puanlayıcılardan biri en yüksek puan olarak 4'ü kullandığını belirttiği için bu puanlar 5'e çevrilmiş (korelasyon 0,67), ardından ortak kurallar uygulanmış ve kalan farklar uzlaşmayla giderilmiştir. Sonuçlar uzlaşma sonrası puanlara dayanır; yapılan bütün değişiklikler `eval/puanlama_rag/README.md` dosyasında kayıtlıdır. Formda sorulan akıcılık ve Türkçe ölçütlerinde uyum çok düşük olduğundan bu ölçütler raporlanmamıştır.
+In the raw scores, the accuracy correlation between the two raters is 0.64, and for 70% of the answers the difference is at most 1 point; for hallucination the same decision was made for 87% of the answers (Cohen's kappa 0.74). Because one of the raters stated that they had used 4 as the highest score, these scores were converted to 5 (correlation 0.67); then common rules were applied and the remaining differences were resolved by consensus. The results are based on the scores after consensus; all changes are recorded in `eval/puanlama_rag/README.md`. The fluency and Turkish criteria asked in the form are not reported because the agreement on them was very low.
 
-**Tablo 4:** RAG açık ve kapalıyken doğru cevap ve halüsinasyon oranları (model ve koşul başına 9 soru)
+**Table 4:** Correct-answer and hallucination rates with RAG on and off (9 questions per model and condition)
 
-| Model | Doğru cevap, RAG kapalı | Doğru cevap, RAG açık | Halüsinasyon, RAG kapalı | Halüsinasyon, RAG açık | Doğru kaynak sayfası | Yanlış "bulunamadı" |
+| Model | Correct, RAG off | Correct, RAG on | Hallucination, RAG off | Hallucination, RAG on | Correct source page | Wrong "not found" |
 |---|---|---|---|---|---|---|
-| qwen2.5:3b | %11 | **%89** | %78 | %0 | %71 | %14 |
-| gemma2:2b | %11 | %78 | %44 | %0 | %71 | %29 |
-| llama3.2:3b | %0 | %67 | %100 | %11 | %86 | %14 |
+| qwen2.5:3b | 11% | **89%** | 78% | 0% | 71% | 14% |
+| gemma2:2b | 11% | 78% | 44% | 0% | 71% | 29% |
+| llama3.2:3b | 0% | 67% | 100% | 11% | 86% | 14% |
 
-*Son iki sütun yalnızca RAG açıkken, cevabı belgede bulunan 7 soru üzerinden hesaplanmıştır.*
+*The last two columns were calculated only with RAG on, over the 7 questions whose answers are in the document.*
 
-![RAG açık ve kapalıyken doğru cevap ve halüsinasyon oranları](../figures/rag.png)
+![Correct-answer and hallucination rates with RAG on and off](../figures/rag_en.png)
 
-**Şekil 4:** RAG açık ve kapalıyken doğru cevap ve halüsinasyon oranları
+**Figure 4:** Correct-answer and hallucination rates with RAG on and off
 
-RAG, üç modelde de doğru cevap oranını belirgin biçimde artırmış, halüsinasyonu ise neredeyse ortadan kaldırmıştır (Tablo 4, Şekil 4). RAG kapalıyken hiçbir model cevabı belgede bulunan bir soruyu doğru cevaplayamamıştır; `qwen2.5:3b` ve `gemma2:2b`'deki %11'lik oran, cevabı belgede de bulunmayan birer soruda uydurmadan "bilmiyorum" demelerinden gelmektedir. Örneğin "Selvi Kütüphanesi'nin müdürü kimdir?" sorusuna `llama3.2:3b` RAG kapalıyken "Selim I. Sultan'dan sonra Selanik'te bulunan Selvi Kütüphanesi'nin müdürü…" diye başlayan uydurma bir cevap vermiş, RAG açıkken "Bu bilgi dokümanda bulunamadı." demiştir. RAG açıkken üç model de cevabı belgede olmayan iki sorunun ikisinde de bilgi uydurmamıştır.
+RAG clearly increased the correct-answer rate of all three models and almost eliminated hallucination (Table 4, Figure 4). With RAG off, no model correctly answered a question whose answer is in the document; the 11% rate of `qwen2.5:3b` and `gemma2:2b` comes from each of them saying "I don't know" instead of making something up on one question whose answer is not in the document either. For example, to the question "Selvi Kütüphanesi'nin müdürü kimdir?" (*Who is the director of the Selvi Library?*), `llama3.2:3b` with RAG off gave a made-up answer starting "Selim I. Sultan'dan sonra Selanik'te bulunan Selvi Kütüphanesi'nin müdürü…" (*The director of the Selvi Library in Thessaloniki after Sultan Selim I…*), while with RAG on it said "Bu bilgi dokümanda bulunamadı." (*This information was not found in the document.*). With RAG on, none of the three models made up information on either of the two questions whose answers are not in the document.
 
-Arama adımı, cevabı belgede bulunan yedi sorunun tamamında gerekli sayfaları getirmiştir. RAG açıkken kalan hatalar bu nedenle aramadan değil, modelin getirilen metni kullanmasından kaynaklanmaktadır. En sık hata, bilgi belgede bulunduğu hâlde "bulunamadı" denmesidir (%14–29); bu durum hesap yapmayı (`rag-04`) ya da iki sayfadaki bilgiyi birleştirmeyi (`rag-07`) gerektiren sorularda görülmüştür. RAG açıkken işaretlenen tek halüsinasyonda `llama3.2:3b`, belgede uzatılamayacağı yazan bir ödünç süresinin uzatılabileceğini söylemiştir (`rag-03`).
+The retrieval step brought the required pages for all seven questions whose answers are in the document. The remaining errors with RAG on therefore come not from retrieval but from how the model uses the retrieved text. The most frequent error is saying "not found" although the information is in the document (14–29%); this occurred on questions that require a calculation (`rag-04`) or combining information from two pages (`rag-07`). In the only hallucination flagged with RAG on, `llama3.2:3b` stated that a loan period could be extended although the document says that it cannot (`rag-03`).
 
-## 4.5 Kullanıcı testi
+## 4.5 User test
 
-Uygulama ekip dışından dört katılımcıyla denenmiştir. Katılımcılar serbest sohbet, model değiştirme ve dokümanla sohbet görevlerini yapmış, ardından bir Google Forms anketini doldurmuştur. Formdaki beşinci yanıt ekip içi pilot olduğu için sonuçlara katılmamıştır. Sonuçlar katılımcıların kendi beyanlarına dayanır; formda cihaz ve uygulama sürümü kaydedilmemiştir.
+The application was tested with four participants from outside the team. The participants performed the free-chat, model-switching and chat-with-documents tasks and then filled in a Google Forms questionnaire. The fifth response in the form was an internal pilot and was excluded from the results. The results are based on the participants' own statements; the device and application version were not recorded in the form.
 
-**Tablo 5:** Kullanıcı testinde görevlerin tamamlanma durumu (4 katılımcı)
+**Table 5:** Task completion in the user test (4 participants)
 
-| Görev | Yardımsız | Yardımla | Tamamlanamadı |
+| Task | Without help | With help | Not completed |
 |---|---|---|---|
-| Serbest sohbet | 3 | 1 | 0 |
-| Model değiştirme | 1 | 1 | 2 |
-| Dokümanla sohbet | 3 | 1 | 0 |
+| Free chat | 3 | 1 | 0 |
+| Model switching | 1 | 1 | 2 |
+| Chat with documents | 3 | 1 | 0 |
 
-Serbest sohbet ve dokümanla sohbet görevlerini bütün katılımcılar tamamlamış, model değiştirmeyi ise iki kişi tamamlayamamıştır (Tablo 5). 1–5 ölçeğinde kullanım kolaylığı 3,75 (medyan 4), algılanan yanıt hızı 3,50 (medyan 4), yanıt kalitesi 2,75 (medyan 2,5) ortalama puan almıştır. En düşük puanın yanıt kalitesinde çıkması, Bölüm 4.3'teki bulgularla uyumludur.
+All participants completed the free-chat and chat-with-documents tasks, while two could not complete model switching (Table 5). On a 1–5 scale, ease of use received a mean score of 3.75 (median 4), perceived response speed 3.50 (median 4) and response quality 2.75 (median 2.5). That the lowest score is for response quality is consistent with the findings in Section 4.3.
 
-Açık uçlu yanıtlarda bildirilen sorunlar ve yapılanlar şöyledir:
+The problems reported in the open-ended responses and the actions taken are as follows:
 
-- **Model seçici bulunamadı:** Test sırasında arayüzde model seçimi yoktu. Sonradan kenar çubuğuna model, persona, sıcaklık ve cevap uzunluğu ayarları eklenmiştir.
-- **Kısa takip soruları önceki soruya bağlanmıyordu:** Dokümanla sohbette "Kaç gün?" gibi sorular artık önceki sorunun konusuyla birlikte aranmaktadır.
-- **Her cevaptan önce yaklaşık 3 saniye bekleniyordu:** Gecikmenin Windows'ta `localhost` adresinin çözümlenmesinden kaynaklandığı bulunmuştur. Adres `127.0.0.1` yapılınca ekibin ölçtüğü ilk token süresi, model bellekteyken yaklaşık 2,3 saniyeden 0,24 saniyeye inmiştir.
-- **Belgede bulunan bilgiye "bulunamadı" denmesi, hatalı hesap ve dil karışması:** Bunlar küçük modellerin sınırlılığı olarak değerlendirilmiş ve giderilmemiştir (Bölüm 4.3 ve 4.4).
+- **The model selector could not be found:** At the time of the test there was no model selection in the interface. Model, persona, temperature and answer-length settings were later added to the sidebar.
+- **Short follow-up questions were not linked to the previous question:** In chat with documents, questions such as "Kaç gün?" (*How many days?*) are now searched together with the topic of the previous question.
+- **There was a wait of about 3 seconds before each answer:** The delay was found to be caused by the resolution of the `localhost` address on Windows. After the address was changed to `127.0.0.1`, the time to first token measured by the team, with the model in memory, dropped from about 2.3 seconds to 0.24 seconds.
+- **"Not found" for information that is in the document, wrong calculations and mixed languages:** These were considered limitations of small models and were not addressed (Sections 4.3 and 4.4).
 
-Belgede bulunmayan bir bilgi için cevap uydurulmaması ise olumlu bulunmuştur. Düzeltmelerden sonra kullanıcı testi tekrarlanmamıştır.
+Not making up an answer for information that is not in the document was viewed positively. The user test was not repeated after the fixes.
 
-# 5. Tartışma ve Sınırlılıklar
+# 5. Discussion and Limitations
 
-## 5.1 Bulguların yorumu
+## 5.1 Interpretation of the findings
 
-**Hız seçimi belirlemiyor.** Ekran kartlı bir dizüstü bilgisayarda üç model de saniyede 100 token'ın üzerinde üretim yapmış ve neredeyse anında cevap vermeye başlamıştır. Bu donanımda model seçimini hız değil, cevap kalitesi ve Türkçe başarımı belirlemektedir. Ekipteki başka bir bilgisayarda yapılan ön ölçümler (Bölüm 2.4) ise hızın bilgisayara göre büyük ölçüde değiştiğini göstermektedir; 8 GB birleşik belleğe sahip bu bilgisayarda aynı modeller 36–47 token/sn hızda çalışmıştır. 7B parametreli modeller ise bu tür makinelerde belleğe sığmadığı için birkaç kat yavaşlamaktadır.
+**Speed does not decide the choice.** On a laptop with a graphics card, all three models generated more than 100 tokens per second and started answering almost instantly. On this hardware the choice of model is determined not by speed but by answer quality and Turkish performance. The preliminary measurements on another computer of the team (Section 2.4), however, show that speed varies greatly with the computer: on that computer with 8 GB of unified memory the same models ran at 36–47 tokens/s. 7B-parameter models become several times slower on such machines because they do not fit into memory.
 
-**Cevap uzunluğu ve talimata uyum.** Kesilen cevaplar ve cevap uzunluğu farkları, küçük modellerin "kısa ve net cevap ver" talimatına farklı ölçüde uyduğunu göstermektedir. `qwen2.5:3b` en kısa cevapları vermiş ve hiçbir cevabı sınıra ulaşmamıştır; `llama3.2:3b` ise basit bir soruda bile tekrar döngüsüne girebilmiştir.
+**Answer length and instruction following.** The cut-off answers and the differences in answer length show that small models follow the instruction "give a short and clear answer" to different degrees. `qwen2.5:3b` gave the shortest answers and none of its answers reached the limit, whereas `llama3.2:3b` could fall into a repetition loop even on a simple question.
 
-**Varsayılan model.** Hız sonuçları, Bölüm 2.4'te varsayılan model olarak seçilen `qwen2.5:3b` ile çelişmemektedir: model en kısa toplam süreye sahiptir ve hiçbir cevabı kesilmemiştir. Kalite sonuçlarında ise `gemma2:2b` öndedir (3,60'a karşı 3,28) ve fark özellikle doğruluk ölçütündedir. Buna karşılık `qwen2.5:3b` Türkçe dil (2,81'e karşı 2,62) ve kod (3,94'e karşı 3,89) kategorilerinde küçük farklarla, belgeye dayalı sorularda ise daha belirgin biçimde (doğru cevapta %89'a karşı %78) öndedir. Uygulamanın temel işlevleri Türkçe sohbet ve dokümanla sohbet olduğundan `qwen2.5:3b` varsayılan model olarak korunmuştur. Farklar küçük, örneklem dar ve kalite puanları tek puanlayıcıya dayalı olduğu için bu karar kesin bir üstünlük anlamına gelmez; `gemma2:2b` genel bilgi ve mantık sorularında daha iyi sonuç veren bir seçenek olarak arayüzden seçilebilir.
+**Default model.** The speed results do not contradict `qwen2.5:3b`, which was chosen as the default model in Section 2.4: it has the shortest total time and none of its answers was cut off. In quality, however, `gemma2:2b` is ahead (3.60 versus 3.28), and the difference lies mainly in accuracy. On the other hand, `qwen2.5:3b` is ahead by small margins in the Turkish-language (2.81 versus 2.62) and code (3.94 versus 3.89) categories, and more clearly on the document-based questions (89% versus 78% correct answers). Since the core functions of the application are chatting in Turkish and chatting with documents, `qwen2.5:3b` was kept as the default model. Because the differences are small, the sample is narrow and the quality scores are based on a single rater, this decision does not imply a definite superiority; `gemma2:2b` can be selected in the interface as an option that gives better results on general-knowledge and logic questions.
 
-**RAG'ın katkısı.** Bölüm 2.4'teki ön denemede altı modelin hiçbiri "Türkiye'nin en uzun nehri" sorusuna doğru cevap verememiş, bazıları var olmayan nehir adları üretmiştir. Küçük modellerin bilgi sorularındaki bu halüsinasyon eğilimi, cevabın belgeye dayandırıldığı RAG modunun temel gerekçesidir. Bölüm 4.4'teki sonuçlar bu gerekçeyi desteklemektedir: RAG ile doğru cevap oranı %0–11'den %67–89'a çıkmış, halüsinasyon oranı %44–100'den %0–11'e inmiştir. Bunun karşılığında modeller zaman zaman aşırı temkinli davranmakta, belgede bulunan bilgiye de "bulunamadı" diyebilmektedir. Bir bilgi kaynağında eksik cevap, kaynağı olmayan yanlış bir cevaptan daha az zararlı olduğu için bu kabul edilebilir bir dengedir.
+**Contribution of RAG.** In the preliminary test in Section 2.4, none of the six models answered the "longest river in Türkiye" question correctly, and some produced river names that do not exist. This tendency of small models to hallucinate on knowledge questions is the main motivation for the RAG mode, in which the answer is grounded in a document. The results in Section 4.4 support this motivation: with RAG, the correct-answer rate rose from 0–11% to 67–89%, and the hallucination rate fell from 44–100% to 0–11%. In return, the models are sometimes overly cautious and may also say "not found" for information that is in the document. For an information source, an incomplete answer is less harmful than a wrong answer without a source, so this is an acceptable trade-off.
 
-## 5.2 Sınırlılıklar
+## 5.2 Limitations
 
-- **Tek bilgisayar.** Bölüm 4'teki hız ölçümleri tek bir ekran kartlı bilgisayarda yapılmıştır; sonuçlar ekran kartı olmayan ya da daha az belleğe sahip bilgisayarlara doğrudan genellenemez.
-- **Ölçüm koşullarına duyarlılık.** Aynı deney, bilgisayar pille çalışırken ve arka planda uygulama açıkken tekrarlandığında üretim hızları %17–47 oranında düşmüştür. Raporlanan değerler şarja takılı ve arka planda başka model yüklü değilken yapılan ölçümdür; günlük kullanımda hız daha düşük olabilir.
-- **Küçük soru seti.** Karşılaştırma 27 soruyla yapılmıştır; kategori başına 6–7 soru, kategoriler arası farkların güvenilir biçimde ayırt edilmesi için azdır.
-- **Puanlayıcı sayısı.** Model karşılaştırmasındaki kalite puanları tek puanlayıcıya dayanmaktadır; bu nedenle puanlayıcılar arası uyum ölçülememiştir.
-- **RAG değerlendirmesinin kapsamı.** RAG değerlendirmesi dokuz soru, tek bir kurgusal belge ve tek çalıştırmayla yapılmıştır; bir cevabın değişmesi oranı 11 puan değiştirir. Bazı puanlar ortak kurallar ve uzlaşmayla sonradan değiştirilmiştir.
-- **Kullanıcı testinin kapsamı.** Kullanıcı testine dört kişi katılmıştır ve sonuçlar kendi beyanlarına dayanır; düzeltmelerden sonra test tekrarlanmamıştır.
-- **Öznel puanlama.** Kalite puanları insan değerlendirmesine dayanır. Kör puanlama ve ortak ölçüt öznelliği azaltır ancak ortadan kaldırmaz.
-- **Tek çalıştırma.** `temperature=0` ile her soru bir kez sorulmuştur; modellerin farklı sıcaklıklardaki davranışı ve cevapların çeşitliliği ölçülmemiştir.
-- **Model boyutu.** Yalnızca 2–3 milyar parametreli modeller karşılaştırılmıştır. Daha büyük modeller Türkçede daha iyi sonuç verebilir ancak hedeflenen donanımda pratik değildir.
-- **Lisans.** Varsayılan model `qwen2.5:3b` Qwen Research License ile dağıtılmaktadır ve ticari kullanımı kısıtlar. Ders projesi için sorun oluşturmaz; ürünleştirmede farklı lisanslı bir model gerekir.
+- **Single computer.** The speed measurements in Section 4 were made on a single computer with a graphics card; the results cannot be directly generalised to computers without a graphics card or with less memory.
+- **Sensitivity to measurement conditions.** When the same experiment was repeated with the computer running on battery and with applications open in the background, generation speeds dropped by 17–47%. The reported values were measured with the computer plugged in and no other model loaded in the background; in everyday use the speed may be lower.
+- **Small question set.** The comparison was made with 27 questions; 6–7 questions per category is too few to reliably distinguish differences between categories.
+- **Number of raters.** The quality scores in the model comparison are based on a single rater, so inter-rater agreement could not be measured.
+- **Scope of the RAG evaluation.** The RAG evaluation was carried out with nine questions, a single fictional document and a single run; a change in one answer changes a rate by 11 percentage points. Some scores were later changed through common rules and consensus.
+- **Scope of the user test.** Four people took part in the user test and the results are based on their own statements; the test was not repeated after the fixes.
+- **Subjective scoring.** The quality scores are based on human judgement. Blind scoring and a common rubric reduce subjectivity but do not eliminate it.
+- **Single run.** Each question was asked once with `temperature=0`; the behaviour of the models at other temperatures and the variability of the answers were not measured.
+- **Model size.** Only models with 2–3 billion parameters were compared. Larger models may give better results in Turkish but are not practical on the target hardware.
+- **Licence.** The default model `qwen2.5:3b` is distributed under the Qwen Research License, which restricts commercial use. This is not a problem for a course project; a model with a different licence would be needed for a product.
 
-## Bu bölümün kaynakları
+## References for this section
 
-> **[Birleştirme notu]** Numaralar ve tablo/şekil numaraları bu bölüme özeldir; ortak kaynakçada ve Word'deki resim yazılarıyla rapor genelinde yeniden numaralanacaktır (#32).
-
-[1] Ollama, "Ollama," 2026. [Çevrimiçi]. Erişim: https://ollama.com [Erişim tarihi: 7 Ara 2026].
+[1] Ollama, "Ollama," 2026. [Online]. Available: https://ollama.com [Accessed: Dec. 7, 2026].

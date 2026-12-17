@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#444"/></marker>
+    <style>
+      .t{font-size:21px;font-weight:bold;fill:#1f1f1f;text-anchor:middle}
+      .m{font-size:17px;fill:#333;text-anchor:middle;font-family:Consolas,Menlo,monospace}
+      .d{font-size:16px;fill:#555;text-anchor:middle}
+      .l{font-size:15px;fill:#444}
+      .ui{fill:#e3eefb;stroke:#3b78b8}.app{fill:#f4f4f4;stroke:#777}.dis{fill:#fdeedd;stroke:#c57a2b}
+      rect{stroke-width:2}
+      .a{stroke:#444;stroke-width:2.2;fill:none;marker-end:url(#ok)}
+      .b{marker-start:url(#ok)}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#fff"/>
+  <rect x="470" y="14" width="260" height="52" rx="26" fill="#fff" stroke="#444"/>
+  <text class="t" x="600" y="47">User</text>
+  <path class="a b" d="M600 68V124"/>
+
+  <rect x="20" y="96" width="1160" height="690" rx="14" fill="none" stroke="#999" stroke-dasharray="9 7"/>
+  <text class="l" x="40" y="122">User's computer</text>
+
+  <rect class="ui" x="60" y="128" width="1080" height="90" rx="10"/>
+  <text class="t" x="600" y="164">Streamlit interface</text>
+  <text class="m" x="600" y="195">main.py · rag/ui.py</text>
+
+  <rect class="app" x="60" y="290" width="310" height="132" rx="10"/>
+  <text class="t" x="215" y="324">Free chat</text>
+  <text class="m" x="215" y="356">prompts.py · history.py</text>
+  <text class="d" x="215" y="384">system prompt,</text>
+  <text class="d" x="215" y="405">context window</text>
+
+  <rect class="app" x="430" y="290" width="380" height="132" rx="10"/>
+  <text class="t" x="620" y="324">Chat with documents (RAG)</text>
+  <text class="m" x="620" y="356">loader · indexer · retriever</text>
+  <text class="d" x="620" y="384">chunking, indexing,</text>
+  <text class="d" x="620" y="405">search and source selection</text>
+
+  <rect class="app" x="870" y="290" width="270" height="132" rx="10"/>
+  <text class="t" x="1005" y="324">Chat history</text>
+  <text class="m" x="1005" y="356">storage.py</text>
+  <text class="d" x="1005" y="384">saving, listing,</text>
+  <text class="d" x="1005" y="405">reopening</text>
+
+  <path class="a b" d="M215 220V288"/><text class="l" x="227" y="260">message / answer</text>
+  <path class="a b" d="M620 220V288"/><text class="l" x="632" y="260">document, question / answer + source</text>
+  <path class="a b" d="M1005 220V288"/><text class="l" x="1017" y="260">chats</text>
+
+  <rect class="app" x="60" y="492" width="530" height="90" rx="10"/>
+  <text class="t" x="325" y="528">LLM client</text>
+  <text class="m" x="325" y="559">llm_client.py · metrics.py</text>
+  <path class="a b" d="M215 424V490"/><text class="l" x="227" y="463">prompt / stream</text>
+  <path class="a b" d="M510 424V490"/><text class="l" x="522" y="452">prompt, text /</text><text class="l" x="522" y="474">stream, vector</text>
+
+  <rect class="dis" x="60" y="652" width="530" height="112" rx="10"/>
+  <text class="t" x="325" y="687">Ollama</text>
+  <text class="m" x="325" y="717">qwen2.5:3b · nomic-embed-text</text>
+  <text class="d" x="325" y="746">generation and embeddings</text>
+  <path class="a b" d="M325 584V650"/><text class="l" x="337" y="623">HTTP, localhost:11434</text>
+
+  <rect class="dis" x="630" y="652" width="220" height="112" rx="10"/>
+  <text class="t" x="740" y="687">ChromaDB</text>
+  <text class="m" x="740" y="717">chroma_db/</text>
+  <text class="d" x="740" y="746">chunks and vectors</text>
+  <path class="a b" d="M740 424V650"/>
+
+  <rect class="dis" x="885" y="652" width="255" height="112" rx="10"/>
+  <text class="t" x="1012" y="687">SQLite</text>
+  <text class="m" x="1012" y="717">chat_history.db</text>
+  <text class="d" x="1012" y="746">chats and messages</text>
+  <path class="a b" d="M1012 424V650"/>
+</svg>

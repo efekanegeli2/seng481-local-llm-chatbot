@@ -1,147 +1,145 @@
-# Rapor · Bölüm 1–2: Giriş, Arka Plan ve İlgili Çalışmalar
+# Report · Sections 1–2: Introduction, Background and Related Work
 
-Sorumlu: @cerenyuksels · Issue #27
+Owner: @cerenyuksels · Issue #27
 
-> Bu dosya ortak rapor dokümanına (`SENG481_P02_Rapor_Sablonu.docx` → Google Docs) yapıştırılacak metnin kaynağıdır.
-> Başlıklar şablondakiyle birebir aynıdır. Kaynak numaraları ([1], [2] …) bu iki bölümdeki ilk geçiş sırasına göredir.
-> Rapor sırasında ilk bölümler bunlar olduğu için numaralar birleştirmede (#32) büyük olasılıkla aynı kalır.
-> Tablo 1 de raporun ilk tablosudur; Bölüm 3'teki iki tablo (PR #62) Tablo 2 ve 3, şablondaki hız tablosu (4.2) ise birleştirmede Tablo 4 olur.
-> Word / Google Docs'ta tablo yazısı Resim Yazısı Ekle ile eklenmelidir.
+> This file is the source of Sections 1 and 2 of the report; `scripts/rapor_birlestir.py` places it into the Word template.
+> Reference numbers ([1], [2] …) follow the order of first citation in these two sections and are already in the report-wide order.
+> Table 1 is also the first table of the report.
 
 ---
 
-## 1. Giriş
+## 1. Introduction
 
-### 1.1 Problem tanımı ve motivasyon
+### 1.1 Problem statement and motivation
 
-Büyük dil modelleri (Large Language Model, LLM), soru cevaplama, metin özetleme ve kod yazma gibi pek çok işi doğal dilde yapabilen modellerdir [1], [2]. Bu modellere bugün en yaygın erişim yolu bulut tabanlı servislerdir. Kullanıcı sorusunu bir uygulama programlama arayüzü (API) üzerinden sağlayıcının sunucusuna gönderir, cevap da yine internet üzerinden döner. Bu yaklaşım kullanımı kolaylaştırsa da üç önemli soruna yol açar:
+Large language models (LLMs) are models that can perform many tasks in natural language, such as answering questions, summarising text and writing code [1], [2]. Today the most common way to access these models is through cloud-based services: the user sends a question to the provider's server through an application programming interface (API), and the answer is returned over the internet. Although this approach makes the models easy to use, it raises three important problems:
 
-- **Gizlilik:** Gönderilen her metin, örneğin kişisel notlar, öğrenci belgeleri veya kurum içi yönergeler, üçüncü taraf bir sunucuya iletilir. Türkiye'de kişisel verilerin yurt dışındaki bir sunucuya aktarılması 6698 sayılı Kişisel Verilerin Korunması Kanunu'na tabidir [3]. Bu nedenle pek çok kurum, hassas belgeleri bulut servislerine gönderememektedir.
-- **Maliyet:** Bulut API'leri genellikle token başına ücretlendirilir. Sürekli kullanılan bir sohbet uygulamasında kullanıcı sayısı ve konuşma uzunluğu arttıkça maliyet de doğrusal olarak artar.
-- **Bağımlılık ve çevrimdışı kullanım:** İnternet bağlantısı olmadığında ya da servis erişilemez olduğunda uygulama çalışmaz. Sağlayıcının modeli değiştirmesi veya fiyatlandırma politikasını güncellemesi de uygulamanın davranışını kullanıcının kontrolü dışında etkiler.
+- **Privacy:** Every text that is sent, for example personal notes, student documents or internal guidelines, is transmitted to a third-party server. In Türkiye, transferring personal data to a server abroad is subject to the Personal Data Protection Law No. 6698 [3]. For this reason, many institutions cannot send sensitive documents to cloud services.
+- **Cost:** Cloud APIs are usually billed per token. In a chat application that is used continuously, the cost grows linearly with the number of users and the length of the conversations.
+- **Dependency and offline use:** The application does not work without an internet connection or when the service is unavailable. Changes to the provider's model or pricing policy also affect the behaviour of the application outside the user's control.
 
-Son yıllarda ağırlıkları açık olarak paylaşılan modellerin [4]–[7] ve bu modelleri sıkıştıran kuantizasyon yöntemlerinin [8] gelişmesi, birkaç milyar parametrelik modellerin sıradan bir dizüstü bilgisayarda çalıştırılmasını mümkün kılmıştır. Ollama [9] gibi araçlar ise bu modellerin indirilip yerel olarak çalıştırılmasını tek bir komuta indirmektedir. Yerel çalışan bir modelde veriler bilgisayardan dışarı çıkmaz, kullanım başına ücret yoktur ve uygulama internet olmadan da çalışır.
+In recent years, the release of models with openly available weights [4]–[7] and the development of quantization methods that compress these models [8] have made it possible to run models with a few billion parameters on an ordinary laptop. Tools such as Ollama [9] reduce downloading and running such a model locally to a single command. With a locally running model, data never leaves the computer, there is no per-use fee, and the application also works without the internet.
 
-Yerel modellerin de sınırlılıkları vardır. Küçük modeller, bulut modellerine göre daha az bilgi içerir ve özellikle Türkçe gibi eğitim verisinde az temsil edilen dillerde daha zayıf kalabilir. Ayrıca bilmedikleri sorulara akıcı ama yanlış cevaplar üretebilirler; bu duruma halüsinasyon denir [10]. Model seçimi için yaptığımız ön denemede altı açık modelin hiçbiri "Türkiye'nin en uzun nehri hangisidir?" sorusunu doğru cevaplayamamış, bazı modeller var olmayan nehir adları uydurmuştur (Bölüm 2.4). Bu bulgu, modelin cevabını kullanıcının kendi belgelerine dayandıran **erişimle zenginleştirilmiş üretim** (Retrieval-Augmented Generation, RAG) [11] yaklaşımını projeye eklememizin temel gerekçesidir.
+Local models have limitations as well. Small models contain less knowledge than cloud models and can be weaker in languages that are under-represented in their training data, such as Turkish. They can also produce fluent but incorrect answers to questions they do not know; this is called hallucination [10]. In our preliminary test for model selection, none of the six open models answered the question "Türkiye'nin en uzun nehri hangisidir?" (*Which is the longest river in Türkiye?*) correctly, and some models invented river names that do not exist (Section 2.4). This finding is the main reason why we added **retrieval-augmented generation** (RAG) [11], which grounds the model's answer in the user's own documents, to the project.
 
-### 1.2 Amaç ve kapsam
+### 1.2 Objective and scope
 
-Bu projenin amacı, açık kaynaklı bir LLM ile tamamen kullanıcının bilgisayarında çalışan, Türkçe destekli bir sohbet uygulaması geliştirmek ve farklı açık modelleri sıradan bir dizüstü bilgisayar üzerinde hız ve cevap kalitesi açısından karşılaştırmaktır. Uygulama şu özellikleri içerir:
+The objective of this project is to develop a chat application with Turkish support that runs entirely on the user's computer using an open-source LLM, and to compare different open models on an ordinary laptop in terms of speed and answer quality. The application includes the following features:
 
-- Çok turlu sohbet ve akışlı (streaming) cevap gösterimi,
-- Ollama'da yüklü modeller arasında arayüzden geçiş ve sıcaklık (temperature), en fazla token sayısı gibi üretim ayarları,
-- Hazır sistem promptları (personalar) ve Türkçe cevap kuralları,
-- Sohbet geçmişinin SQLite veritabanında kalıcı olarak saklanması ve dışa aktarılması,
-- PDF ve TXT belgeleri yükleyip bu belgeler hakkında soru sorma (RAG) ve cevabın dayandığı kaynak sayfanın gösterilmesi,
-- İlk token süresi, saniye başına token ve toplam süre gibi performans göstergeleri.
+- Multi-turn chat with streaming answers,
+- Switching between the models installed in Ollama from the interface, and generation settings such as temperature and the maximum number of tokens,
+- Ready-made system prompts (personas) and rules for answering in Turkish,
+- Persistent storage of the chat history in an SQLite database, and export of chats,
+- Uploading PDF and TXT documents, asking questions about them (RAG), and showing the source page on which the answer is based,
+- Performance indicators such as time to first token, tokens per second and total time.
 
-Proje, ders kapsamında ve kısıtlı bir sürede yapıldığı için şu konular bilinçli olarak **kapsam dışı** bırakılmıştır: bulut API'leri (OpenAI vb.), modellerin yeniden eğitilmesi veya ince ayarı (fine-tuning) ve çok kullanıcılı giriş sistemi. Hedef donanım, ayrı bir ekran kartı (GPU) olmayan, 8–16 GB belleğe sahip dizüstü bilgisayarlardır.
+Because the project was carried out within a course and in a limited time, the following topics were deliberately left **out of scope**: cloud APIs (OpenAI, etc.), retraining or fine-tuning the models, and a multi-user login system. The target hardware is laptops with 8–16 GB of memory and no separate graphics card (GPU).
 
-### 1.3 Raporun düzeni
+### 1.3 Structure of the report
 
-Bölüm 2, projenin dayandığı kavramları özetler: Transformer tabanlı dil modelleri ve kullanılan açık model aileleri, modellerin kuantizasyon ve Ollama ile yerel olarak çalıştırılması, RAG yaklaşımı ve modellerin karşılaştırılarak varsayılan modelin seçilmesi. Bölüm 3 sistem mimarisini, teknoloji yığınını ve uygulamanın bileşenlerini (LLM istemcisi, arayüz, promptlar, RAG hattı, sohbet geçmişi ve testler) anlatır. Bölüm 4, modellerin hız ve cevap kalitesi karşılaştırmasını, RAG değerlendirmesini ve kullanıcı testinin sonuçlarını sunar. Bölüm 5 bu bulguları yorumlar ve çalışmanın sınırlılıklarını tartışır. Bölüm 6 ise sonuçları özetleyip gelecek çalışmalar için öneriler verir.
+Section 2 summarises the concepts on which the project is based: Transformer-based language models and the open model families used, running models locally with quantization and Ollama, the RAG approach, and the selection of the default model by comparing candidate models. Section 3 describes the system architecture, the technology stack and the components of the application (LLM client, interface, prompts, RAG pipeline, chat history and tests). Section 4 presents the speed and answer-quality comparison of the models, the RAG evaluation and the results of the user test. Section 5 interprets these findings and discusses the limitations of the work. Section 6 summarises the results and gives suggestions for future work.
 
-## 2. Arka Plan ve İlgili Çalışmalar
+## 2. Background and Related Work
 
-### 2.1 Büyük dil modelleri ve açık kaynak modeller
+### 2.1 Large language models and open-source models
 
-Günümüz dil modellerinin büyük çoğunluğu, Vaswani ve arkadaşlarının önerdiği **Transformer** mimarisine dayanır [1]. Transformer, metni token adı verilen küçük birimlere (kelime ya da kelime parçalarına) böler ve her token'ın diğer token'larla ilişkisini **öz-dikkat** (self-attention) mekanizmasıyla hesaplar. Bu yapı, uzun metinlerdeki bağlantıları yakalamayı ve eğitimi paralel olarak yapmayı mümkün kılar. Sohbet modelleri genellikle yalnızca kod çözücüden (decoder-only) oluşan bir Transformer kullanır. Bu modeller, kendisine verilen metnin devamındaki token'ı tahmin edecek şekilde eğitilir ve cevabı token token üretir. Brown ve arkadaşları, bu tür modeller yeterince büyütüldüğünde yalnızca birkaç örnekle yeni görevleri yapabildiğini göstermiştir [2]. Üretilen her token bir öncekine bağlı olduğundan cevap süresi büyük ölçüde modelin saniyede kaç token üretebildiğine bağlıdır. Projede ölçülen "token/saniye" değeri bu nedenle önemlidir.
+Most of today's language models are based on the **Transformer** architecture proposed by Vaswani et al. [1]. A Transformer splits text into small units called tokens (words or parts of words) and computes the relationship of each token to the other tokens with the **self-attention** mechanism. This structure makes it possible to capture dependencies in long texts and to train in parallel. Chat models usually use a decoder-only Transformer. These models are trained to predict the next token of the text they are given, and they generate the answer token by token. Brown et al. showed that when such models are scaled up sufficiently, they can perform new tasks from only a few examples [2]. Because each generated token depends on the previous one, the answer time depends largely on how many tokens the model can generate per second. The "tokens per second" value measured in this project is therefore important.
 
-Bir modelin cevap üretirken aynı anda dikkate alabildiği en fazla token sayısına **bağlam penceresi** (context window) denir. Sistem promptu, sohbet geçmişi, RAG ile eklenen belge parçaları ve modelin cevabı bu pencereye sığmak zorundadır. Bu projede bellek kullanımını sınırlamak için bağlam penceresi 4096 token olarak belirlenmiştir.
+The maximum number of tokens that a model can take into account at once while generating an answer is called the **context window**. The system prompt, the chat history, the document chunks added by RAG and the model's answer must all fit into this window. In this project the context window was set to 4096 tokens to limit memory use.
 
-Meta'nın LLaMA modelleri [4], yüksek kaliteli modellerin ağırlıklarının araştırmacılarla açık olarak paylaşılabileceğini göstermiş ve açık model ekosisteminin hızla büyümesini sağlamıştır. Bu projede değerlendirilen model aileleri şunlardır:
+Meta's LLaMA models [4] showed that the weights of high-quality models could be shared openly with researchers and led to the rapid growth of the open model ecosystem. The model families evaluated in this project are:
 
-- **Llama 3.2 (Meta):** Llama 3 ailesinin [5] cihaz üzerinde çalışmak için tasarlanmış 1B ve 3B parametrelik küçük sürümleridir. 128K token'lık bağlam penceresine sahiptir. Resmî olarak desteklenen sekiz dil arasında Türkçe yoktur [12].
-- **Qwen 2.5 (Alibaba):** 0,5B ile 72B arasında değişen boyutlarda sunulan, yaklaşık 18 trilyon token ile eğitilmiş ve 29'dan fazla dili destekleyen bir model ailesidir [6]. Değerlendirilen aileler arasında en geniş çok dilli eğitime sahip olandır.
-- **Gemma 2 (Google):** Google'ın Gemini çalışmalarından türetilmiş 2B, 9B ve 27B boyutlu modellerdir. Küçük modeller, daha büyük bir modelden bilgi damıtma (knowledge distillation) yöntemiyle eğitilmiştir [7].
-- **Diğer adaylar:** Karşılaştırma için Mistral 7B [13] ve Microsoft'un küçük modeli Phi-3-mini (3,8B) [14] de denenmiştir. Phi-3-mini, ağırlıklı olarak İngilizce verilerle eğitilmiştir.
+- **Llama 3.2 (Meta):** The small 1B- and 3B-parameter versions of the Llama 3 family [5], designed to run on devices. They have a context window of 128K tokens. Turkish is not among the eight officially supported languages [12].
+- **Qwen 2.5 (Alibaba):** A model family offered in sizes from 0.5B to 72B, trained on about 18 trillion tokens and supporting more than 29 languages [6]. It has the broadest multilingual training among the evaluated families.
+- **Gemma 2 (Google):** Models of 2B, 9B and 27B parameters derived from Google's Gemini work. The small models were trained with knowledge distillation from a larger model [7].
+- **Other candidates:** Mistral 7B [13] and Microsoft's small model Phi-3-mini (3.8B) [14] were also tried for comparison. Phi-3-mini was trained mainly on English data.
 
-Bu modellerin "açık" olması, ağırlıklarının indirilip yerel olarak çalıştırılabildiği anlamına gelir. Lisansları ise birbirinden farklıdır. Örneğin Qwen 2.5'in 3B sürümü ticari kullanımı kısıtlayan bir araştırma lisansıyla dağıtılırken 7B sürümü Apache 2.0 lisanslıdır [6]. Bu fark, bir ders projesi için sorun oluşturmasa da ürünleştirme aşamasında dikkate alınmalıdır.
+That these models are "open" means that their weights can be downloaded and run locally. Their licences, however, differ. For example, the 3B version of Qwen 2.5 is distributed under a research licence that restricts commercial use, while the 7B version is licensed under Apache 2.0 [6]. This difference is not a problem for a course project, but it must be considered before turning the application into a product.
 
-### 2.2 LLM'lerin yerel çalıştırılması
+### 2.2 Running LLMs locally
 
-Bir modelin çalışması için ağırlıklarının belleğe yüklenmesi gerekir. Modeller genellikle parametre başına 16 bit (2 bayt) ile eğitilir. Bu durumda 3 milyar parametrelik bir model yaklaşık 6 GB, 7 milyar parametrelik bir model ise yaklaşık 14 GB bellek gerektirir. Bu da 8 GB belleğe sahip bir dizüstü bilgisayar için çok fazladır. **Kuantizasyon** (quantization), ağırlıkları daha az bitle (örneğin 4 bit) temsil ederek modelin boyutunu küçültür. Frantar ve arkadaşlarının GPTQ çalışması, büyük modellerin yeniden eğitilmeden 3–4 bite indirilebildiğini ve bu sırada doğrulukta yalnızca küçük bir kayıp oluştuğunu göstermiştir [8].
+To run a model, its weights must be loaded into memory. Models are usually trained with 16 bits (2 bytes) per parameter. A 3-billion-parameter model therefore needs about 6 GB of memory and a 7-billion-parameter model about 14 GB, which is too much for a laptop with 8 GB of memory. **Quantization** reduces the size of the model by representing the weights with fewer bits (for example 4 bits). The GPTQ work of Frantar et al. showed that large models can be reduced to 3–4 bits without retraining, with only a small loss in accuracy [8].
 
-Yerel çalıştırmada en yaygın kullanılan araçlardan biri, modelleri sıradan işlemciler ve Apple Silicon gibi tümleşik GPU'lar üzerinde verimli çalıştıran açık kaynaklı **llama.cpp** projesidir [15]. llama.cpp, kuantize edilmiş modelleri tek dosyalık **GGUF** biçiminde saklar. Q4_0 ve Q4_K_M gibi 4 bitlik biçimlerde ağırlık başına ortalama 4,5–5 bit kullanılır. Bu sayede 3B parametrelik bir model yaklaşık 2 GB'a, 7B parametrelik bir model ise yaklaşık 4,5 GB'a iner (bkz. Tablo 1).
+One of the most widely used tools for local inference is the open-source **llama.cpp** project, which runs models efficiently on ordinary processors and on integrated GPUs such as Apple Silicon [15]. llama.cpp stores quantized models in the single-file **GGUF** format. The 4-bit formats Q4_0 and Q4_K_M use 4.5–5 bits per weight on average. As a result, a 3B-parameter model shrinks to about 2 GB and a 7B-parameter model to about 4.5 GB (see Table 1).
 
-**Ollama** [9], llama.cpp üzerine kurulu, modellerin indirilmesini, saklanmasını ve çalıştırılmasını kolaylaştıran açık kaynaklı bir araçtır. `ollama pull qwen2.5:3b` gibi tek bir komutla hazır kuantize edilmiş bir model indirilir. Ollama, yerel bilgisayarda (varsayılan olarak `localhost:11434` adresinde) bir REST API sunar. Uygulamamız modelle bu API üzerinden konuşur. Böylece modeli değiştirmek için uygulama kodunu değiştirmek gerekmez.
+**Ollama** [9] is an open-source tool built on llama.cpp that simplifies downloading, storing and running models. A single command such as `ollama pull qwen2.5:3b` downloads a ready-made quantized model. Ollama provides a REST API on the local computer (by default at `localhost:11434`). Our application talks to the model through this API, so changing the model does not require changing the application code.
 
-Donanım açısından belirleyici olan, modelin ve bağlam için ayrılan önbelleğin (KV önbelleği) belleğe tamamen sığıp sığmadığıdır. Apple Silicon işlemcilerde işlemci ile GPU aynı belleği paylaşır. Model bu belleğe sığdığında tüm hesaplama GPU'da yapılır. Sığmadığında ise katmanların bir bölümü işlemciye kayar ve hız belirgin biçimde düşer. Bölüm 2.4'te bu etki ölçülmüştür.
+On the hardware side, the decisive factor is whether the model and the cache reserved for the context (the KV cache) fit completely into memory. On Apple Silicon processors the CPU and the GPU share the same memory. When the model fits into this memory, all computation is done on the GPU; when it does not, some layers are moved to the CPU and the speed drops significantly. This effect was measured in Section 2.4.
 
-### 2.3 Erişimle zenginleştirilmiş üretim (RAG)
+### 2.3 Retrieval-augmented generation (RAG)
 
-Dil modelleri yalnızca eğitim verilerinde gördükleri bilgileri bilir. Kullanıcının kendi belgelerinden (örneğin bir kurum yönergesinden) haberleri yoktur ve bilgileri eğitim tarihinde kalır. Bu bilgileri modele yeniden eğitimle eklemek pahalıdır. Lewis ve arkadaşlarının önerdiği **RAG** yaklaşımı [11] bunun yerine, soruyla ilgili belge parçalarını bir arama adımıyla bulur ve modele bağlam olarak verir. Böylece model cevabını parametrelerinde sakladığı bilgiye değil, verilen metne dayandırır. Gao ve arkadaşlarının derlemesi [16], bugün yaygın olarak kullanılan RAG hattını şu adımlarla özetler:
+Language models only know the information they saw in their training data. They know nothing about the user's own documents (for example an institution's regulations), and their knowledge stops at the training date. Adding this information to the model through retraining is expensive. The **RAG** approach proposed by Lewis et al. [11] instead finds the document chunks relevant to the question with a retrieval step and gives them to the model as context. The model then bases its answer on the given text rather than on the knowledge stored in its parameters. The survey by Gao et al. [16] summarises the RAG pipeline that is widely used today in the following steps:
 
-1. **Parçalama (chunking):** Belgeler, modelin bağlam penceresine birkaç tanesi birlikte sığacak boyutta, birbiriyle kısmen örtüşen parçalara bölünür.
-2. **Gömme (embedding):** Her parça, bir gömme modeliyle anlamını temsil eden sabit uzunlukta bir sayı vektörüne dönüştürülür. Benzer anlamlı metinlerin vektörleri birbirine yakın olur.
-3. **Vektör veritabanı:** Vektörler, hızlı benzerlik araması yapabilen bir veritabanında saklanır.
-4. **Benzerlik araması:** Kullanıcının sorusu aynı gömme modeliyle vektöre çevrilir ve soruya en yakın *k* parça (genellikle kosinüs benzerliği ile) bulunur.
-5. **Prompt'a bağlam ekleme:** Bulunan parçalar, kaynak bilgileriyle birlikte prompt'a eklenir. Modelden yalnızca bu bağlama dayanarak cevap vermesi, bağlamda cevap yoksa bunu açıkça söylemesi istenir.
+1. **Chunking:** Documents are split into partially overlapping chunks, small enough that several of them fit into the model's context window together.
+2. **Embedding:** Each chunk is converted by an embedding model into a fixed-length numerical vector that represents its meaning. Texts with similar meanings have vectors that are close to each other.
+3. **Vector database:** The vectors are stored in a database that supports fast similarity search.
+4. **Similarity search:** The user's question is converted into a vector with the same embedding model, and the *k* chunks closest to the question are found (usually with cosine similarity).
+5. **Adding context to the prompt:** The retrieved chunks are added to the prompt together with their source information. The model is asked to answer only on the basis of this context and to say so explicitly if the answer is not in the context.
 
-Projemizde gömme modeli olarak yine yerelde Ollama ile çalışan **nomic-embed-text** [17], vektör veritabanı olarak da açık kaynaklı ve diske kalıcı kayıt yapabilen **ChromaDB** [18] kullanılmıştır. Böylece belgeler de bilgisayardan dışarı çıkmaz. RAG, Bölüm 1.1'de değinilen halüsinasyon sorununu tamamen ortadan kaldırmaz. Ancak cevabı doğrulanabilir hâle getirir, çünkü kullanıcıya cevabın dayandığı belge ve sayfa da gösterilir. RAG hattının uygulamadaki ayrıntıları Bölüm 3.6'da, değerlendirmesi ise Bölüm 4.4'te verilmiştir.
+In our project, **nomic-embed-text** [17], which also runs locally with Ollama, was used as the embedding model, and the open-source **ChromaDB** [18], which can persist data to disk, was used as the vector database. In this way the documents never leave the computer either. RAG does not completely eliminate the hallucination problem mentioned in Section 1.1. It does, however, make the answer verifiable, because the user is also shown the document and the page on which the answer is based. The implementation details of the RAG pipeline are given in Section 3.6 and its evaluation in Section 4.4.
 
-### 2.4 Model seçimi
+### 2.4 Model selection
 
-Varsayılan modeli seçmek için ekipteki 8 GB'lık bir dizüstü bilgisayarda (Apple M3, 8 GB birleşik bellek, Ollama 0.40.21) altı açık model denenmiştir. Bütün modeller Ollama'nın hazır 4 bitlik sürümleriyle ve aynı koşullarda çalıştırılmıştır: bağlam penceresi 4096 token, `temperature=0` ve cevap başına en fazla 400 token. Her model, ısınma isteğiyle yüklendikten sonra akışlı olarak üç Türkçe soruyla denenmiştir: bir bilgi sorusu, bir yüzde hesabı ve kısa bir yazma görevi. Sonuçlar Tablo 1'de özetlenmiştir. Ayrıntılı ölçümler ve modellerin ham cevapları proje deposundaki `docs/model-secimi.md` dosyasındadır.
+To choose the default model, six open models were tested on an 8 GB laptop of a team member (Apple M3, 8 GB unified memory, Ollama 0.40.21). All models were run with Ollama's ready-made 4-bit versions under the same conditions: a context window of 4096 tokens, `temperature=0` and at most 400 tokens per answer. After being loaded with a warm-up request, each model was tested in streaming mode with three Turkish questions: a knowledge question, a percentage calculation and a short writing task. The results are summarised in Table 1. Detailed measurements and the raw answers of the models are in `docs/model-secimi.md` in the project repository.
 
-**Tablo 1:** Aday modellerin özellikleri ve 8 GB'lık dizüstü bilgisayarda ölçülen hızları
+**Table 1:** Properties of the candidate models and their speeds measured on the 8 GB laptop
 
-| Model | Parametre | Dosya boyutu (4 bit) | Bağlam | Bellek / çalıştığı yer | Token/sn | İlk token | Türkçe ön deneme |
+| Model | Parameters | File size (4-bit) | Context | Memory / where it runs | Tokens/s | First token | Turkish (preliminary test) |
 |---|---|---|---|---|---|---|---|
-| gemma2:2b | 2,6B | 1,6 GB | 8K | 1,9 GB · %100 GPU | 47,3 | 0,14 sn | İyi |
-| qwen2.5:3b | 3,1B | 1,9 GB | 32K | 2,2 GB · %100 GPU | 40,7 | 0,16 sn | İyi |
-| llama3.2:3b | 3,2B | 2,0 GB | 128K | 2,6 GB · %100 GPU | 35,7 | 0,18 sn | Zayıf |
-| phi3:3.8b | 3,8B | 2,2 GB | 4K | 3,9 GB · %100 GPU | 33,2 | 0,43 sn | Kullanılamaz |
-| qwen2.5:7b | 7,6B | 4,7 GB | 32K | 5,2 GB · %88 GPU | 7,9 | 1,32 sn | En iyi |
-| mistral:7b | 7,3B | 4,4 GB | 32K | 5,2 GB · %90 GPU | 7,8 | 1,16 sn | Orta |
+| gemma2:2b | 2.6B | 1.6 GB | 8K | 1.9 GB · 100% GPU | 47.3 | 0.14 s | Good |
+| qwen2.5:3b | 3.1B | 1.9 GB | 32K | 2.2 GB · 100% GPU | 40.7 | 0.16 s | Good |
+| llama3.2:3b | 3.2B | 2.0 GB | 128K | 2.6 GB · 100% GPU | 35.7 | 0.18 s | Weak |
+| phi3:3.8b | 3.8B | 2.2 GB | 4K | 3.9 GB · 100% GPU | 33.2 | 0.43 s | Unusable |
+| qwen2.5:7b | 7.6B | 4.7 GB | 32K | 5.2 GB · 88% GPU | 7.9 | 1.32 s | Best |
+| mistral:7b | 7.3B | 4.4 GB | 32K | 5.2 GB · 90% GPU | 7.8 | 1.16 s | Fair |
 
-*Token/sn: üç cevabın medyanı. Tek çalıştırma ve üç soruyla elde edilmiş ilk izlenim ölçümleridir. Tekrarlı ve kör puanlamalı karşılaştırma Bölüm 4'te verilmiştir.*
+*Tokens/s: median of the three answers. These are first-impression measurements from a single run with three questions. The repeated comparison with blind scoring is given in Section 4.*
 
-Ön denemeden dört bulgu çıkmıştır:
+Four findings emerged from the preliminary test:
 
-- **Boyut ve hız:** 3B ve daha küçük modeller belleğe tamamen sığmış ve saniyede yaklaşık 36–47 token üretmiştir. Bu hız, insanların okuma hızının çok üzerindedir. 7B modellerde ise katmanların %10–12'si işlemciye kaymış ve hız yaklaşık beş kat düşerek saniyede 8 token civarına inmiştir. 7B modellerin ilk yüklenmesi de 16–40 saniye sürmüştür.
-- **Türkçe:** Türkçesi en akıcı model qwen2.5:7b olmuştur. 3B ve daha küçük modeller arasında qwen2.5:3b ve gemma2:2b öne çıkmıştır. llama3.2:3b'nin cevaplarında anlamsız ifadeler ve İngilizce kelimeler görülmüştür. Phi-3-mini ise üç soruda da aynı ifadeyi tekrarlayan anlamsız bir döngüye girmiştir. Bu sıralama, model kartlarında belirtilen dil desteğiyle uyumludur [6], [12], [14].
-- **Akıl yürütme:** Basit yüzde hesabını Phi-3-mini dışındaki bütün modeller doğru yapmıştır.
-- **Bilgi:** "Türkiye'nin en uzun nehri" sorusunu hiçbir model doğru cevaplayamamıştır. Yalnızca gemma2:2b nehrin adını (Kızılırmak) doğru vermiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış söylemiştir. qwen2.5:3b ve llama3.2:3b var olmayan nehir adları uydurmuş; qwen2.5:7b ve mistral:7b ise "Fırat" demiş, ancak nehrin doğduğu ve döküldüğü yerleri yanlış vermiştir. Phi-3-mini ise anlamlı bir cevap üretememiş, aynı ifadeyi tekrarlayan bir döngüye girmiştir. Bu sonuç, küçük modellerde bilgi sorularına güvenilemeyeceğini göstermektedir. Belgeye dayalı cevap verilmesi gereken durumlar için RAG kullanılmasının gerekçesi de budur (Bölüm 2.3).
+- **Size and speed:** Models of 3B parameters and smaller fitted completely into memory and generated about 36–47 tokens per second, far above human reading speed. For the 7B models, 10–12% of the layers were moved to the CPU and the speed dropped about five-fold to around 8 tokens per second. Loading the 7B models for the first time also took 16–40 seconds.
+- **Turkish:** The model with the most fluent Turkish was qwen2.5:7b. Among the models of 3B parameters and smaller, qwen2.5:3b and gemma2:2b stood out. The answers of llama3.2:3b contained meaningless expressions and English words. Phi-3-mini fell into a meaningless loop repeating the same phrase in all three questions. This ranking is consistent with the language support stated in the model cards [6], [12], [14].
+- **Reasoning:** All models except Phi-3-mini solved the simple percentage calculation correctly.
+- **Knowledge:** No model answered the "longest river in Türkiye" question correctly. Only gemma2:2b gave the river's name (Kızılırmak) correctly, but it got the river's source and mouth wrong. qwen2.5:3b and llama3.2:3b invented river names that do not exist; qwen2.5:7b and mistral:7b said "Fırat" (Euphrates) and also got the source and mouth wrong. Phi-3-mini could not produce a meaningful answer and fell into a loop repeating the same phrase. This result shows that small models cannot be relied on for knowledge questions, which is also the reason for using RAG when answers must be based on documents (Section 2.3).
 
-Bu sonuçlara göre **qwen2.5:3b varsayılan model** olarak seçilmiştir. Ön denemede bu modelin Türkçesi gemma2:2b ile benzer düzeydedir. Seçimde belirleyici olan üç özelliği vardır: 8 GB bellekte tamamen GPU'da çalışması, 32K'lık bağlam penceresiyle (gemma2:2b'de 8K) RAG için yeterli alan sağlaması ve değerlendirilen aileler arasında en geniş çok dilli eğitime sahip olması [6]. Daha hafif ve daha hızlı bir seçenek olarak gemma2:2b, karşılaştırma modeli olarak da llama3.2:3b arayüzde seçilebilir. Phi-3-mini Türkçede kullanılamadığı için, Mistral 7B ise qwen2.5:7b ile aynı hızda çalışmasına rağmen Türkçesi daha zayıf olduğu için elenmiştir. qwen2.5:7b, 16 GB veya daha fazla belleğe sahip makinelerde "kalite modu" olarak kullanılabilir.
+Based on these results, **qwen2.5:3b was selected as the default model**. In the preliminary test its Turkish was at a similar level to that of gemma2:2b. Three properties were decisive for the choice: it runs entirely on the GPU within 8 GB of memory, its 32K context window (8K for gemma2:2b) leaves enough room for RAG, and it has the broadest multilingual training among the evaluated families [6]. gemma2:2b can be selected in the interface as a lighter and faster option, and llama3.2:3b as a comparison model. Phi-3-mini was eliminated because it was unusable in Turkish, and Mistral 7B because its Turkish was weaker than that of qwen2.5:7b although it ran at the same speed. qwen2.5:7b can be used as a "quality mode" on machines with 16 GB of memory or more.
 
-Bölüm 4'teki kör puanlamalı karşılaştırma bu seçimi ne kesin olarak doğrulamış ne de çürütmüştür. gemma2:2b ortalama kalite puanında (1–5 ölçeğinde 3,60'a karşı 3,28) özellikle mantık ve genel bilgi sorularıyla öne geçmiştir; bu karşılaştırma tek puanlayıcıya dayanmaktadır. qwen2.5:3b ise Türkçe dil ve kod sorularında, ayrıca iki puanlayıcının değerlendirdiği belgeye dayalı sorularda (doğru cevap oranı %89'a karşı %78) daha iyi sonuç vermiştir. Modellerin hızları birbirine yakındır. Uygulamanın temel işlevleri Türkçe sohbet ve belgeye dayalı cevap verme olduğundan qwen2.5:3b varsayılan model olarak korunmuştur. gemma2:2b, genel bilgi ve mantık sorularında daha iyi sonuç veren daha hafif bir seçenektir.
+The blind-scored comparison in Section 4 neither clearly confirmed nor refuted this choice. gemma2:2b was ahead in the mean quality score (3.60 versus 3.28 on a 1–5 scale), especially on logic and general-knowledge questions; this comparison is based on a single rater. qwen2.5:3b, on the other hand, gave better results on Turkish-language and code questions and on the document-based questions scored by two raters (correct-answer rate 89% versus 78%). The speeds of the models are close to each other. Since the core functions of the application are chatting in Turkish and answering from documents, qwen2.5:3b was kept as the default model. gemma2:2b is a lighter option that gives better results on general-knowledge and logic questions.
 
-## Kaynakça (Bölüm 1–2)
+## References (Sections 1–2)
 
-[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser ve I. Polosukhin, "Attention is all you need," *Advances in Neural Information Processing Systems* içinde, c. 30, 2017, ss. 5998–6008.
+[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser and I. Polosukhin, "Attention is all you need," in *Advances in Neural Information Processing Systems*, vol. 30, 2017, pp. 5998–6008.
 
-[2] T. Brown vd., "Language models are few-shot learners," *Advances in Neural Information Processing Systems* içinde, c. 33, 2020, ss. 1877–1901.
+[2] T. Brown et al., "Language models are few-shot learners," in *Advances in Neural Information Processing Systems*, vol. 33, 2020, pp. 1877–1901.
 
-[3] "Kişisel Verilerin Korunması Kanunu," Kanun No. 6698, *T.C. Resmî Gazete*, sy. 29677, 7 Nis. 2016.
+[3] "Kişisel Verilerin Korunması Kanunu" [Personal Data Protection Law], Law No. 6698, *Official Gazette of the Republic of Türkiye*, no. 29677, Apr. 7, 2016.
 
-[4] H. Touvron vd., "LLaMA: Open and efficient foundation language models," arXiv:2302.13971, 2023.
+[4] H. Touvron et al., "LLaMA: Open and efficient foundation language models," arXiv:2302.13971, 2023.
 
-[5] A. Grattafiori vd., "The Llama 3 herd of models," arXiv:2407.21783, 2024.
+[5] A. Grattafiori et al., "The Llama 3 herd of models," arXiv:2407.21783, 2024.
 
 [6] Qwen Team, "Qwen2.5 technical report," arXiv:2412.15115, 2024.
 
 [7] Gemma Team, "Gemma 2: Improving open language models at a practical size," arXiv:2408.00118, 2024.
 
-[8] E. Frantar, S. Ashkboos, T. Hoefler ve D. Alistarh, "GPTQ: Accurate post-training quantization for generative pre-trained transformers," *International Conference on Learning Representations (ICLR)* içinde, 2023.
+[8] E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh, "GPTQ: Accurate post-training quantization for generative pre-trained transformers," in *International Conference on Learning Representations (ICLR)*, 2023.
 
-[9] Ollama, "Ollama," 2026. [Çevrimiçi]. Erişim: https://ollama.com [Erişim tarihi: 6 Ara 2026].
+[9] Ollama, "Ollama," 2026. [Online]. Available: https://ollama.com [Accessed: Dec. 6, 2026].
 
-[10] Z. Ji vd., "Survey of hallucination in natural language generation," *ACM Computing Surveys*, c. 55, sy. 12, ss. 1–38, 2023.
+[10] Z. Ji et al., "Survey of hallucination in natural language generation," *ACM Computing Surveys*, vol. 55, no. 12, pp. 1–38, 2023.
 
-[11] P. Lewis vd., "Retrieval-augmented generation for knowledge-intensive NLP tasks," *Advances in Neural Information Processing Systems* içinde, c. 33, 2020, ss. 9459–9474.
+[11] P. Lewis et al., "Retrieval-augmented generation for knowledge-intensive NLP tasks," in *Advances in Neural Information Processing Systems*, vol. 33, 2020, pp. 9459–9474.
 
-[12] Meta, "Llama 3.2 3B Instruct – Model card," Hugging Face, 2024. [Çevrimiçi]. Erişim: https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct [Erişim tarihi: 6 Ara 2026].
+[12] Meta, "Llama 3.2 3B Instruct – Model card," Hugging Face, 2024. [Online]. Available: https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct [Accessed: Dec. 6, 2026].
 
-[13] A. Q. Jiang vd., "Mistral 7B," arXiv:2310.06825, 2023.
+[13] A. Q. Jiang et al., "Mistral 7B," arXiv:2310.06825, 2023.
 
-[14] M. Abdin vd., "Phi-3 technical report: A highly capable language model locally on your phone," arXiv:2404.14219, 2024.
+[14] M. Abdin et al., "Phi-3 technical report: A highly capable language model locally on your phone," arXiv:2404.14219, 2024.
 
-[15] G. Gerganov vd., "llama.cpp: LLM inference in C/C++," GitHub, 2026. [Çevrimiçi]. Erişim: https://github.com/ggml-org/llama.cpp [Erişim tarihi: 6 Ara 2026].
+[15] G. Gerganov et al., "llama.cpp: LLM inference in C/C++," GitHub, 2026. [Online]. Available: https://github.com/ggml-org/llama.cpp [Accessed: Dec. 6, 2026].
 
-[16] Y. Gao vd., "Retrieval-augmented generation for large language models: A survey," arXiv:2312.10997, 2023.
+[16] Y. Gao et al., "Retrieval-augmented generation for large language models: A survey," arXiv:2312.10997, 2023.
 
-[17] Z. Nussbaum, J. X. Morris, B. Duderstadt ve A. Mulyar, "Nomic Embed: Training a reproducible long context text embedder," arXiv:2402.01613, 2024.
+[17] Z. Nussbaum, J. X. Morris, B. Duderstadt and A. Mulyar, "Nomic Embed: Training a reproducible long context text embedder," arXiv:2402.01613, 2024.
 
-[18] Chroma, "Chroma: the open-source AI-native database," 2026. [Çevrimiçi]. Erişim: https://docs.trychroma.com [Erişim tarihi: 6 Ara 2026].
+[18] Chroma, "Chroma: the open-source AI-native database," 2026. [Online]. Available: https://docs.trychroma.com [Accessed: Dec. 6, 2026].
